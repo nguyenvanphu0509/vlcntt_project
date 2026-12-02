@@ -307,7 +307,7 @@
         "group": "f007e2d456ef429a",
         "name": "spacer",
         "tooltip": "",
-        "order": 5,
+        "order": 3,
         "width": 1,
         "height": 1,
         "className": ""
@@ -453,7 +453,7 @@
         "id": "cb01-mqtt",
         "type": "mqtt in",
         "z": "cb01-flow",
-        "name": "Nhan DHT22",
+        "name": "",
         "topic": "vlcntt/project",
         "qos": "0",
         "datatype": "utf8",
@@ -492,8 +492,8 @@
         "type": "function",
         "z": "cb01-flow",
         "name": "Kiem tra va tach du lieu",
-        "func": "const { air_temperature, air_humidity } = msg.payload ?? {};\nif (!Number.isFinite(air_temperature) || air_temperature < -40 || air_temperature > 80 ||\n    !Number.isFinite(air_humidity) || air_humidity < 0 || air_humidity > 100) {\n    node.warn(\"Bỏ qua bản tin DHT22 không hợp lệ\");\n    return null;\n}\n\nreturn [\n    { payload: air_temperature, topic: \"air_temperature\" },\n    { payload: air_humidity, topic: \"air_humidity\" },\n    { payload: \"Đã nhận mẫu DHT22 hợp lệ\" },\n    { payload: { air_temperature, air_humidity } }\n];",
-        "outputs": 4,
+        "func": "const { air_temperature, air_humidity, soil_moisture } = msg.payload ?? {};\n\nconst hasValidAir =\n    Number.isFinite(air_temperature) && air_temperature >= -40 && air_temperature <= 80 &&\n    Number.isFinite(air_humidity) && air_humidity >= 0 && air_humidity <= 100;\nconst hasValidSoil =\n    Number.isFinite(soil_moisture) && soil_moisture >= 0 && soil_moisture <= 100;\n\nif (!hasValidAir && !hasValidSoil) {\n    node.warn(\"Bỏ qua bản tin cảm biến không hợp lệ\");\n    return null;\n}\n\n// Gửi riêng hai nhóm số đo để node cảnh báo kiểm tra cả không khí lẫn đất.\nconst samples = [];\nif (hasValidAir) {\n    samples.push({ payload: { air_temperature, air_humidity } });\n}\nif (hasValidSoil) {\n    samples.push({ payload: { soil_moisture } });\n}\n\nreturn [\n    hasValidAir ? { payload: air_temperature, topic: \"air_temperature\" } : null,\n    hasValidAir ? { payload: air_humidity, topic: \"air_humidity\" } : null,\n    hasValidAir ? { payload: \"Đã nhận mẫu DHT22 hợp lệ\" } : null,\n    samples,\n    hasValidSoil ? { payload: soil_moisture, topic: \"soil_moisture\" } : null\n];",
+        "outputs": 5,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
@@ -509,10 +509,13 @@
                 "cb01-humidity"
             ],
             [
-                "cb01-timeout"
+                "cb01-timeout",
+                "235acd7b97796c93"
             ],
             [
-                "d37b9b86e852103f",
+                "d37b9b86e852103f"
+            ],
+            [
                 "0a73735a2ea69a38"
             ]
         ]
@@ -530,8 +533,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1520,
-        "y": 320,
+        "x": 1540,
+        "y": 280,
         "wires": []
     },
     {
@@ -569,7 +572,7 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 1080,
+        "x": 1160,
         "y": 40,
         "wires": [
             []
@@ -610,7 +613,7 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 1090,
+        "x": 1190,
         "y": 80,
         "wires": [
             []
@@ -633,7 +636,7 @@
         "bytopic": "all",
         "topic": "topic",
         "outputs": 1,
-        "x": 1150,
+        "x": 1210,
         "y": 160,
         "wires": [
             [
@@ -658,7 +661,7 @@
         "topic": "",
         "payload": "Chua co du lieu",
         "payloadType": "str",
-        "x": 1170,
+        "x": 1210,
         "y": 220,
         "wires": [
             [
@@ -738,8 +741,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 740,
-        "y": 240,
+        "x": 1180,
+        "y": 120,
         "wires": [
             []
         ]
@@ -791,7 +794,7 @@
         "page": "",
         "ui": "",
         "name": "van nước",
-        "order": 0,
+        "order": 2,
         "width": 0,
         "height": 0,
         "head": "",
@@ -867,7 +870,7 @@
         "page": "",
         "ui": "",
         "name": "led",
-        "order": 0,
+        "order": 1,
         "width": 0,
         "height": 0,
         "head": "",
@@ -1047,11 +1050,11 @@
         "className": "",
         "passthru": false,
         "dropdownOptions": [],
-        "x": 110,
-        "y": 480,
+        "x": 70,
+        "y": 400,
         "wires": [
             [
-                "0f45883d93f194d5"
+                "aef3e7ae222f297a"
             ]
         ]
     },
@@ -1067,7 +1070,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 290,
+        "x": 1090,
         "y": 480,
         "wires": [
             []
@@ -1085,8 +1088,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1110,
-        "y": 360,
+        "x": 1190,
+        "y": 340,
         "wires": [
             [
                 "cb01-debug",
@@ -1171,8 +1174,8 @@
         "tls": true,
         "name": "nguyenvanphu5221@gmail.com",
         "dname": "",
-        "x": 1550,
-        "y": 380,
+        "x": 1570,
+        "y": 360,
         "wires": []
     },
     {
@@ -1325,13 +1328,13 @@
             }
         ],
         "repeat": "",
-        "crontab": "*/1 0-22 * * *",
+        "crontab": "",
         "once": false,
         "onceDelay": 0.1,
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 150,
+        "x": 140,
         "y": 540,
         "wires": [
             [
@@ -1416,51 +1419,6 @@
         "x": 680,
         "y": 60,
         "wires": []
-    },
-    {
-        "id": "f910aee28bf0f37f",
-        "type": "mqtt in",
-        "z": "cb01-flow",
-        "name": "Nhận độ ẩm đất (MQTT)",
-        "topic": "iot/demo82641/soil",
-        "qos": "2",
-        "datatype": "utf8",
-        "broker": "cb01-broker",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 170,
-        "y": 320,
-        "wires": [
-            [
-                "1912cb2416feae35"
-            ]
-        ]
-    },
-    {
-        "id": "1912cb2416feae35",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Kiểm tra độ ẩm đất",
-        "func": "let value = msg.payload;\nif (typeof value === \"string\") {\n    const text = value.trim();\n    if (text.startsWith(\"{\")) {\n        try {\n            value = JSON.parse(text)?.soil_moisture;\n        } catch {\n            value = undefined;\n        }\n    } else {\n        value = text;\n    }\n} else if (value && typeof value === \"object\") {\n    value = value.soil_moisture;\n}\n\nif (typeof value === \"string\" && /^\\d+(?:\\.\\d+)?$/.test(value.trim())) {\n    value = Number(value);\n}\nif (!Number.isFinite(value) || value < 0 || value > 100) {\n    node.warn(\"Bỏ qua số đo độ ẩm đất không hợp lệ\");\n    return null;\n}\nreturn [\n    { payload: value, topic: \"soil_moisture\" },\n    { payload: { soil_moisture: value } }\n];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 470,
-        "y": 320,
-        "wires": [
-            [
-                "235acd7b97796c93"
-            ],
-            [
-                "d37b9b86e852103f",
-                "0a73735a2ea69a38"
-            ]
-        ]
     },
     {
         "id": "f262a03d123d10cf",
@@ -2029,8 +1987,8 @@
         "raw": false,
         "className": "",
         "name": "Thông báo thành công",
-        "x": 2790,
-        "y": 1495,
+        "x": 2540,
+        "y": 1460,
         "wires": [
             []
         ]
@@ -2326,24 +2284,6 @@
             ],
             [
                 "922cfcc06a5783f8"
-            ]
-        ]
-    },
-    {
-        "id": "234b82160fc12fa1",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "Kiểm tra phiên dự báo",
-        "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 770,
-        "y": 1280,
-        "wires": [
-            [
-                "5ccb46addbb66866"
             ]
         ]
     },
@@ -2730,8 +2670,8 @@
         "resendOnRefresh": false,
         "templateScope": "page:style",
         "className": "",
-        "x": 970,
-        "y": 700,
+        "x": 130,
+        "y": 1060,
         "wires": [
             []
         ]
@@ -2923,6 +2863,103 @@
         "wires": []
     },
     {
+        "id": "aef3e7ae222f297a",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "xác thực đăng nhập hoặc đăng kí ",
+        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nconst sessionHash = flow.get(\"auth_\" + socketId);\nif (!sessionHash) {\n    return [null, { _client, payload: \"Vui lòng đăng nhập để hỏi chatbot.\" }];\n}\nconst question = msg.payload?.question;\nif (typeof question !== \"string\" || !question.trim() || question.length > 2000) {\n    return [null, { _client, payload: \"Hãy nhập câu hỏi dài từ 1 đến 2.000 ký tự.\" }];\n}\nreturn [{ _client, question: question.trim(), params: [sessionHash] }, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 400,
+        "wires": [
+            [
+                "9add57622470a909"
+            ],
+            [
+                "fe4deda9357e9c14"
+            ]
+        ]
+    },
+    {
+        "id": "9add57622470a909",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "xác thực đăng nhập hoặc đăng kí ",
+        "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
+        "postgreSQLConfig": "3a3aa4415fe8da13",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 560,
+        "y": 300,
+        "wires": [
+            [
+                "dab154182813994e"
+            ]
+        ]
+    },
+    {
+        "id": "dab154182813994e",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "xác thực đăng nhập hoặc đăng kí ",
+        "func": "if (!msg.payload?.[0]) {\n    return [null, { _client: msg._client, payload: \"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.\" }];\n}\nreturn [{ _client: msg._client, payload: { question: msg.question } }, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 860,
+        "y": 360,
+        "wires": [
+            [
+                "0f45883d93f194d5"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "fe4deda9357e9c14",
+        "type": "debug",
+        "z": "cb01-flow",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "234b82160fc12fa1",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "Kiểm tra phiên dự báo",
+        "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
+        "postgreSQLConfig": "3a3aa4415fe8da13",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 770,
+        "y": 1280,
+        "wires": [
+            [
+                "5ccb46addbb66866"
+            ]
+        ]
+    },
+    {
         "id": "c2275169f79823e3",
         "type": "function",
         "z": "cb01-flow",
@@ -2941,15 +2978,5 @@
                 "375719293580de8d"
             ]
         ]
-    },
-    {
-        "id": "1a498a40c349c0af",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "@flowfuse/node-red-dashboard": "1.37.0",
-            "node-red-contrib-postgresql": "0.16.2",
-            "node-red-node-email": "5.2.5"
-        }
     }
 ]
