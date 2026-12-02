@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Node.js dependencies
+node_modules/
+
+# Node-RED runtime state and backups
+/runtime/.config.*.json
+.*.json.backup
+
+# Local credentials and environment
+*_cred.json
+.env
+.env.*
+!.env.example
