@@ -541,10 +541,13 @@
                 "cb01-humidity"
             ],
             [
-                "cb01-timeout"
+                "cb01-timeout",
+                "235acd7b97796c93"
             ],
             [
-                "d37b9b86e852103f",
+                "d37b9b86e852103f"
+            ],
+            [
                 "0a73735a2ea69a38"
             ],
             [
@@ -1185,7 +1188,7 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 150,
+        "x": 140,
         "y": 540,
         "wires": [
             [
@@ -3150,5 +3153,102 @@
         "x": 1120,
         "y": 1300,
         "wires": []
+    },
+    {
+        "id": "aef3e7ae222f297a",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "xác thực đăng nhập hoặc đăng kí ",
+        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nconst sessionHash = flow.get(\"auth_\" + socketId);\nif (!sessionHash) {\n    return [null, { _client, payload: \"Vui lòng đăng nhập để hỏi chatbot.\" }];\n}\nconst question = msg.payload?.question;\nif (typeof question !== \"string\" || !question.trim() || question.length > 2000) {\n    return [null, { _client, payload: \"Hãy nhập câu hỏi dài từ 1 đến 2.000 ký tự.\" }];\n}\nreturn [{ _client, question: question.trim(), params: [sessionHash] }, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 400,
+        "wires": [
+            [
+                "9add57622470a909"
+            ],
+            [
+                "fe4deda9357e9c14"
+            ]
+        ]
+    },
+    {
+        "id": "9add57622470a909",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "xác thực đăng nhập hoặc đăng kí ",
+        "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
+        "postgreSQLConfig": "3a3aa4415fe8da13",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 560,
+        "y": 300,
+        "wires": [
+            [
+                "dab154182813994e"
+            ]
+        ]
+    },
+    {
+        "id": "dab154182813994e",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "xác thực đăng nhập hoặc đăng kí ",
+        "func": "if (!msg.payload?.[0]) {\n    return [null, { _client: msg._client, payload: \"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.\" }];\n}\nreturn [{ _client: msg._client, payload: { question: msg.question } }, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 860,
+        "y": 360,
+        "wires": [
+            [
+                "0f45883d93f194d5"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "fe4deda9357e9c14",
+        "type": "debug",
+        "z": "cb01-flow",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "234b82160fc12fa1",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "Kiểm tra phiên dự báo",
+        "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
+        "postgreSQLConfig": "3a3aa4415fe8da13",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 770,
+        "y": 1280,
+        "wires": [
+            [
+                "5ccb46addbb66866"
+            ]
+        ]
     }
 ]
