@@ -1,15 +1,67 @@
 [
     {
-        "id": "612fab23092a3035",
+        "id": "cb01-flow",
         "type": "tab",
         "label": "CB01 Nhà kính",
         "disabled": false,
         "info": "## CB01 — Nhà kính mini\n\n- Giữ các trang Dashboard ở /dashboard/cb01, /dashboard/lich-su, /dashboard/page3 và /dashboard/page4.\n- Nhiệt độ và độ ẩm không khí lấy từ bản tin DHT22. Độ ẩm đất lấy từ topic MQTT iot/demo82641/soil. Chỉnh node MQTT cho khớp firmware. Topic demo, đặt topic riêng trước khi dùng với thiết bị thật.\n- Flow lưu số đo theo chu kỳ 5 phút lên Supabase qua SUPABASE_URL và SUPABASE_SECRET_KEY. Cấu hình thông tin gửi và nhận email phù hợp với môi trường chạy.\n- Cài node-red-contrib-postgresql (gói có PostgreSQL node và biến môi trường cho thông tin đăng nhập). Cấu hình CB01_PG_HOST, CB01_PG_PORT, CB01_PG_DATABASE, CB01_PG_USER, CB01_PG_PASSWORD cho tiến trình Node-RED. PostgreSQL phải đọc cùng bảng public.sensor_history mà nhánh lưu lịch sử đang ghi. Mặc định PostgreSQL dùng SSL.\n- Tài khoản cần public.users(id, username UNIQUE, password_hash, role, is_active) và public.sessions(token_hash UNIQUE, user_id, expires_at); tính năng băm mật khẩu cần extensions.crypt và extensions.gen_salt từ pgcrypto. Phiên có thời hạn 24 giờ.\n- Chatbot cần GEMINI_API_KEY. GEMINI_MODEL mặc định là gemini-3.5-flash-lite. Tuỳ chọn CB01_SOIL_WATER_MIN để đưa ngưỡng tưới vào câu trả lời.\n- Dự báo cần dịch vụ V2 trên http://127.0.0.1:8002/v2/predict hoặc CB01_FORECAST_V2_URL. Dịch vụ nhận { data, requested_at } và trả { input, predictions }. Dịch vụ dự báo chạy riêng.\n- Chatbot và dự báo yêu cầu đăng nhập; các chức năng Dashboard đang có giữ quy tắc truy cập cũ."
     },
     {
+        "id": "edbeae5180266599",
+        "type": "ui-page",
+        "name": "Thử nghiệm",
+        "ui": "cb01-base",
+        "path": "/page2",
+        "icon": "flask-outline",
+        "layout": "grid",
+        "theme": "cb01-theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 5,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "f62a72f2bee82184",
+        "type": "ui-group",
+        "name": "Thử nghiệm widget",
+        "page": "edbeae5180266599",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
         "id": "cb01-broker",
         "type": "mqtt-broker",
-        "name": "HiveMQ demo",
+        "name": "HiveMQ ",
         "broker": "broker.hivemq.com",
         "port": "1883",
         "clientid": "",
@@ -30,7 +82,9 @@
         "willTopic": "",
         "willQos": "0",
         "willPayload": "",
-        "willMsg": {}
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
     },
     {
         "id": "cb01-base",
@@ -70,34 +124,9 @@
         }
     },
     {
-        "id": "3a3aa4415fe8da13",
-        "type": "postgreSQLConfig",
-        "name": "PostgreSQL · CB01",
-        "host": "CB01_PG_HOST",
-        "hostFieldType": "env",
-        "port": "CB01_PG_PORT",
-        "portFieldType": "env",
-        "database": "CB01_PG_DATABASE",
-        "databaseFieldType": "env",
-        "ssl": "true",
-        "sslFieldType": "bool",
-        "applicationName": "",
-        "applicationNameType": "str",
-        "max": 10,
-        "maxFieldType": "num",
-        "idle": 1000,
-        "idleFieldType": "num",
-        "connectionTimeout": 5000,
-        "connectionTimeoutFieldType": "num",
-        "userFieldType": "env",
-        "userEnv": "CB01_PG_USER",
-        "passwordFieldType": "env",
-        "passwordEnv": "CB01_PG_PASSWORD"
-    },
-    {
         "id": "cb01-page",
         "type": "ui-page",
-        "name": "Nhà kính mini",
+        "name": "Nông nghiệp thông minh trong nhà",
         "ui": "cb01-base",
         "path": "/cb01",
         "icon": "home",
@@ -125,47 +154,48 @@
                 "cols": "12"
             }
         ],
+        "tabs": [],
         "order": 1,
         "className": "",
         "visible": "true",
         "disabled": "false"
     },
     {
-        "id": "edbeae5180266599",
-        "type": "ui-page",
-        "name": "Thử nghiệm",
-        "ui": "cb01-base",
-        "path": "/page2",
-        "icon": "flask-outline",
-        "layout": "grid",
-        "theme": "cb01-theme",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "order": 5,
+        "id": "cb01-group",
+        "type": "ui-group",
+        "name": "Giám sát trực tiếp",
+        "page": "cb01-page",
+        "width": 12,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
         "className": "",
         "visible": "true",
-        "disabled": "false"
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "9f707c92a3db902a",
+        "type": "ui-spacer",
+        "group": "cb01-group",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 5,
+        "width": 1,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "b6310f3bcc0e362f",
+        "type": "ui-spacer",
+        "group": "cb01-group",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 6,
+        "width": 1,
+        "height": 1,
+        "className": ""
     },
     {
         "id": "8e3689c31c4d47cc",
@@ -242,73 +272,6 @@
         "disabled": "false"
     },
     {
-        "id": "348d266bf5c0bf32",
-        "type": "ui-page",
-        "name": "Lịch sử",
-        "ui": "cb01-base",
-        "path": "/lich-su",
-        "icon": "chart-line",
-        "layout": "grid",
-        "theme": "cb01-theme",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "order": 2,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "cb01-group",
-        "type": "ui-group",
-        "name": "Giám sát trực tiếp",
-        "page": "cb01-page",
-        "width": 12,
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "tab": ""
-    },
-    {
-        "id": "f62a72f2bee82184",
-        "type": "ui-group",
-        "name": "Thử nghiệm widget",
-        "page": "edbeae5180266599",
-        "width": 6,
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "tab": ""
-    },
-    {
         "id": "a771962daea637d5",
         "type": "ui-group",
         "name": "Tài khoản",
@@ -337,6 +300,17 @@
         "disabled": "false",
         "groupType": "default",
         "tab": ""
+    },
+    {
+        "id": "967d88caf9ce0510",
+        "type": "ui-spacer",
+        "group": "f007e2d456ef429a",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 5,
+        "width": 1,
+        "height": 1,
+        "className": ""
     },
     {
         "id": "ddd61179e40591fd",
@@ -399,6 +373,43 @@
         "tab": ""
     },
     {
+        "id": "348d266bf5c0bf32",
+        "type": "ui-page",
+        "name": "Lịch sử",
+        "ui": "cb01-base",
+        "path": "/lich-su",
+        "icon": "chart-line",
+        "layout": "grid",
+        "theme": "cb01-theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
         "id": "a4283e0caa33d0be",
         "type": "ui-group",
         "name": "Biểu đồ lịch sử · Số đo cảm biến",
@@ -414,42 +425,34 @@
         "tab": ""
     },
     {
-        "id": "9f707c92a3db902a",
-        "type": "ui-spacer",
-        "group": "cb01-group",
-        "name": "spacer",
-        "tooltip": "",
-        "order": 5,
-        "width": 1,
-        "height": 1,
-        "className": ""
+        "id": "3a3aa4415fe8da13",
+        "type": "postgreSQLConfig",
+        "name": "PostgreSQL · CB01",
+        "host": "CB01_PG_HOST",
+        "hostFieldType": "env",
+        "port": "CB01_PG_PORT",
+        "portFieldType": "env",
+        "database": "CB01_PG_DATABASE",
+        "databaseFieldType": "env",
+        "ssl": "true",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 5000,
+        "connectionTimeoutFieldType": "num",
+        "userFieldType": "env",
+        "userEnv": "CB01_PG_USER",
+        "passwordFieldType": "env",
+        "passwordEnv": "CB01_PG_PASSWORD"
     },
     {
-        "id": "b6310f3bcc0e362f",
-        "type": "ui-spacer",
-        "group": "cb01-group",
-        "name": "spacer",
-        "tooltip": "",
-        "order": 6,
-        "width": 1,
-        "height": 1,
-        "className": ""
-    },
-    {
-        "id": "967d88caf9ce0510",
-        "type": "ui-spacer",
-        "group": "f007e2d456ef429a",
-        "name": "spacer",
-        "tooltip": "",
-        "order": 5,
-        "width": 1,
-        "height": 1,
-        "className": ""
-    },
-    {
-        "id": "a9d93dc1c1b303cc",
+        "id": "cb01-mqtt",
         "type": "mqtt in",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Nhan DHT22",
         "topic": "vlcntt/project",
         "qos": "0",
@@ -463,14 +466,14 @@
         "y": 140,
         "wires": [
             [
-                "19d56fb6a0fc5ce4"
+                "cb01-json"
             ]
         ]
     },
     {
-        "id": "19d56fb6a0fc5ce4",
+        "id": "cb01-json",
         "type": "json",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "JSON thanh object",
         "property": "payload",
         "action": "obj",
@@ -479,15 +482,15 @@
         "y": 140,
         "wires": [
             [
-                "df4f7eaee2805189",
-                "df41c58c617eeaaf"
+                "cb01-validate",
+                "c80ff965fd229e09"
             ]
         ]
     },
     {
-        "id": "df4f7eaee2805189",
+        "id": "cb01-validate",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kiem tra va tach du lieu",
         "func": "const { air_temperature, air_humidity } = msg.payload ?? {};\nif (!Number.isFinite(air_temperature) || air_temperature < -40 || air_temperature > 80 ||\n    !Number.isFinite(air_humidity) || air_humidity < 0 || air_humidity > 100) {\n    node.warn(\"Bỏ qua bản tin DHT22 không hợp lệ\");\n    return null;\n}\n\nreturn [\n    { payload: air_temperature, topic: \"air_temperature\" },\n    { payload: air_humidity, topic: \"air_humidity\" },\n    { payload: \"Đã nhận mẫu DHT22 hợp lệ\" },\n    { payload: { air_temperature, air_humidity } }\n];",
         "outputs": 4,
@@ -500,24 +503,24 @@
         "y": 140,
         "wires": [
             [
-                "8c56b8b7dd2b8e0b"
+                "cb01-temp"
             ],
             [
-                "8b38f543047d9035"
+                "cb01-humidity"
             ],
             [
-                "62891cecaedeadf9"
+                "cb01-timeout"
             ],
             [
-                "bdae5b5e023e7139",
-                "ca4de6eeae13ef38"
+                "d37b9b86e852103f",
+                "0a73735a2ea69a38"
             ]
         ]
     },
     {
-        "id": "ee41275df7fd0ec5",
+        "id": "cb01-debug",
         "type": "debug",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Du lieu MQTT da nhan",
         "active": true,
         "tosidebar": true,
@@ -532,9 +535,9 @@
         "wires": []
     },
     {
-        "id": "8c56b8b7dd2b8e0b",
+        "id": "cb01-temp",
         "type": "ui-gauge",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Nhiệt độ",
         "group": "cb01-group",
         "order": 1,
@@ -573,9 +576,9 @@
         ]
     },
     {
-        "id": "8b38f543047d9035",
+        "id": "cb01-humidity",
         "type": "ui-gauge",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Độ ẩm không khí",
         "group": "cb01-group",
         "order": 2,
@@ -614,9 +617,9 @@
         ]
     },
     {
-        "id": "62891cecaedeadf9",
+        "id": "cb01-timeout",
         "type": "trigger",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Qua 20 giay: mat du lieu",
         "op1": "Dang nhan du lieu",
         "op2": "Mat du lieu (>20 giay)",
@@ -634,14 +637,14 @@
         "y": 160,
         "wires": [
             [
-                "488895979113d78c"
+                "cb01-status"
             ]
         ]
     },
     {
-        "id": "98a62990c7fe6305",
+        "id": "cb01-initial",
         "type": "inject",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Trang thai ban dau",
         "props": [
             {
@@ -659,14 +662,14 @@
         "y": 220,
         "wires": [
             [
-                "488895979113d78c"
+                "cb01-status"
             ]
         ]
     },
     {
-        "id": "488895979113d78c",
+        "id": "cb01-status",
         "type": "ui-text",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "cb01-group",
         "order": 3,
         "width": 12,
@@ -688,9 +691,9 @@
         "wires": []
     },
     {
-        "id": "94bbb6dcc5e5dad4",
+        "id": "235acd7b97796c93",
         "type": "ui-gauge",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "độ ẩm của đất",
         "group": "cb01-group",
         "order": 4,
@@ -742,9 +745,9 @@
         ]
     },
     {
-        "id": "fde09714330716a9",
+        "id": "b1eb00fe4bcd3145",
         "type": "mqtt out",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "",
         "topic": "",
         "qos": "0",
@@ -760,9 +763,9 @@
         "wires": []
     },
     {
-        "id": "e9f350c27caef9e8",
+        "id": "0b9cab4722646f88",
         "type": "mqtt in",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Trạng thái van",
         "topic": "greenhouse/nhom05/status/valve",
         "qos": "0",
@@ -776,14 +779,14 @@
         "y": 580,
         "wires": [
             [
-                "4ec4264b0cdc490a"
+                "2e45b9f03dedf566"
             ]
         ]
     },
     {
-        "id": "4ec4264b0cdc490a",
+        "id": "2e45b9f03dedf566",
         "type": "ui-template",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "f007e2d456ef429a",
         "page": "",
         "ui": "",
@@ -803,14 +806,14 @@
         "y": 580,
         "wires": [
             [
-                "6d3dbef2c1709b1a"
+                "142eb3fc5cb86c31"
             ]
         ]
     },
     {
-        "id": "6d3dbef2c1709b1a",
+        "id": "142eb3fc5cb86c31",
         "type": "switch",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Nhấn nút",
         "property": "_source",
         "propertyType": "msg",
@@ -828,15 +831,15 @@
         "y": 580,
         "wires": [
             [
-                "fde09714330716a9",
-                "717068a48dce7033"
+                "b1eb00fe4bcd3145",
+                "cc597403ba6c44e2"
             ]
         ]
     },
     {
-        "id": "bc593f14e7564683",
+        "id": "d310d300c9fd606a",
         "type": "mqtt in",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Trạng thái led",
         "topic": "greenhouse/nhom05/status/led",
         "qos": "0",
@@ -850,16 +853,16 @@
         "y": 720,
         "wires": [
             [
-                "775a19c5acf478a6",
-                "0e3f23dfadbaceeb",
-                "378b71fe82ace331"
+                "c7ca6bc057fb4709",
+                "038432df8dc99a0e",
+                "c2275169f79823e3"
             ]
         ]
     },
     {
-        "id": "775a19c5acf478a6",
+        "id": "c7ca6bc057fb4709",
         "type": "ui-template",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "f007e2d456ef429a",
         "page": "",
         "ui": "",
@@ -879,14 +882,14 @@
         "y": 720,
         "wires": [
             [
-                "dd0d57756ec42909"
+                "4df162998562fe8e"
             ]
         ]
     },
     {
-        "id": "dd0d57756ec42909",
+        "id": "4df162998562fe8e",
         "type": "switch",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Nhấn nút",
         "property": "_source",
         "propertyType": "msg",
@@ -904,15 +907,15 @@
         "y": 720,
         "wires": [
             [
-                "fde09714330716a9",
-                "717068a48dce7033"
+                "b1eb00fe4bcd3145",
+                "cc597403ba6c44e2"
             ]
         ]
     },
     {
-        "id": "717068a48dce7033",
+        "id": "cc597403ba6c44e2",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Thông báo bật tắt thiết bị",
         "func": "const topic = msg.topic || \"\";\nconst status = String(msg.payload || \"\").toUpperCase();\n\nlet text = \"\";\n\nif (topic.includes(\"valve\")) {\n    if (status === \"OPEN\") {\n        text = \"💧 [VAN TƯỚI]\\n- Trạng thái: MỞ VAN \\n- Thời gian: \" + new Date().toLocaleTimeString(\"vi-VN\");\n    } else if (status === \"CLOSE\") {\n        text = \"🛑 [VAN TƯỚI]\\n- Trạng thái: ĐÓNG VAN \\n- Thời gian: \" + new Date().toLocaleTimeString(\"vi-VN\");\n    }\n}\n\nif (topic.includes(\"led\")) {\n    if (status === \"ON\") {\n        text = \"💡 [ĐÈN LED]\\n- Trạng thái: BẬT ĐÈN\\n- Thời gian: \" + new Date().toLocaleTimeString(\"vi-VN\");\n    } else if (status === \"OFF\") {\n        text = \"🌑 [ĐÈN LED]\\n- Trạng thái: TẮT ĐÈN\\n- Thời gian: \" + new Date().toLocaleTimeString(\"vi-VN\");\n    }\n}\n\nif (text !== \"\") {\n    msg.payload = {\n        chat_id: \"CHAT_ID_CUA_BAN\",\n        text: text\n    };\n    return msg;\n}\n\nreturn null;",
         "outputs": 1,
@@ -925,14 +928,14 @@
         "y": 740,
         "wires": [
             [
-                "85d946edaa88225f"
+                "375719293580de8d"
             ]
         ]
     },
     {
-        "id": "0e3f23dfadbaceeb",
+        "id": "038432df8dc99a0e",
         "type": "trigger",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "",
         "op1": "",
         "op2": "OFFLINE",
@@ -946,18 +949,18 @@
         "bytopic": "all",
         "topic": "topic",
         "outputs": 1,
-        "x": 470,
-        "y": 780,
+        "x": 390,
+        "y": 840,
         "wires": [
             [
-                "0ce698f1da26e995"
+                "563d931cc4a0810a"
             ]
         ]
     },
     {
-        "id": "0ce698f1da26e995",
+        "id": "563d931cc4a0810a",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Thông báo esp mất kết nối",
         "func": "let connected = flow.get(\"connected\");\nif (connected !== false) {\n    flow.set(\"connected\", false);\n    msg.payload = {content: \"⚠️ [CẢNH BÁO MẤT KẾT NỐI]\\n- Trạng thái: Mất tín hiệu từ ESP32 của chậu cây!\\n- Thời gian: \" + new Date().toLocaleTimeString(\"vi-VN\") + \"\\n👉 Vui lòng kiểm tra lại nguồn điện hoặc Wi-Fi của mạch.\"};\n    return msg;\n}\nreturn null;",
         "outputs": 1,
@@ -966,18 +969,18 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 780,
-        "y": 780,
+        "x": 700,
+        "y": 840,
         "wires": [
             [
-                "85d946edaa88225f"
+                "375719293580de8d"
             ]
         ]
     },
     {
-        "id": "85d946edaa88225f",
+        "id": "375719293580de8d",
         "type": "http request",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "",
         "method": "POST",
         "ret": "obj",
@@ -997,9 +1000,9 @@
         ]
     },
     {
-        "id": "5acd3c4c11c351f7",
+        "id": "5d6b332694b47e4c",
         "type": "ui-form",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "",
         "group": "ddd61179e40591fd",
         "label": "",
@@ -1048,14 +1051,14 @@
         "y": 480,
         "wires": [
             [
-                "2b525b9d207e68c1"
+                "0f45883d93f194d5"
             ]
         ]
     },
     {
-        "id": "2b525b9d207e68c1",
+        "id": "0f45883d93f194d5",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "lưu ngưỡng",
         "func": "const {\n    tempMax,\n    humidityMax,\n    soilMax\n} = msg.payload ?? {};\n\nif (\n    !Number.isFinite(tempMax) ||\n    tempMax < -40 ||\n    tempMax > 80 ||\n\n    !Number.isFinite(humidityMax) ||\n    humidityMax < 0 ||\n    humidityMax > 100 ||\n\n    !Number.isFinite(soilMax) ||\n    soilMax < 0 ||\n    soilMax > 100\n) {\n    node.warn(\"Ngưỡng không hợp lệ\");\n    return null;\n}\n\n// Lưu cả ba ngưỡng vào bộ nhớ flow.\nflow.set(\"greenhouseLimits\", {\n    tempMax,\n    humidityMax,\n    soilMax\n});\n\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: `${tempMax} °C / KK ${humidityMax}% / Đất ${soilMax}%`\n});\n\nreturn null;",
         "outputs": 1,
@@ -1071,9 +1074,9 @@
         ]
     },
     {
-        "id": "ca4de6eeae13ef38",
+        "id": "0a73735a2ea69a38",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kiểm tra cảnh báo",
         "func": "const REMINDER_MS = 12 * 60 * 60 * 1000;\nconst RECOVERY_MS = 5 * 60 * 1000;\nconst MAX_SAMPLE_GAP_MS = 30 * 1000;\n\nconst limits = flow.get(\"greenhouseLimits\");\nif (!limits) return null;\n\nconst { air_temperature, air_humidity, soil_moisture } = msg.payload ?? {};\nconst isSoil = Number.isFinite(soil_moisture);\nconst sensor = isSoil ? \"soil\" : \"air\";\nconst readings = isSoil\n    ? [[\"Độ ẩm đất\", soil_moisture, limits.soilMax, \"%\"]]\n    : [\n        [\"Nhiệt độ không khí\", air_temperature, limits.tempMax, \" °C\"],\n        [\"Độ ẩm không khí\", air_humidity, limits.humidityMax, \"%\"]\n    ];\n\nif (!readings.every(([, value, max]) =>\n    Number.isFinite(value) && Number.isFinite(max)\n)) return null;\n\nconst now = Date.now();\nconst over = readings.some(([, value, max]) => value > max);\nconst limitSignature = readings.map(([, , max]) => max).join(\",\");\nconst alerts = flow.get(\"greenhouseAlertBySensor\") ?? {};\nconst previous = alerts[sensor];\n\n// Giữ đợt đã báo nếu flow còn lưu trạng thái true từ code cũ.\nconst episode = previous === true ? { lastSentAt: now } : previous;\n\nif (!over) {\n    if (!episode) return null;\n\n    // Tính lại 5 phút nếu ngưỡng đổi hoặc mất mẫu quá lâu.\n    const continuesRecovery =\n        episode.limitSignature === limitSignature &&\n        now - episode.lastNormalAt <= MAX_SAMPLE_GAP_MS;\n    const normalSince = continuesRecovery ? episode.normalSince : now;\n\n    if (now - normalSince >= RECOVERY_MS) {\n        delete alerts[sensor];\n    } else {\n        alerts[sensor] = {\n            lastSentAt: episode.lastSentAt,\n            normalSince,\n            lastNormalAt: now,\n            limitSignature\n        };\n    }\n\n    flow.set(\"greenhouseAlertBySensor\", alerts);\n    return null;\n}\n\nconst shouldSend = !episode || now - episode.lastSentAt >= REMINDER_MS;\nalerts[sensor] = {\n    lastSentAt: shouldSend ? now : episode.lastSentAt\n};\nflow.set(\"greenhouseAlertBySensor\", alerts);\n\nif (!shouldSend) return null;\n\nreturn {\n    topic: episode\n        ? \"Nhắc lại: Môi trường nhà kính vẫn vượt ngưỡng\"\n        : \"Cảnh báo môi trường nhà kính\",\n    payload: [\n        episode\n            ? \"Mẫu mới nhất vẫn vượt ngưỡng sau lần cảnh báo trước.\"\n            : \"Hệ thống phát hiện thông số môi trường vượt ngưỡng.\",\n        \"\",\n        ...readings.map(([label, value, max, unit]) =>\n            `${label}: ${value}${unit} (tối đa ${max}${unit})`\n        ),\n        \"\",\n        \"Vui lòng kiểm tra nhà kính.\"\n    ].join(\"\\n\")\n};",
         "outputs": 1,
@@ -1086,15 +1089,15 @@
         "y": 360,
         "wires": [
             [
-                "ee41275df7fd0ec5",
-                "c8ae6647b0fd2b3b"
+                "cb01-debug",
+                "78b1b7d0cb4706c7"
             ]
         ]
     },
     {
-        "id": "bfaf03fea0088fbe",
+        "id": "78b4ba41cea46bf5",
         "type": "ui-form",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Hỏi chatbot",
         "group": "e4b59bfbd617a022",
         "label": "",
@@ -1127,14 +1130,14 @@
         "y": 1160,
         "wires": [
             [
-                "afc8101e50ddb7f0"
+                "ff518a856599cca2"
             ]
         ]
     },
     {
-        "id": "d6d3d90f24f7417f",
+        "id": "1393e2af3256af55",
         "type": "ui-text",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "e4b59bfbd617a022",
         "order": 1,
         "width": 0,
@@ -1156,9 +1159,9 @@
         "wires": []
     },
     {
-        "id": "c8ae6647b0fd2b3b",
+        "id": "78b1b7d0cb4706c7",
         "type": "e-mail",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "server": "smtp.gmail.com",
         "port": "465",
         "authtype": "BASIC",
@@ -1173,9 +1176,9 @@
         "wires": []
     },
     {
-        "id": "2034414370e85b3a",
+        "id": "6012da78cd06ac94",
         "type": "ui-button",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "76a18d6a3a2777a7",
         "name": "Xem dự báo",
         "label": "Xem dự báo",
@@ -1207,14 +1210,14 @@
         "y": 1280,
         "wires": [
             [
-                "41bcd17f5b71c164"
+                "e2ddc9c9010f1ec1"
             ]
         ]
     },
     {
-        "id": "6141d5f5926dd9dd",
+        "id": "922cfcc06a5783f8",
         "type": "ui-text",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "76a18d6a3a2777a7",
         "order": 1,
         "width": 0,
@@ -1236,9 +1239,9 @@
         "wires": []
     },
     {
-        "id": "f49b6c7895a6b679",
+        "id": "1850a21d37c65258",
         "type": "ui-template",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "a771962daea637d5",
         "page": "",
         "ui": "",
@@ -1258,14 +1261,14 @@
         "y": 1500,
         "wires": [
             [
-                "e62d0f80d83c4c6e"
+                "84e674d11bae4851"
             ]
         ]
     },
     {
-        "id": "ed5e751c34a610d7",
+        "id": "42a063405228c3fd",
         "type": "ui-template",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "8abb8d68c207e2b6",
         "page": "",
         "ui": "",
@@ -1285,14 +1288,14 @@
         "y": 1400,
         "wires": [
             [
-                "4a68eec50ed05187"
+                "f262a03d123d10cf"
             ]
         ]
     },
     {
-        "id": "bdae5b5e023e7139",
+        "id": "d37b9b86e852103f",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Gom mẫu",
         "func": "const {\n    air_temperature,\n    air_humidity,\n    soil_moisture\n} = msg.payload ?? {};\n// flow là bộ nhớ ngữ cảnh được chia sẻ giữa các node thuộc cùng một flow.\n/*\nflow.get() đọc các mẫu đã gom từ trước; nếu chưa\n có thì tạo mảng rỗng. flow.set() ở cuối hàm mới lưu lại.\n*/\nconst samples = flow.get(\"historySamplesDb\") ?? [];\n\nif (\n    Number.isFinite(air_temperature) &&\n    air_temperature >= -40 &&\n    air_temperature <= 80\n) {\n    samples.push({\n        field: \"air_temperature\",\n        value: air_temperature\n    });\n}\n\nif (\n    Number.isFinite(air_humidity) &&\n    air_humidity >= 0 &&\n    air_humidity <= 100\n) {\n    samples.push({\n        field: \"air_humidity\",\n        value: air_humidity\n    });\n}\n\nif (\n    Number.isFinite(soil_moisture) &&\n    soil_moisture >= 0 &&\n    soil_moisture <= 100\n) {\n    samples.push({\n        field: \"soil_moisture\",\n        value: soil_moisture\n    });\n}\n\nflow.set(\"historySamplesDb\", samples);\n\nreturn null;",
         "outputs": 1,
@@ -1308,9 +1311,9 @@
         ]
     },
     {
-        "id": "2636b04f7c9af0fb",
+        "id": "e713fc2702eaba6e",
         "type": "inject",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Lưu lịch sử mỗi 1 phút",
         "props": [
             {
@@ -1332,14 +1335,14 @@
         "y": 540,
         "wires": [
             [
-                "a5a6167e9f7bcd97"
+                "7faf9e8b5425801b"
             ]
         ]
     },
     {
-        "id": "a5a6167e9f7bcd97",
+        "id": "7faf9e8b5425801b",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "lưu dữ liệu lên superbase",
         "func": "const samples = flow.get(\"historySamplesDb\") ?? [];\n\nif (samples.length === 0) {\n    node.status({\n        fill: \"yellow\",\n        shape: \"ring\",\n        text: \"Chưa nhận mẫu mới trong chu kỳ này\"\n    });\n\n    return null;\n}\n\nconst baseUrl = env.get(\"SUPABASE_URL\")?.replace(/\\/+$/, \"\");\nconst secretKey = env.get(\"SUPABASE_SECRET_KEY\");\n\nif (!baseUrl || !secretKey) {\n    node.error(\"Thiếu SUPABASE_URL hoặc SUPABASE_SECRET_KEY\");\n    return null;\n}\n\nconst row = {\n    measured_at: new Date().toISOString(),\n    air_temperature: null,\n    air_humidity: null,\n    soil_moisture: null\n};\n\nfor (const field of [\n    \"air_temperature\",\n    \"air_humidity\",\n    \"soil_moisture\"\n]) {\n    const values = samples.filter(sample => sample.field === field);\n\n    if (values.length > 0) {\n        const total = values.reduce(\n            (sum, sample) => sum + sample.value,\n            0\n        );\n\n        row[field] = Number(\n            (total / values.length).toFixed(2)\n        );\n    }\n}\n\ndelete msg.method;\nmsg.url = `${baseUrl}/rest/v1/sensor_history`;\n\nmsg.headers = {\n    apikey: secretKey,\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = row;\n\n// Xóa bộ đệm sau khi chuẩn bị yêu cầu gửi.\n// Giống cách cũ: bước này chưa đợi HTTP xác nhận ghi thành công.\nflow.set(\"historySamplesDb\", []);\n\nreturn msg;",
         "outputs": 1,
@@ -1352,14 +1355,14 @@
         "y": 540,
         "wires": [
             [
-                "baf9294db8dad25a"
+                "d170443f481fcf62"
             ]
         ]
     },
     {
-        "id": "baf9294db8dad25a",
+        "id": "d170443f481fcf62",
         "type": "http request",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "",
         "method": "POST",
         "ret": "txt",
@@ -1376,14 +1379,14 @@
         "y": 540,
         "wires": [
             [
-                "43748b6e56c36708"
+                "30670d15f1f9cc8f"
             ]
         ]
     },
     {
-        "id": "43748b6e56c36708",
+        "id": "30670d15f1f9cc8f",
         "type": "debug",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "debug 1",
         "active": true,
         "tosidebar": true,
@@ -1398,9 +1401,9 @@
         "wires": []
     },
     {
-        "id": "df41c58c617eeaaf",
+        "id": "c80ff965fd229e09",
         "type": "debug",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "debug 2",
         "active": true,
         "tosidebar": true,
@@ -1415,9 +1418,9 @@
         "wires": []
     },
     {
-        "id": "5908146a7baa9455",
+        "id": "f910aee28bf0f37f",
         "type": "mqtt in",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Nhận độ ẩm đất (MQTT)",
         "topic": "iot/demo82641/soil",
         "qos": "2",
@@ -1431,14 +1434,14 @@
         "y": 320,
         "wires": [
             [
-                "e0914190228c8abe"
+                "1912cb2416feae35"
             ]
         ]
     },
     {
-        "id": "e0914190228c8abe",
+        "id": "1912cb2416feae35",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kiểm tra độ ẩm đất",
         "func": "let value = msg.payload;\nif (typeof value === \"string\") {\n    const text = value.trim();\n    if (text.startsWith(\"{\")) {\n        try {\n            value = JSON.parse(text)?.soil_moisture;\n        } catch {\n            value = undefined;\n        }\n    } else {\n        value = text;\n    }\n} else if (value && typeof value === \"object\") {\n    value = value.soil_moisture;\n}\n\nif (typeof value === \"string\" && /^\\d+(?:\\.\\d+)?$/.test(value.trim())) {\n    value = Number(value);\n}\nif (!Number.isFinite(value) || value < 0 || value > 100) {\n    node.warn(\"Bỏ qua số đo độ ẩm đất không hợp lệ\");\n    return null;\n}\nreturn [\n    { payload: value, topic: \"soil_moisture\" },\n    { payload: { soil_moisture: value } }\n];",
         "outputs": 2,
@@ -1451,18 +1454,18 @@
         "y": 320,
         "wires": [
             [
-                "94bbb6dcc5e5dad4"
+                "235acd7b97796c93"
             ],
             [
-                "bdae5b5e023e7139",
-                "ca4de6eeae13ef38"
+                "d37b9b86e852103f",
+                "0a73735a2ea69a38"
             ]
         ]
     },
     {
-        "id": "4a68eec50ed05187",
+        "id": "f262a03d123d10cf",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kiểm tra đăng ký",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst data = msg.payload ?? {};\nmsg = { _client: { socketId } };\n\nconst username = String(data.username || \"\")\n    .trim()\n    .toLowerCase();\n\nconst password = String(data.password || \"\");\nconst confirm = String(data.confirmPassword || \"\");\n\nfunction fail(message) {\n    msg.payload = message;\n    return [null, msg];\n}\n\n// Kiểm tra username\nif (!/^[a-z0-9_]{3,30}$/.test(username)) {\n    return fail(\"Tên đăng nhập không hợp lệ\");\n}\n\n// Kiểm tra mật khẩu\nif (password.length < 8) {\n    return fail(\"Mật khẩu phải có ít nhất 8 ký tự\");\n}\n\nif (Buffer.byteLength(password, \"utf8\") > 72) {\n    return fail(\"Mật khẩu quá dài\");\n}\n\nif (password !== confirm) {\n    return fail(\"Mật khẩu xác nhận không khớp\");\n}\n\n// Chuẩn bị SQL\nmsg.query = `\n    INSERT INTO public.users (\n        username,\n        password_hash,\n        role\n    )\n    VALUES (\n        $1,\n        extensions.crypt(\n            $2,\n            extensions.gen_salt('bf', 12)\n        ),\n        'user'\n    )\n    ON CONFLICT (username) DO NOTHING\n    RETURNING id, username;\n`;\n\nmsg.params = [username, password];\n\n// Xóa payload chứa mật khẩu\ndelete msg.payload;\n\nreturn [msg, null];",
         "outputs": 2,
@@ -1475,17 +1478,17 @@
         "y": 1400,
         "wires": [
             [
-                "229dbb26b3130415"
+                "d94b181fca8edeec"
             ],
             [
-                "4707d502265024f8"
+                "f73e2f7005bb68ff"
             ]
         ]
     },
     {
-        "id": "e62d0f80d83c4c6e",
+        "id": "84e674d11bae4851",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kiểm tra đăng nhập",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst data = msg.payload ?? {};\nmsg = { _client: { socketId } };\n\nconst username = String(data.username || \"\")\n    .trim()\n    .toLowerCase();\n\nconst password = String(data.password || \"\");\n\n// Kiểm tra dữ liệu\nif (!username || !password) {\n    msg.payload = \"Vui lòng nhập đầy đủ thông tin\";\n    return [null, msg];\n}\n\nif (Buffer.byteLength(password, \"utf8\") > 72) {\n    msg.payload = \"Mật khẩu không hợp lệ\";\n    return [null, msg];\n}\n\nmsg.query = `\n    SELECT id, username, role\n    FROM public.users\n    WHERE username = $1\n    AND password_hash = extensions.crypt($2, password_hash)\n    AND is_active = true\n`;\n\nmsg.params = [username, password];\n\ndelete msg.payload;\n\nreturn [msg, null];",
         "outputs": 2,
@@ -1498,17 +1501,17 @@
         "y": 1500,
         "wires": [
             [
-                "e48c3087cf90cc86"
+                "551e70a1acf6b696"
             ],
             [
-                "4707d502265024f8"
+                "f73e2f7005bb68ff"
             ]
         ]
     },
     {
-        "id": "229dbb26b3130415",
+        "id": "d94b181fca8edeec",
         "type": "postgresql",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Tạo tài khoản",
         "query": "",
         "postgreSQLConfig": "3a3aa4415fe8da13",
@@ -1519,14 +1522,14 @@
         "y": 1380,
         "wires": [
             [
-                "ed820d16631682a2"
+                "3147d351d7a5bf36"
             ]
         ]
     },
     {
-        "id": "e48c3087cf90cc86",
+        "id": "551e70a1acf6b696",
         "type": "postgresql",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Tìm tài khoản",
         "query": "",
         "postgreSQLConfig": "3a3aa4415fe8da13",
@@ -1537,14 +1540,14 @@
         "y": 1480,
         "wires": [
             [
-                "31eb6d2f8dca8cfd"
+                "edc34647380384a2"
             ]
         ]
     },
     {
-        "id": "ed820d16631682a2",
+        "id": "3147d351d7a5bf36",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kết quả đăng ký",
         "func": "const user = msg.payload?.[0];\n\n// Xóa dữ liệu SQL chứa mật khẩu\ndelete msg.params;\ndelete msg.query;\n\nif (!user) {\n    msg.payload = \"Tên đăng nhập đã tồn tại\";\n    return [null, msg, null];\n}\n\n// Thông báo thành công\nconst successMsg = {\n    _client: msg._client,\n    payload: \"Đăng ký thành công!\"\n};\n\n// Chuyển về trang Login\nconst redirectMsg = {\n    _client: msg._client,\n    payload: {\n        page: \"Đăng nhập\"\n    }\n};\n\nreturn [successMsg, null, redirectMsg];",
         "outputs": 3,
@@ -1557,20 +1560,20 @@
         "y": 1380,
         "wires": [
             [
-                "825f92168257eb09"
+                "c888a3de67671638"
             ],
             [
-                "4707d502265024f8"
+                "f73e2f7005bb68ff"
             ],
             [
-                "32f04ca42f786ebb"
+                "c0d0356983ebd6d2"
             ]
         ]
     },
     {
-        "id": "31eb6d2f8dca8cfd",
+        "id": "edc34647380384a2",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Tạo mã phiên",
         "func": "const user = msg.payload?.[0];\n\n// Xóa params cũ chứa mật khẩu\ndelete msg.params;\n\nif (!user) {\n    msg.payload = \"Sai tài khoản hoặc mật khẩu\";\n    return [null, msg];\n}\n\nif (!msg._client?.socketId) {\n    msg.payload = \"Không tìm thấy kết nối\";\n    return [null, msg];\n}\n\n// Tạo session token ngẫu nhiên\nconst sessionToken = crypto\n    .randomBytes(32)\n    .toString(\"hex\");\n\n// Hash token bằng SHA256\nconst sessionHash = crypto\n    .createHash(\"sha256\")\n    .update(sessionToken)\n    .digest(\"hex\");\n\n// Lưu tạm thông tin\nmsg.sessionToken = sessionToken;\nmsg.sessionHash = sessionHash;\n\n// Chuẩn bị INSERT session\nmsg.query = `\n    INSERT INTO public.sessions (\n        token_hash,\n        user_id,\n        expires_at\n    )\n    VALUES ($1, $2, now() + interval '24 hours')\n    RETURNING user_id, expires_at\n`;\n\nmsg.params = [sessionHash, user.id];\n\nreturn [msg, null];",
         "outputs": 2,
@@ -1588,17 +1591,17 @@
         "y": 1500,
         "wires": [
             [
-                "073d255b7c240f91"
+                "6a25aed3ad4a981d"
             ],
             [
-                "4707d502265024f8"
+                "f73e2f7005bb68ff"
             ]
         ]
     },
     {
-        "id": "073d255b7c240f91",
+        "id": "6a25aed3ad4a981d",
         "type": "postgresql",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Lưu phiên đăng nhập",
         "query": "",
         "postgreSQLConfig": "3a3aa4415fe8da13",
@@ -1609,14 +1612,14 @@
         "y": 1480,
         "wires": [
             [
-                "3cc5bc04d9e0cc60"
+                "007cdab4866f9fe1"
             ]
         ]
     },
     {
-        "id": "3cc5bc04d9e0cc60",
+        "id": "007cdab4866f9fe1",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kết quả đăng nhập",
         "func": "const session = msg.payload?.[0];\n\nif (!session) {\n    return [\n        null,\n        null,\n        {\n            _client: msg._client,\n            payload: \"Không thể tạo phiên đăng nhập\"\n        }\n    ];\n}\n\nconst socketId = msg._client.socketId;\n\n// Lưu liên kết session vào RAM\nflow.set(\n    \"auth_\" + socketId,\n    msg.sessionHash\n);\n\n// Gửi token về đúng client\nconst tokenMsg = {\n    _client: msg._client,\n    topic: \"save_session\",\n    payload: msg.sessionToken\n};\n\n// Thông báo đăng nhập thành công\nconst successMsg = {\n    _client: msg._client,\n    payload: \"Đăng nhập thành công!\"\n};\n\nreturn [tokenMsg, successMsg, null];",
         "outputs": 3,
@@ -1629,21 +1632,21 @@
         "y": 1500,
         "wires": [
             [
-                "0d7172c66f0dc1a0"
+                "5ab7954ae496f117"
             ],
             [
-                "825f92168257eb09",
-                "d59ba1891617f305"
+                "c888a3de67671638",
+                "45c242059a7d85cf"
             ],
             [
-                "4707d502265024f8"
+                "f73e2f7005bb68ff"
             ]
         ]
     },
     {
-        "id": "0d7172c66f0dc1a0",
+        "id": "5ab7954ae496f117",
         "type": "ui-template",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "",
         "page": "",
         "ui": "cb01-base",
@@ -1663,14 +1666,14 @@
         "y": 1640,
         "wires": [
             [
-                "754cca844a12b08b"
+                "588fbe82ac14cc99"
             ]
         ]
     },
     {
-        "id": "754cca844a12b08b",
+        "id": "588fbe82ac14cc99",
         "type": "switch",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Sự kiện phiên",
         "property": "topic",
         "propertyType": "msg",
@@ -1693,17 +1696,17 @@
         "y": 1760,
         "wires": [
             [
-                "d15eb6080cb603b7"
+                "e8788c98b681e047"
             ],
             [
-                "0aab9e230ee99678"
+                "ef1660ea950401d2"
             ]
         ]
     },
     {
-        "id": "d15eb6080cb603b7",
+        "id": "e8788c98b681e047",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Về trang Nhà kính mini",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId || !flow.get(\"auth_\" + socketId)) return null;\nreturn { _client: { socketId }, payload: { page: \"Nhà kính mini\" } };",
         "outputs": 1,
@@ -1716,14 +1719,14 @@
         "y": 1600,
         "wires": [
             [
-                "32f04ca42f786ebb"
+                "c0d0356983ebd6d2"
             ]
         ]
     },
     {
-        "id": "0aab9e230ee99678",
+        "id": "ef1660ea950401d2",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kiểm tra mã phiên",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst token = msg.payload;\nif (typeof token !== \"string\" || !/^[a-f0-9]{64}$/.test(token)) {\n    flow.set(\"auth_\" + socketId, undefined);\n    return [null, { _client: { socketId } }];\n}\nconst sessionHash = crypto.createHash(\"sha256\").update(token).digest(\"hex\");\nreturn [{\n    _client: { socketId },\n    sessionHash,\n    params: [sessionHash]\n}, null];",
         "outputs": 2,
@@ -1741,17 +1744,17 @@
         "y": 1680,
         "wires": [
             [
-                "dd718b40ba13f54c"
+                "35c118ac84cf8295"
             ],
             [
-                "75874e547a1ac1c1"
+                "97cfd52c85b175ad"
             ]
         ]
     },
     {
-        "id": "dd718b40ba13f54c",
+        "id": "35c118ac84cf8295",
         "type": "postgresql",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Đọc phiên đã lưu",
         "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
         "postgreSQLConfig": "3a3aa4415fe8da13",
@@ -1762,14 +1765,14 @@
         "y": 1680,
         "wires": [
             [
-                "6c279a1d3926a2df"
+                "74affe10b3b3b8e3"
             ]
         ]
     },
     {
-        "id": "6c279a1d3926a2df",
+        "id": "74affe10b3b3b8e3",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Khôi phục phiên đăng nhập",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\n\nif (!msg.payload?.[0]) {\n    flow.set(\"auth_\" + socketId, undefined);\n    return [null, { _client: { socketId }, topic: \"clear_session\", payload: true }];\n}\n\nflow.set(\"auth_\" + socketId, msg.sessionHash);\nreturn [{ _client: { socketId } }, null];",
         "outputs": 2,
@@ -1782,18 +1785,18 @@
         "y": 1680,
         "wires": [
             [
-                "d59ba1891617f305"
+                "45c242059a7d85cf"
             ],
             [
-                "0d7172c66f0dc1a0",
-                "75874e547a1ac1c1"
+                "5ab7954ae496f117",
+                "97cfd52c85b175ad"
             ]
         ]
     },
     {
-        "id": "d59ba1891617f305",
+        "id": "45c242059a7d85cf",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Đã đăng nhập",
         "func": "msg.payload = \"🟢 Đã đăng nhập\";\nreturn msg;",
         "outputs": 1,
@@ -1806,14 +1809,14 @@
         "y": 1540,
         "wires": [
             [
-                "0ed86dbaf9cafb5e"
+                "c213ab0167786628"
             ]
         ]
     },
     {
-        "id": "75874e547a1ac1c1",
+        "id": "97cfd52c85b175ad",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Chưa đăng nhập",
         "func": "msg.payload = \"🔴 Chưa đăng nhập\";\nreturn msg;",
         "outputs": 1,
@@ -1826,14 +1829,14 @@
         "y": 1700,
         "wires": [
             [
-                "0ed86dbaf9cafb5e"
+                "c213ab0167786628"
             ]
         ]
     },
     {
-        "id": "0ed86dbaf9cafb5e",
+        "id": "c213ab0167786628",
         "type": "ui-text",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "a771962daea637d5",
         "order": 2,
         "width": 0,
@@ -1855,9 +1858,9 @@
         "wires": []
     },
     {
-        "id": "bf27b311c24ade76",
+        "id": "ebc808c9992207cd",
         "type": "ui-button",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "a771962daea637d5",
         "name": "Đăng xuất",
         "label": "Đăng xuất",
@@ -1889,14 +1892,14 @@
         "y": 1700,
         "wires": [
             [
-                "c7ca2a66fd26806a"
+                "d2fb77f01b4fb280"
             ]
         ]
     },
     {
-        "id": "c7ca2a66fd26806a",
+        "id": "d2fb77f01b4fb280",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Chuẩn bị đăng xuất",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst sessionHash = flow.get(\"auth_\" + socketId);\nif (!sessionHash) return [null, { _client: { socketId } }];\nreturn [{ _client: { socketId }, sessionHash, params: [sessionHash] }, null];",
         "outputs": 2,
@@ -1909,17 +1912,17 @@
         "y": 1700,
         "wires": [
             [
-                "3db8d52b299beb37"
+                "57b18276273b4409"
             ],
             [
-                "e3ab6a598c531313"
+                "3cb3151cdb70ce6f"
             ]
         ]
     },
     {
-        "id": "3db8d52b299beb37",
+        "id": "57b18276273b4409",
         "type": "postgresql",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Thu hồi phiên",
         "query": "DELETE FROM public.sessions WHERE token_hash = $1;",
         "postgreSQLConfig": "3a3aa4415fe8da13",
@@ -1930,14 +1933,14 @@
         "y": 1640,
         "wires": [
             [
-                "e3ab6a598c531313"
+                "3cb3151cdb70ce6f"
             ]
         ]
     },
     {
-        "id": "e3ab6a598c531313",
+        "id": "3cb3151cdb70ce6f",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Hoàn tất đăng xuất",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nif (flow.get(\"auth_\" + socketId) !== msg.sessionHash) return null;\nflow.set(\"auth_\" + socketId, undefined);\nreturn [\n    { _client, topic: \"clear_session\", payload: true },\n    { _client, payload: \"Đăng xuất thành công\" },\n    { _client, payload: { page: \"Đăng nhập\" } }\n];",
         "outputs": 3,
@@ -1950,21 +1953,21 @@
         "y": 1740,
         "wires": [
             [
-                "0d7172c66f0dc1a0"
+                "5ab7954ae496f117"
             ],
             [
-                "75874e547a1ac1c1",
-                "825f92168257eb09"
+                "97cfd52c85b175ad",
+                "c888a3de67671638"
             ],
             [
-                "32f04ca42f786ebb"
+                "c0d0356983ebd6d2"
             ]
         ]
     },
     {
-        "id": "32f04ca42f786ebb",
+        "id": "c0d0356983ebd6d2",
         "type": "ui-control",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Chuyển trang tài khoản",
         "ui": "cb01-base",
         "events": "none",
@@ -1976,9 +1979,9 @@
         ]
     },
     {
-        "id": "2cabc433f8bb9e70",
+        "id": "cb01-session-connections",
         "type": "ui-control",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kết nối Dashboard",
         "ui": "cb01-base",
         "events": "connect",
@@ -1987,14 +1990,14 @@
         "y": 1600,
         "wires": [
             [
-                "3398ca1c876f01d5"
+                "cb01-discard-socket"
             ]
         ]
     },
     {
-        "id": "3398ca1c876f01d5",
+        "id": "cb01-discard-socket",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Dọn phiên WebSocket",
         "func": "const socketId = msg._client?.socketId;\nif (msg.payload === \"lost\" && socketId) flow.set(\"auth_\" + socketId, undefined);\nreturn null;",
         "outputs": 1,
@@ -2009,9 +2012,9 @@
         ]
     },
     {
-        "id": "825f92168257eb09",
+        "id": "c888a3de67671638",
         "type": "ui-notification",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "ui": "cb01-base",
         "position": "top right",
         "colorDefault": false,
@@ -2033,9 +2036,9 @@
         ]
     },
     {
-        "id": "4707d502265024f8",
+        "id": "f73e2f7005bb68ff",
         "type": "ui-notification",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "ui": "cb01-base",
         "position": "top right",
         "colorDefault": false,
@@ -2057,30 +2060,30 @@
         ]
     },
     {
-        "id": "70b3adb7d6a20cbd",
+        "id": "cb01-catch-accounts",
         "type": "catch",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Lỗi xử lý tài khoản",
         "scope": [
-            "229dbb26b3130415",
-            "e48c3087cf90cc86",
-            "073d255b7c240f91",
-            "dd718b40ba13f54c",
-            "3db8d52b299beb37"
+            "d94b181fca8edeec",
+            "551e70a1acf6b696",
+            "6a25aed3ad4a981d",
+            "35c118ac84cf8295",
+            "57b18276273b4409"
         ],
         "uncaught": false,
         "x": 1630,
         "y": 1960,
         "wires": [
             [
-                "273729e0a825dc3c"
+                "cb01-account-error"
             ]
         ]
     },
     {
-        "id": "273729e0a825dc3c",
+        "id": "cb01-account-error",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Báo lỗi tài khoản",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nreturn { _client: { socketId }, payload: \"Không thể truy cập dữ liệu tài khoản. Vui lòng thử lại.\" };",
         "outputs": 1,
@@ -2092,14 +2095,14 @@
         "y": 1920,
         "wires": [
             [
-                "4707d502265024f8"
+                "f73e2f7005bb68ff"
             ]
         ]
     },
     {
-        "id": "afc8101e50ddb7f0",
+        "id": "ff518a856599cca2",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Xác thực yêu cầu chatbot",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nconst sessionHash = flow.get(\"auth_\" + socketId);\nif (!sessionHash) {\n    return [null, { _client, payload: \"Vui lòng đăng nhập để hỏi chatbot.\" }];\n}\nconst question = msg.payload?.question;\nif (typeof question !== \"string\" || !question.trim() || question.length > 2000) {\n    return [null, { _client, payload: \"Hãy nhập câu hỏi dài từ 1 đến 2.000 ký tự.\" }];\n}\nreturn [{ _client, question: question.trim(), params: [sessionHash] }, null];",
         "outputs": 2,
@@ -2112,17 +2115,17 @@
         "y": 1160,
         "wires": [
             [
-                "ea83968075978318"
+                "1029d54a9d94c0e5"
             ],
             [
-                "d6d3d90f24f7417f"
+                "1393e2af3256af55"
             ]
         ]
     },
     {
-        "id": "ea83968075978318",
+        "id": "1029d54a9d94c0e5",
         "type": "postgresql",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kiểm tra phiên chatbot",
         "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
         "postgreSQLConfig": "3a3aa4415fe8da13",
@@ -2133,14 +2136,14 @@
         "y": 1160,
         "wires": [
             [
-                "7eba841887f1dc15"
+                "383879280c164566"
             ]
         ]
     },
     {
-        "id": "7eba841887f1dc15",
+        "id": "383879280c164566",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Cho phép hỏi chatbot",
         "func": "if (!msg.payload?.[0]) {\n    return [null, { _client: msg._client, payload: \"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.\" }];\n}\nreturn [{ _client: msg._client, payload: { question: msg.question } }, null];",
         "outputs": 2,
@@ -2153,17 +2156,17 @@
         "y": 1160,
         "wires": [
             [
-                "e3e5c9ca651782ca"
+                "66ba2b300d4721a9"
             ],
             [
-                "d6d3d90f24f7417f"
+                "1393e2af3256af55"
             ]
         ]
     },
     {
-        "id": "e3e5c9ca651782ca",
+        "id": "66ba2b300d4721a9",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Lấy 10 số đo gần nhất",
         "func": "//\n\n// Lấy câu hỏi người dùng\nconst question = typeof msg.payload === \"string\"\n    ? msg.payload\n    : msg.payload?.question;\n\nif (!question || !question.trim()) {\n    return null;\n}\n\nmsg.question = question.trim();\n\n// Lấy 10 bản ghi mới nhất từ Supabase\nmsg.query = `\n    SELECT\n        measured_at,\n        air_temperature,\n        air_humidity,\n        soil_moisture\n    FROM public.sensor_history\n    ORDER BY measured_at DESC, id DESC\n    LIMIT 10;\n`;\n\nreturn msg;",
         "outputs": 1,
@@ -2176,14 +2179,14 @@
         "y": 1160,
         "wires": [
             [
-                "b8c8f52231f20f22"
+                "275f9d8de26d0df4"
             ]
         ]
     },
     {
-        "id": "b8c8f52231f20f22",
+        "id": "275f9d8de26d0df4",
         "type": "postgresql",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Đọc lịch sử cho chatbot",
         "query": "",
         "postgreSQLConfig": "3a3aa4415fe8da13",
@@ -2194,14 +2197,14 @@
         "y": 1160,
         "wires": [
             [
-                "da65c0fec7cec0cb"
+                "d71c055bca7d3b0e"
             ]
         ]
     },
     {
-        "id": "da65c0fec7cec0cb",
+        "id": "d71c055bca7d3b0e",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Chuẩn bị yêu cầu Gemini",
         "func": "const records = msg.payload;\nconst question = msg.question;\nconst _client = msg._client;\nmsg = { _client };\n\nif (!Array.isArray(records) || records.length === 0) {\n    msg.payload = \"Chưa có dữ liệu cảm biến.\";\n    return [null, msg];\n}\n\nconst apiKey = env.get(\"GEMINI_API_KEY\");\n\nif (!apiKey) {\n    msg.payload = \"Chưa cấu hình Gemini API Key.\";\n    return [null, msg];\n}\n\nconst model = env.get(\"GEMINI_MODEL\") || \"gemini-3.5-flash-lite\";\nmsg.url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;\n\nmsg.method = \"POST\";\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"x-goog-api-key\": apiKey\n};\n\nconst waterSetting = env.get(\"CB01_SOIL_WATER_MIN\");\nconst waterMin = Number(waterSetting);\nconst waterRule = typeof waterSetting === \"string\" && waterSetting.trim() &&\n    Number.isFinite(waterMin) && waterMin >= 0 && waterMin <= 100\n    ? `Ngưỡng độ ẩm tối thiểu để cân nhắc tưới: ${waterMin}%.`\n    : \"Chưa cấu hình ngưỡng tưới.\";\nmsg.requestTimeout = 20000;\n\nconst prompt = `\nBạn là trợ lý AI cho hệ thống trồng cây tự động.\n\nQUY TẮC:\n- Trả lời bằng tiếng Việt.\n- Chỉ sử dụng dữ liệu được cung cấp.\n- Giá trị null là số đo chưa có. Nếu dữ liệu thiếu, nói rõ.\n- Chỉ tư vấn tưới theo ngưỡng đã được cung cấp.\n- Không tự bịa số liệu.\n- Dữ liệu sắp xếp từ mới nhất đến cũ nhất.\n- Trả lời ngắn gọn, dễ hiểu.\n\n${waterRule}\n\nDỮ LIỆU TỐI ĐA 10 LẦN ĐO:\n${JSON.stringify(records)}\n\nCÂU HỎI NGƯỜI DÙNG:\n${question}\n`;\n\nmsg.payload = {\n    contents: [\n        {\n            role: \"user\",\n            parts: [{ text: prompt }]\n        }\n    ]\n};\n\nreturn [msg, null];",
         "outputs": 2,
@@ -2214,17 +2217,17 @@
         "y": 1100,
         "wires": [
             [
-                "17435f1195502684"
+                "43ee6067c9af2638"
             ],
             [
-                "d6d3d90f24f7417f"
+                "1393e2af3256af55"
             ]
         ]
     },
     {
-        "id": "17435f1195502684",
+        "id": "43ee6067c9af2638",
         "type": "http request",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Gọi Gemini",
         "method": "use",
         "ret": "obj",
@@ -2241,14 +2244,14 @@
         "y": 1100,
         "wires": [
             [
-                "1852773c5e11c355"
+                "82851c733272e619"
             ]
         ]
     },
     {
-        "id": "1852773c5e11c355",
+        "id": "82851c733272e619",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Đọc câu trả lời Gemini",
         "func": "const candidates = msg.payload?.candidates;\nconst reply = Number(msg.statusCode) >= 200 && Number(msg.statusCode) < 300 && Array.isArray(candidates)\n    ? candidates.flatMap(candidate => Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [])\n        .map(part => typeof part?.text === \"string\" && part.thought !== true ? part.text : \"\").join(\"\\n\").trim()\n    : \"\";\nreturn { _client: msg._client, payload: reply ||\n    (Number(msg.statusCode) === 200 ? \"Gemini chưa có câu trả lời.\" : \"Không gọi được Gemini. Vui lòng thử lại.\") };",
         "outputs": 1,
@@ -2261,33 +2264,33 @@
         "y": 1100,
         "wires": [
             [
-                "d6d3d90f24f7417f"
+                "1393e2af3256af55"
             ]
         ]
     },
     {
-        "id": "516d73dc2d9b3540",
+        "id": "cb01-catch-chat",
         "type": "catch",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Lỗi truy vấn chatbot",
         "scope": [
-            "ea83968075978318",
-            "b8c8f52231f20f22",
-            "17435f1195502684"
+            "1029d54a9d94c0e5",
+            "275f9d8de26d0df4",
+            "43ee6067c9af2638"
         ],
         "uncaught": false,
         "x": 1620,
         "y": 1210,
         "wires": [
             [
-                "77d58eaf7f73bc5f"
+                "cb01-chat-error"
             ]
         ]
     },
     {
-        "id": "77d58eaf7f73bc5f",
+        "id": "cb01-chat-error",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Báo lỗi chatbot",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nreturn { _client: { socketId }, payload: \"Không lấy được dữ liệu cho chatbot. Vui lòng thử lại.\" };",
         "outputs": 1,
@@ -2299,14 +2302,14 @@
         "y": 1210,
         "wires": [
             [
-                "d6d3d90f24f7417f"
+                "1393e2af3256af55"
             ]
         ]
     },
     {
-        "id": "41bcd17f5b71c164",
+        "id": "e2ddc9c9010f1ec1",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Xác thực yêu cầu dự báo",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nconst sessionHash = flow.get(\"auth_\" + socketId);\nif (!sessionHash) {\n    return [null, { _client, payload: \"Vui lòng đăng nhập để xem dự báo.\" }];\n}\nreturn [{\n    _client,\n    _forecastRequestedAt: new Date().toISOString(),\n    params: [sessionHash]\n}, null];",
         "outputs": 2,
@@ -2319,17 +2322,17 @@
         "y": 1280,
         "wires": [
             [
-                "3e5c5c77278419ed"
+                "234b82160fc12fa1"
             ],
             [
-                "6141d5f5926dd9dd"
+                "922cfcc06a5783f8"
             ]
         ]
     },
     {
-        "id": "3e5c5c77278419ed",
+        "id": "234b82160fc12fa1",
         "type": "postgresql",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Kiểm tra phiên dự báo",
         "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
         "postgreSQLConfig": "3a3aa4415fe8da13",
@@ -2340,14 +2343,14 @@
         "y": 1280,
         "wires": [
             [
-                "268e63edc483cfa3"
+                "5ccb46addbb66866"
             ]
         ]
     },
     {
-        "id": "268e63edc483cfa3",
+        "id": "5ccb46addbb66866",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Cho phép xem dự báo",
         "func": "if (!msg.payload?.[0]) {\n    return [null, { _client: msg._client, payload: \"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.\" }];\n}\nmsg.params = [msg._forecastRequestedAt];\nreturn [msg, null];",
         "outputs": 2,
@@ -2360,17 +2363,17 @@
         "y": 1280,
         "wires": [
             [
-                "7fa7e44e23c7109c"
+                "93712bd11f901414"
             ],
             [
-                "6141d5f5926dd9dd"
+                "922cfcc06a5783f8"
             ]
         ]
     },
     {
-        "id": "7fa7e44e23c7109c",
+        "id": "93712bd11f901414",
         "type": "postgresql",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Cảm biến không khí 12 giờ",
         "query": "SELECT measured_at, air_temperature, air_humidity\nFROM public.sensor_history\nWHERE measured_at >= date_trunc('hour', $1::timestamptz) - interval '11 hours 5 minutes'\n  AND measured_at <= LEAST(date_trunc('hour', $1::timestamptz) + interval '5 minutes', $1::timestamptz)\n  AND air_temperature IS NOT NULL\n  AND air_humidity IS NOT NULL\nORDER BY measured_at ASC, id ASC;",
         "postgreSQLConfig": "3a3aa4415fe8da13",
@@ -2381,14 +2384,14 @@
         "y": 1280,
         "wires": [
             [
-                "3f2dfe58442c73b7"
+                "5cc245a837c4234a"
             ]
         ]
     },
     {
-        "id": "3f2dfe58442c73b7",
+        "id": "5cc245a837c4234a",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Gửi số đo tới API V2",
         "func": "const _client = msg._client;\nif (!Array.isArray(msg.payload) || msg.payload.length === 0) {\n    return [null, { _client, payload: \"Chưa có số đo DHT22 để dự báo.\" }];\n}\nreturn [{\n    _client,\n    url: env.get(\"CB01_FORECAST_V2_URL\") || \"http://127.0.0.1:8002/v2/predict\",\n    requestTimeout: 20000,\n    headers: { \"Content-Type\": \"application/json\" },\n    payload: { data: msg.payload, requested_at: msg._forecastRequestedAt }\n}, null];",
         "outputs": 2,
@@ -2401,17 +2404,17 @@
         "y": 1280,
         "wires": [
             [
-                "9bb0c7c9db74e8da"
+                "43c8d3e30ce5915a"
             ],
             [
-                "6141d5f5926dd9dd"
+                "922cfcc06a5783f8"
             ]
         ]
     },
     {
-        "id": "9bb0c7c9db74e8da",
+        "id": "43c8d3e30ce5915a",
         "type": "http request",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "API dự báo V2",
         "method": "POST",
         "ret": "obj",
@@ -2428,14 +2431,14 @@
         "y": 1280,
         "wires": [
             [
-                "69448362ca0e3461"
+                "27c6b1d55a109595"
             ]
         ]
     },
     {
-        "id": "69448362ca0e3461",
+        "id": "27c6b1d55a109595",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Hiển thị kết quả V2",
         "func": "const _client = msg._client;\nconst result = msg.payload;\nconst toPoint = (row, series) => {\n    const time = Date.parse(row?.measured_at);\n    const value = row?.air_temperature;\n    if (!Number.isFinite(time) || !Number.isFinite(value)) return null;\n    return { series, x: time, y: value };\n};\n\nconst input = Array.isArray(result?.input)\n    ? result.input.map(row => toPoint(row, \"Thực tế\")).filter(Boolean)\n    : [];\nconst predictions = Array.isArray(result?.predictions)\n    ? result.predictions.map(row => toPoint(row, \"Dự báo\")).filter(Boolean)\n    : [];\nif (Number(msg.statusCode) !== 200 || !input.length || !predictions.length) {\n    return [\n        { _client, action: \"replace\", payload: [] },\n        { _client, payload: \"Chưa lấy được dự báo V2. Hãy kiểm tra dữ liệu DHT22 và dịch vụ dự báo.\" }\n    ];\n}\n\nconst last = input[input.length - 1];\nconst clock = new Intl.DateTimeFormat(\"vi-VN\", {\n    timeZone: \"Asia/Ho_Chi_Minh\", hour: \"2-digit\", minute: \"2-digit\", hourCycle: \"h23\"\n});\nconst text = predictions.map(point => `${clock.format(point.x)}: ${point.y.toFixed(2)} °C`).join(\"  |  \");\nreturn [\n    { _client, action: \"replace\", payload: [...input, { ...last, series: \"Dự báo\" }, ...predictions] },\n    { _client, payload: text }\n];",
         "outputs": 2,
@@ -2448,17 +2451,17 @@
         "y": 1280,
         "wires": [
             [
-                "686ccfa6baf7d066"
+                "c67838044eac2096"
             ],
             [
-                "6141d5f5926dd9dd"
+                "922cfcc06a5783f8"
             ]
         ]
     },
     {
-        "id": "686ccfa6baf7d066",
+        "id": "c67838044eac2096",
         "type": "ui-chart",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "76a18d6a3a2777a7",
         "name": "Biểu đồ dự báo V2",
         "label": "Số đo thực tế và dự báo 3 giờ",
@@ -2518,28 +2521,28 @@
         ]
     },
     {
-        "id": "ff0f28df6be3d299",
+        "id": "cb01-catch-forecast",
         "type": "catch",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Lỗi truy vấn dự báo",
         "scope": [
-            "3e5c5c77278419ed",
-            "7fa7e44e23c7109c",
-            "9bb0c7c9db74e8da"
+            "234b82160fc12fa1",
+            "93712bd11f901414",
+            "43c8d3e30ce5915a"
         ],
         "uncaught": false,
         "x": 1600,
         "y": 1380,
         "wires": [
             [
-                "a59b5358a5728978"
+                "cb01-forecast-error"
             ]
         ]
     },
     {
-        "id": "a59b5358a5728978",
+        "id": "cb01-forecast-error",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Báo lỗi dự báo",
         "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nreturn [\n    { _client, action: \"replace\", payload: [] },\n    { _client, payload: \"Chưa lấy được dự báo V2. Hãy kiểm tra dữ liệu DHT22 và dịch vụ dự báo.\" }\n];",
         "outputs": 2,
@@ -2551,17 +2554,17 @@
         "y": 1380,
         "wires": [
             [
-                "686ccfa6baf7d066"
+                "c67838044eac2096"
             ],
             [
-                "6141d5f5926dd9dd"
+                "922cfcc06a5783f8"
             ]
         ]
     },
     {
-        "id": "4e32317482ae7418",
+        "id": "f2f977ec0bb606b0",
         "type": "ui-chart",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "a4283e0caa33d0be",
         "name": "nhiệt độ ",
         "label": "Nhiệt độ không khí (°C)",
@@ -2621,9 +2624,9 @@
         ]
     },
     {
-        "id": "8be83f040563f2e8",
+        "id": "f063d36f150e871e",
         "type": "ui-chart",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "a4283e0caa33d0be",
         "name": "độ ẩm không khí",
         "label": "Độ ẩm không khí (%)",
@@ -2683,9 +2686,9 @@
         ]
     },
     {
-        "id": "684dc8c2aef98a98",
+        "id": "650d4ec62b787e79",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Chuẩn bị dữ liệu",
         "func": "const success = msg.statusCode === 200 || msg.statusCode === 206\nif (!success || !Array.isArray(msg.payload)) {\n    node.status({ fill: \"red\", shape: \"ring\", text: `HTTP ${msg.statusCode}` })\n    node.warn(`Lỗi tải lịch sử, HTTP ${msg.statusCode}`)\n    return null\n}\n\nconst history = msg.history\nconst page = msg.payload\n/*\nSau đó đọc tổng số bản ghi từ header content-range\nvd: content-range: 0-499/1200\nCó nghĩa là:\n- Trang vừa nhận chứa các bản ghi thứ 0 đến 499.\n- Tổng cộng có 1.200 bản ghi khớp khoảng thời gian đã chọn.\n */\nconst contentRange = msg.headers?.[\"content-range\"]\nconst totalText = contentRange?.split(\"/\")[1]\nconst total = totalText && /^\\d+$/.test(totalText) ? Number(totalText) : NaN\nif (!history || !Array.isArray(history.rows) || !Number.isFinite(total)) {\n    node.warn(\"Phản hồi thiếu thông tin phân trang\")\n    return null\n}\n\nhistory.rows.push(...page)\nif (history.rows.length < total) {\n    if (page.length === 0) {\n        node.warn(\"Truy vấn bị dừng khi chưa lấy đủ dữ liệu\")\n        return null\n    }\n    msg.url = `${history.queryUrl}&offset=${history.rows.length}`\n    msg.headers = {\n        apikey: env.get(\"SUPABASE_SECRET_KEY\"),\n        Prefer: \"count=exact\"\n    }\n    delete msg.payload\n    return [null, msg]\n}\n\nnode.status({\n    fill: history.rows.length ? \"green\" : \"yellow\",\n    shape: \"dot\",\n    text: history.rows.length ? `${history.rows.length} bản ghi` : \"Không có dữ liệu trong khoảng đã chọn\"\n})\nreturn [{\n    _client: msg._client,\n    topic: \"Nhà kính\",\n    action: \"replace\",\n    /*Supabase trả chuỗi thời gian, ví dụ \"2026-11-17T23:11:00Z\".\nNode-RED chạy Date.parse() để đổi chuỗi đó thành số mili giây tính từ mốc Unix.\nTrình duyệt nhận số này, chart hiển thị thành ngày giờ theo múi giờ của trình duyệt. */\n    payload: history.rows.map(row => ({\n        measured_at: Date.parse(row.measured_at),\n        air_temperature: row.air_temperature,\n        air_humidity: row.air_humidity,\n        soil_moisture: row.soil_moisture\n    }))\n}, null]",
         "outputs": 2,
@@ -2698,20 +2701,20 @@
         "y": 880,
         "wires": [
             [
-                "8be83f040563f2e8",
-                "4e32317482ae7418",
-                "6937770941051425",
-                "eff954acff874a62"
+                "f063d36f150e871e",
+                "f2f977ec0bb606b0",
+                "48170632972e4132",
+                "e8d9dc37e5d5ecf4"
             ],
             [
-                "6cb615502b57ef8c"
+                "2a7761f172883994"
             ]
         ]
     },
     {
-        "id": "f896aa2481ba1915",
+        "id": "c1272c21e906f436",
         "type": "ui-template",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "",
         "page": "cb01-page",
         "ui": "",
@@ -2734,9 +2737,9 @@
         ]
     },
     {
-        "id": "6937770941051425",
+        "id": "48170632972e4132",
         "type": "ui-chart",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "a4283e0caa33d0be",
         "name": "độ ẩm đất",
         "label": "Độ ẩm đất (%)",
@@ -2796,9 +2799,9 @@
         ]
     },
     {
-        "id": "69bd98e3b72a39af",
+        "id": "0958f58edea73dae",
         "type": "ui-template",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "group": "a4283e0caa33d0be",
         "page": "",
         "ui": "",
@@ -2818,14 +2821,14 @@
         "y": 960,
         "wires": [
             [
-                "9efd11c1a81306fe"
+                "c16981bf8cb8b145"
             ]
         ]
     },
     {
-        "id": "9efd11c1a81306fe",
+        "id": "c16981bf8cb8b145",
         "type": "function",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "Truy vấn lịch sử",
         "func": "const all = msg.payload === \"all\"\nconst hours = Number(msg.payload)\nif (!all && ![12, 24, 168, 720].includes(hours)) return null\n\nconst baseUrl = env.get(\"SUPABASE_URL\")?.replace(/\\/+$/, \"\")\nconst secretKey = env.get(\"SUPABASE_SECRET_KEY\")\nif (!baseUrl || !secretKey) {\n    node.error(\"Thiếu cấu hình Supabase\")\n    return null\n}\n\nconst end = new Date()\nconst start = all ? null : new Date(end.getTime() - hours * 3600000)\n/*Function tạo điều kiện để Supabase lọc ngay trong database \ngte: lớn hơn hoặc bằng.\nlte: nhỏ hơn hoặc bằng.\ntoISOString(): biểu diễn thời gian ở UTC.\nencodeURIComponent(): mã hóa giá trị thời gian để đưa vào URL.\n\nmeasured_at >= 2026-11-21T00:30:00.000Z\nmeasured_at <= 2026-11-21T12:30:00.000Z\n\nSupabase chỉ trả những hàng nằm trong khoảng này.\nSupabase trả thời gian có múi giờ UTC\n→ Date.parse() chuyển thành timestamp dạng số\n→ Chart định dạng timestamp theo múi giờ của trình duyệt\n*/\n\nconst timeFilter = all ? \"\" :\n    `&measured_at=gte.${encodeURIComponent(start.toISOString())}` +\n    `&measured_at=lte.${encodeURIComponent(end.toISOString())}`\nconst queryUrl = `${baseUrl}/rest/v1/sensor_history` +\n    `?select=id,measured_at,air_temperature,air_humidity,soil_moisture` +\n    timeFilter + `&order=measured_at.asc,id.asc&limit=500`\n/* SELECT\n    id,\n    measured_at,\n    air_temperature,\n    air_humidity,\n    soil_moisture\nFROM sensor_history\nWHERE measured_at >= '2026-11-21T00:30:00.000Z'\n  AND measured_at <= '2026-11-21T12:30:00.000Z'\nORDER BY measured_at ASC, id ASC\nLIMIT 500 OFFSET 0; */\n\n/*queryUrl: địa chỉ truy vấn, gồm tên bảng, cột, bộ lọc và thứ tự.\nrows: mảng để gom kết quả các trang.\noffset=0: bắt đầu từ bản ghi đầu tiên trong kết quả.\ncount=exact: yêu cầu trả thêm tổng số bản ghi khớp bộ lọc.\n */\nmsg.history = { queryUrl, rows: [] }\nmsg.url = `${queryUrl}&offset=0`\nmsg.headers = { apikey: secretKey, Prefer: \"count=exact\" }\nnode.status({ fill: \"blue\", shape: \"dot\", text: \"Đang tải lịch sử\" })\ndelete msg.payload\nreturn msg",
         "outputs": 1,
@@ -2838,15 +2841,15 @@
         "y": 960,
         "wires": [
             [
-                "6cb615502b57ef8c",
-                "4ba9fb2612ba6be1"
+                "2a7761f172883994",
+                "a2b9f78bd4a5cdf4"
             ]
         ]
     },
     {
-        "id": "6cb615502b57ef8c",
+        "id": "2a7761f172883994",
         "type": "http request",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "",
         "method": "GET",
         "ret": "obj",
@@ -2863,15 +2866,15 @@
         "y": 960,
         "wires": [
             [
-                "684dc8c2aef98a98",
-                "55f3ee06e64ce103"
+                "650d4ec62b787e79",
+                "08bf211decc45f3e"
             ]
         ]
     },
     {
-        "id": "4ba9fb2612ba6be1",
+        "id": "a2b9f78bd4a5cdf4",
         "type": "debug",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "debug 7",
         "active": true,
         "tosidebar": true,
@@ -2886,9 +2889,9 @@
         "wires": []
     },
     {
-        "id": "55f3ee06e64ce103",
+        "id": "08bf211decc45f3e",
         "type": "debug",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "debug 8",
         "active": true,
         "tosidebar": true,
@@ -2903,9 +2906,9 @@
         "wires": []
     },
     {
-        "id": "eff954acff874a62",
+        "id": "e8d9dc37e5d5ecf4",
         "type": "debug",
-        "z": "612fab23092a3035",
+        "z": "cb01-flow",
         "name": "debug 3",
         "active": true,
         "tosidebar": true,
@@ -2920,10 +2923,10 @@
         "wires": []
     },
     {
-        "id": "378b71fe82ace331",
+        "id": "c2275169f79823e3",
         "type": "function",
-        "z": "612fab23092a3035",
-        "name": "Thông báo đã có kết nối lại",
+        "z": "cb01-flow",
+        "name": "Thông báo kết nối lại",
         "func": "let connected = flow.get(\"connected\");\nif (connected === false) {\n    flow.set(\"connected\", true);\n    msg.payload = {content: \"🟢 ESP32 ĐÃ KẾT NỐI LẠI!\\nHệ thống đã hoạt động bình thường.\"};\n    return msg;\n}\nif (connected === undefined) {\n    flow.set(\"connected\", true);\n}\nreturn null;",
         "outputs": 1,
         "timeout": 0,
@@ -2931,16 +2934,16 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 460,
-        "y": 840,
+        "x": 520,
+        "y": 780,
         "wires": [
             [
-                "85d946edaa88225f"
+                "375719293580de8d"
             ]
         ]
     },
     {
-        "id": "3741fb9c719929dd",
+        "id": "1a498a40c349c0af",
         "type": "global-config",
         "env": [],
         "modules": {
