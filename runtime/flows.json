@@ -7,58 +7,6 @@
         "info": "## CB01 — Nhà kính mini\n\n- Giữ các trang Dashboard ở /dashboard/cb01, /dashboard/lich-su, /dashboard/page3 và /dashboard/page4.\n- Nhiệt độ và độ ẩm không khí lấy từ bản tin DHT22. Độ ẩm đất lấy từ topic MQTT iot/demo82641/soil. Chỉnh node MQTT cho khớp firmware. Topic demo, đặt topic riêng trước khi dùng với thiết bị thật.\n- Flow lưu số đo theo chu kỳ 5 phút lên Supabase qua SUPABASE_URL và SUPABASE_SECRET_KEY. Cấu hình thông tin gửi và nhận email phù hợp với môi trường chạy.\n- Cài node-red-contrib-postgresql (gói có PostgreSQL node và biến môi trường cho thông tin đăng nhập). Cấu hình CB01_PG_HOST, CB01_PG_PORT, CB01_PG_DATABASE, CB01_PG_USER, CB01_PG_PASSWORD cho tiến trình Node-RED. PostgreSQL phải đọc cùng bảng public.sensor_history mà nhánh lưu lịch sử đang ghi. Mặc định PostgreSQL dùng SSL.\n- Tài khoản cần public.users(id, username UNIQUE, password_hash, role, is_active) và public.sessions(token_hash UNIQUE, user_id, expires_at); tính năng băm mật khẩu cần extensions.crypt và extensions.gen_salt từ pgcrypto. Phiên có thời hạn 24 giờ.\n- Chatbot cần GEMINI_API_KEY. GEMINI_MODEL mặc định là gemini-3.5-flash-lite. Tuỳ chọn CB01_SOIL_WATER_MIN để đưa ngưỡng tưới vào câu trả lời.\n- Dự báo cần dịch vụ V2 trên http://127.0.0.1:8002/v2/predict hoặc CB01_FORECAST_V2_URL. Dịch vụ nhận { data, requested_at } và trả { input, predictions }. Dịch vụ dự báo chạy riêng.\n- Chatbot và dự báo yêu cầu đăng nhập; các chức năng Dashboard đang có giữ quy tắc truy cập cũ."
     },
     {
-        "id": "edbeae5180266599",
-        "type": "ui-page",
-        "name": "Thử nghiệm",
-        "ui": "cb01-base",
-        "path": "/page2",
-        "icon": "flask-outline",
-        "layout": "grid",
-        "theme": "cb01-theme",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "order": 5,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "f62a72f2bee82184",
-        "type": "ui-group",
-        "name": "Thử nghiệm widget",
-        "page": "edbeae5180266599",
-        "width": 6,
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "tab": ""
-    },
-    {
         "id": "cb01-broker",
         "type": "mqtt-broker",
         "name": "HiveMQ ",
@@ -509,14 +457,14 @@
                 "cb01-humidity"
             ],
             [
-                "cb01-timeout",
-                "235acd7b97796c93"
+                "cb01-timeout"
             ],
             [
-                "d37b9b86e852103f"
-            ],
-            [
+                "d37b9b86e852103f",
                 "0a73735a2ea69a38"
+            ],
+            [
+                "235acd7b97796c93"
             ]
         ]
     },
@@ -1327,14 +1275,14 @@
                 "vt": "str"
             }
         ],
-        "repeat": "",
+        "repeat": "60",
         "crontab": "",
         "once": false,
         "onceDelay": 0.1,
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 140,
+        "x": 150,
         "y": 540,
         "wires": [
             [
@@ -1929,7 +1877,6 @@
         "name": "Chuyển trang tài khoản",
         "ui": "cb01-base",
         "events": "none",
-        "outputs": 1,
         "x": 2800,
         "y": 1460,
         "wires": [
@@ -1943,7 +1890,6 @@
         "name": "Kết nối Dashboard",
         "ui": "cb01-base",
         "events": "connect",
-        "outputs": 1,
         "x": 190,
         "y": 1600,
         "wires": [
