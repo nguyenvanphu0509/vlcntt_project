@@ -11,6 +11,11 @@ const int DHT_PIN = 4;
 const int SERVO = 13;
 const int LED = 5;
 const int LDR = 34;
+const int SOIL_PIN = 35;
+
+// Thay bang so do Soil ADC thuc te trong dat kho va dat uot.
+const int SOIL_DRY_RAW = 3629;
+const int SOIL_WET_RAW = 1000;
 
 #if __has_include("wifi_secrets.h")
 #include "wifi_secrets.h"
@@ -142,43 +147,52 @@ void updateLCDAndLDR() {
     lcd.print("  ");
 }
 void readAndPublish() {
-    const float air_humidity = dht.readHumidity();
-    const float air_temperature = dht.readTemperature();
-    if (
-        !isfinite(air_temperature) ||
-        !isfinite(air_humidity) ||
-        air_temperature < -40 ||
-        air_temperature > 80 ||
-        air_humidity < 0 ||
-        air_humidity > 100
-    ) {
-        Serial.println("LOI DHT11: Kiem tra cam bien!");
-        return;
-    }
-    char payload[192];
-    snprintf(
-        payload,
-        sizeof(payload),
-        "{\"device_id\":\"esp32_greenhouse_01\","
-        "\"air_temperature\":%.1f,"
-        "\"air_humidity\":%.1f}",
-        air_temperature,
-        air_humidity
-    );
-    Serial.print("DHT11: ");
-    Serial.println(payload);
-    if (!mqtt.connected()) {
-        Serial.println("Chua gui: MQTT chua ket noi.");
-        return;
-    }
-    bool sent = mqtt.publish(
-        MQTT_TOPIC,
-        payload,
-        false
-    );
-    Serial.println(
-        sent ? "Publish OK" : "Publish FAILED"
-    );
+  const float air_humidity = dht.readHumidity();
+  const float air_temperature = dht.readTemperature();
+
+  const int soilRaw = analogRead(SOIL_PIN);
+  const float soilPercent =
+    100.0f * (SOIL_DRY_RAW - soilRaw) / (SOIL_DRY_RAW - SOIL_WET_RAW);
+  const float soil_moisture = constrain(soilPercent, 0.0f, 100.0f);
+
+  Serial.printf("Soil ADC: %d, do am dat: %.1f%%\n", soilRaw, soil_moisture);
+
+  if (
+    !isfinite(air_temperature) ||
+    !isfinite(air_humidity) ||
+    air_temperature < -40 ||
+    air_temperature > 80 ||
+    air_humidity < 0 ||
+    air_humidity > 100
+  ) {
+    Serial.println("LOI DHT11: Kiem tra nguon, GND va DATA -> GPIO4.");
+    return;
+  }
+
+  char payload[192];
+
+  snprintf(
+    payload,
+    sizeof(payload),
+    "{\"device_id\":\"esp32_greenhouse_01\","
+    "\"air_temperature\":%.1f,"
+    "\"air_humidity\":%.1f,"
+    "\"soil_moisture\":%.1f}",
+    air_temperature,
+    air_humidity,
+    soil_moisture
+  );
+
+  Serial.print("Du lieu cam bien: ");
+  Serial.println(payload);
+
+  if (!mqtt.connected()) {
+    Serial.println("Chua gui: MQTT chua ket noi.");
+    return;
+  }
+
+  const bool sent = mqtt.publish(MQTT_TOPIC, payload, false);
+  Serial.println(sent ? "Publish OK (da gui tu ESP32)" : "Publish FAILED");
 }
 void maintainConnections(unsigned long now) {
     // Kiem tra WiFi
@@ -237,6 +251,9 @@ void setup() {
     digitalWrite(LED, LOW);
     // LDR
     pinMode(LDR, INPUT);
+    // Cam bien do am dat
+    pinMode(SOIL_PIN, INPUT);
+    analogReadResolution(12);
     // LCD
     lcd.init();
     lcd.backlight();

@@ -9,7 +9,6 @@ node_modules/
 .*.json.backup
 
 # Local credentials and environment
-/ESP32_DHT11_Giam_Sat_Nha_Kinh_MQTT/wifi_secrets.h
 *_cred.json
 .env
 .env.*
