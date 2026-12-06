@@ -14,20 +14,20 @@ const int LDR = 34;
 const int SOIL_PIN = 35;
 
 // Thay bang so do Soil ADC thuc te trong dat kho va dat uot.
-const int SOIL_DRY_RAW = 3629;
-const int SOIL_WET_RAW = 1000;
+const int SOIL_DRY_RAW = 3629; // tương đương 0%
+const int SOIL_WET_RAW = 1000; // tương đương 100%
 
-#if __has_include("wifi_secrets.h")
-#include "wifi_secrets.h"
-#else
-const char* WIFI_SSID = "Wokwi-GUEST";
-const char* WIFI_PASSWORD = "";
-#endif
+// #if __has_include("wifi_secrets.h")
+// #include "wifi_secrets.h"
+// #else
+const char* WIFI_SSID = "VIETTEL_x3ste2GF";
+const char* WIFI_PASSWORD = "tGY3RFsx";
+// #endif
 
 const char* MQTT_HOST = "broker.hivemq.com";
 const int MQTT_PORT = 1883;
 
-const char* MQTT_TOPIC = "vlcntt/project";
+const char* MQTT_TOPIC = "greenhouse/nhom11/display";
 
 const char* topic_valve_turn = "greenhouse/nhom05/turn/valve";
 
@@ -37,19 +37,19 @@ const char* topic_led_turn = "greenhouse/nhom05/turn/led";
 
 const char* topic_led_status = "greenhouse/nhom05/status/led";
 
-const unsigned long READ_INTERVAL = 10000;
-const unsigned long WIFI_RETRY_INTERVAL = 10000;
-const unsigned long MQTT_RETRY_INTERVAL = 3000;
+const unsigned long READ_INTERVAL = 10000; // for dht and soil moisture 10s
+const unsigned long WIFI_RETRY_INTERVAL = 10000; // 10s
+const unsigned long MQTT_RETRY_INTERVAL = 3000; // 3s Code cho phép bắt đầu lần thử tiếp theo khi đã qua ít nhất 3 giây kể từ lúc bắt đầu lần thử trước.
 const unsigned long LCD_INTERVAL = 1000;
 
-WiFiClient wifiClient;
-PubSubClient mqtt(wifiClient);
+WiFiClient wifiClient; // là đối tượng dùng để mở kết nối tcp qua wifi
+PubSubClient mqtt(wifiClient); // truyền đối tượng vào để mqtt dùng wifiClient mở kết nối tcp tới broker
 
-DHT dht(DHT_PIN, DHT11);
+DHT dht(DHT_PIN, DHT11); // esp32 keeps reading dht 11 while offline  
 Servo myServo;
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
-char clientId[48];
+char clientId[48]; // Tên định danh của ESP32 khi kết nối MQTT
 
 unsigned long lastRead = 0;
 unsigned long lastWiFiAttempt = 0;
@@ -146,6 +146,7 @@ void updateLCDAndLDR() {
     lcd.print(statusText);
     lcd.print("  ");
 }
+// doc du lieu cua dht11 va soil moisture va gop lai gui len broker (neu mqtt dang ket noi)
 void readAndPublish() {
   const float air_humidity = dht.readHumidity();
   const float air_temperature = dht.readTemperature();
@@ -160,8 +161,8 @@ void readAndPublish() {
   if (
     !isfinite(air_temperature) ||
     !isfinite(air_humidity) ||
-    air_temperature < -40 ||
-    air_temperature > 80 ||
+    air_temperature < -20 ||   
+    air_temperature > 60 ||
     air_humidity < 0 ||
     air_humidity > 100
   ) {
@@ -169,11 +170,13 @@ void readAndPublish() {
     return;
   }
 
-  char payload[192];
+  char payload[192]; // Chuỗi JSON gồm nhiệt độ, độ ẩm không khí, độ ẩm đất và device_id
 
+  // snprintf() tạo chuỗi JSON() rồi mqtt.publish() gửi chuỗi đó
+  // hàm có thể ghi tối đa 191 ký tự, nội dung và dành 1 byte cho \0 
   snprintf(
     payload,
-    sizeof(payload),
+    sizeof(payload), 
     "{\"device_id\":\"esp32_greenhouse_01\","
     "\"air_temperature\":%.1f,"
     "\"air_humidity\":%.1f,"
@@ -186,16 +189,24 @@ void readAndPublish() {
   Serial.print("Du lieu cam bien: ");
   Serial.println(payload);
 
-  if (!mqtt.connected()) {
+  if (!mqtt.connected()) { // bên trong mqtt sẽ dùng wifiClient để mở kết nối tcp tới broker, rồi thiết lập phiên mqtt trên kết nối đó
     Serial.println("Chua gui: MQTT chua ket noi.");
     return;
   }
-
+    // topic đích, payload nội dung JSON,  false ở đây là tuỳ trọng retain, nghĩa là broker broker không lưu nó để phát lại cho thiết bị subscribe sau.
+    /*
+    ESP32 dùng publish() để gửi dữ liệu cảm biến lên topic greenhouse/nhom11/display.
+    Node-RED dùng node MQTT In để subscribe topic đó.
+    Broker nhận tin từ ESP32 rồi chuyển tiếp cho Node-RED vì Node-RED đã đăng ký topic đó.
+    */ 
   const bool sent = mqtt.publish(MQTT_TOPIC, payload, false);
   Serial.println(sent ? "Publish OK (da gui tu ESP32)" : "Publish FAILED");
 }
+// kiem tra ket noi wifi va mqtt neu bi ngat thi se ket noi lai sau time nhat dinh 
 void maintainConnections(unsigned long now) {
     // Kiem tra WiFi
+    /*WiFi.status() → hàm của thư viện, trả về trạng thái hiện tại.
+    WL_CONNECTED → hằng của thư viện, nghĩa là “đã kết nối”.*/
     if (WiFi.status() != WL_CONNECTED) {
         if (wifiWasConnected) {
             Serial.println("WiFi da ngat!");
@@ -236,9 +247,17 @@ void maintainConnections(unsigned long now) {
         }
     }
     if (mqtt.connected()) {
+        // xu ly tin nhan den va duy tri ket noi.
         mqtt.loop();
     }
 }
+
+/*
+Gửi yêu cầu kết nối MQTT” là ESP32 gửi gói CONNECT tới broker để xin thiết lập một phiên MQTT. Việc này xảy ra khi code gọi mqtt.connect(clientId).
+1. ESP32 đã vào mạng Wi‑Fi và mở kết nối TCP tới broker.
+2. Qua kết nối TCP đó, ESP32 gửi gói MQTT CONNECT kèm clientId.
+3. Broker trả lời bằng gói CONNACK để cho biết có chấp nhận kết nối hay không. 
+Nếu được chấp nhận, mqtt.connect(clientId) trả về true, rồi ESP32 có thể subscribe và publish.*/
 void setup() {
     Serial.begin(115200);
     // DHT11
@@ -264,17 +283,17 @@ void setup() {
     // MQTT
     mqtt.setServer(MQTT_HOST, MQTT_PORT);
     mqtt.setCallback(callback);
-    mqtt.setKeepAlive(20);
-    mqtt.setSocketTimeout(3);
+    mqtt.setKeepAlive(20); // Khi MQTT đã kết nối (giữa esp32 và broker), nếu khoảng 20s chưa gửi hoặc chưa nhận dữ liệu MQTT, mqtt.loop() gửi một gói ping để kiểm tra broker còn phản hồi hay không.
+    mqtt.setSocketTimeout(3); // sau khi gửi yêu cầu kết nối MQTT, thư viện chờ tối đa 3 giây để broker bắt đầu phản hồi. Hết thời gian chờ thì lần thử báo lỗi timeout.
     // Tao client ID rieng
     snprintf(
         clientId,
         sizeof(clientId),
-        "cb01-demo-%08lx",
+        "nhom11-esp32-%08lx", // %08lx in số từ esp_random() ở dạng hệ 16, phần ngẫu nhiên này giúp tránh nhiều client id khi nhiều esp32 kết nối đến broker.
         (unsigned long)esp_random()
     );
     // WiFi
-    WiFi.mode(WIFI_STA);
+    WiFi.mode(WIFI_STA); // ở chế độ Station, , ESP32 tham gia một mạng Wi‑Fi có sẵn, ví dụ mạng từ router nhà bạn.
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
     lastWiFiAttempt = millis();
     Serial.println("SMART GREENHOUSE");
@@ -283,6 +302,9 @@ void setup() {
 }
 void loop() {
     unsigned long now = millis();
+    /* kiem tra va duy tri ket noi wifi and mqtt, neu wifi bi ngat, esp32 thu lai sau 10s, neu wifi da ket noi
+    ma mqtt chua ket noi, esp32 se ket noi lai mqtt theo moc 3s, ket noi roi thi se goi mqtt.loop de xu 
+    ly tin nhan va duy tri ket noi */
     maintainConnections(now);
     now = millis();
     // Doc DHT11 va gui du lieu moi 10 giay

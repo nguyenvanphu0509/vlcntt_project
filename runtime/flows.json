@@ -401,16 +401,16 @@
         "id": "cb01-mqtt",
         "type": "mqtt in",
         "z": "cb01-flow",
-        "name": "",
-        "topic": "vlcntt/project",
-        "qos": "0",
+        "name": "air and soil ",
+        "topic": "greenhouse/nhom11/display",
+        "qos": "2",
         "datatype": "utf8",
         "broker": "cb01-broker",
         "nl": false,
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 130,
+        "x": 100,
         "y": 140,
         "wires": [
             [
@@ -426,7 +426,7 @@
         "property": "payload",
         "action": "obj",
         "pretty": false,
-        "x": 390,
+        "x": 330,
         "y": 140,
         "wires": [
             [
@@ -439,8 +439,8 @@
         "id": "cb01-validate",
         "type": "function",
         "z": "cb01-flow",
-        "name": "Kiem tra va tach du lieu",
-        "func": "const { air_temperature, air_humidity, soil_moisture } = msg.payload ?? {};\n\nconst hasValidAir =\n    Number.isFinite(air_temperature) && air_temperature >= -40 && air_temperature <= 80 &&\n    Number.isFinite(air_humidity) && air_humidity >= 0 && air_humidity <= 100;\nconst hasValidSoil =\n    Number.isFinite(soil_moisture) && soil_moisture >= 0 && soil_moisture <= 100;\n\nif (!hasValidAir && !hasValidSoil) {\n    node.warn(\"Bỏ qua bản tin cảm biến không hợp lệ\");\n    return null;\n}\n\n// Gửi riêng hai nhóm số đo để node cảnh báo kiểm tra cả không khí lẫn đất.\nconst samples = [];\nif (hasValidAir) {\n    samples.push({ payload: { air_temperature, air_humidity } });\n}\nif (hasValidSoil) {\n    samples.push({ payload: { soil_moisture } });\n}\n\nreturn [\n    hasValidAir ? { payload: air_temperature, topic: \"air_temperature\" } : null,\n    hasValidAir ? { payload: air_humidity, topic: \"air_humidity\" } : null,\n    hasValidAir ? { payload: \"Đã nhận mẫu DHT22 hợp lệ\" } : null,\n    samples,\n    hasValidSoil ? { payload: soil_moisture, topic: \"soil_moisture\" } : null\n];",
+        "name": "Tach du lieu cam bien",
+        "func": "const { air_temperature, air_humidity, soil_moisture } = msg.payload;\n\nreturn [\n    { payload: air_temperature, topic: \"air_temperature\" },\n    { payload: air_humidity, topic: \"air_humidity\" },\n    { payload: \"Đã nhận mẫu DHT22 hợp lệ\" },\n    // Cổng 4 gửi một bản tin có đủ ba số đo.\n    { payload: { air_temperature, air_humidity, soil_moisture } },\n    { payload: soil_moisture, topic: \"soil_moisture\" }\n];",
         "outputs": 5,
         "timeout": 0,
         "noerr": 0,
@@ -481,8 +481,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1540,
-        "y": 280,
+        "x": 1460,
+        "y": 200,
         "wires": []
     },
     {
@@ -506,14 +506,14 @@
         "suffix": "",
         "segments": [
             {
-                "from": "-40",
+                "from": "-20",
                 "color": "#217c78",
                 "text": "",
                 "textType": "label"
             }
         ],
-        "min": "-40",
-        "max": "80",
+        "min": "-20",
+        "max": "60",
         "sizeThickness": 16,
         "sizeGap": 4,
         "sizeKeyThickness": 8,
@@ -585,7 +585,7 @@
         "topic": "topic",
         "outputs": 1,
         "x": 1210,
-        "y": 160,
+        "y": 120,
         "wires": [
             [
                 "cb01-status"
@@ -610,7 +610,7 @@
         "payload": "Chua co du lieu",
         "payloadType": "str",
         "x": 1210,
-        "y": 220,
+        "y": 160,
         "wires": [
             [
                 "cb01-status"
@@ -637,8 +637,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1510,
-        "y": 180,
+        "x": 1450,
+        "y": 140,
         "wires": []
     },
     {
@@ -690,7 +690,7 @@
         "styleGlow": false,
         "className": "",
         "x": 1180,
-        "y": 120,
+        "y": 280,
         "wires": [
             []
         ]
@@ -709,8 +709,8 @@
         "correl": "",
         "expiry": "",
         "broker": "cb01-broker",
-        "x": 870,
-        "y": 640,
+        "x": 950,
+        "y": 660,
         "wires": []
     },
     {
@@ -727,7 +727,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 170,
-        "y": 580,
+        "y": 640,
         "wires": [
             [
                 "2e45b9f03dedf566"
@@ -754,7 +754,7 @@
         "templateScope": "local",
         "className": "",
         "x": 380,
-        "y": 580,
+        "y": 640,
         "wires": [
             [
                 "142eb3fc5cb86c31"
@@ -779,7 +779,7 @@
         "repair": false,
         "outputs": 1,
         "x": 640,
-        "y": 580,
+        "y": 640,
         "wires": [
             [
                 "b1eb00fe4bcd3145",
@@ -920,8 +920,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 700,
-        "y": 840,
+        "x": 720,
+        "y": 820,
         "wires": [
             [
                 "375719293580de8d"
@@ -998,11 +998,11 @@
         "className": "",
         "passthru": false,
         "dropdownOptions": [],
-        "x": 70,
-        "y": 400,
+        "x": 470,
+        "y": 420,
         "wires": [
             [
-                "aef3e7ae222f297a"
+                "0f45883d93f194d5"
             ]
         ]
     },
@@ -1018,8 +1018,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1090,
-        "y": 480,
+        "x": 690,
+        "y": 420,
         "wires": [
             []
         ]
@@ -1029,7 +1029,7 @@
         "type": "function",
         "z": "cb01-flow",
         "name": "Kiểm tra cảnh báo",
-        "func": "const REMINDER_MS = 12 * 60 * 60 * 1000;\nconst RECOVERY_MS = 5 * 60 * 1000;\nconst MAX_SAMPLE_GAP_MS = 30 * 1000;\n\nconst limits = flow.get(\"greenhouseLimits\");\nif (!limits) return null;\n\nconst { air_temperature, air_humidity, soil_moisture } = msg.payload ?? {};\nconst isSoil = Number.isFinite(soil_moisture);\nconst sensor = isSoil ? \"soil\" : \"air\";\nconst readings = isSoil\n    ? [[\"Độ ẩm đất\", soil_moisture, limits.soilMax, \"%\"]]\n    : [\n        [\"Nhiệt độ không khí\", air_temperature, limits.tempMax, \" °C\"],\n        [\"Độ ẩm không khí\", air_humidity, limits.humidityMax, \"%\"]\n    ];\n\nif (!readings.every(([, value, max]) =>\n    Number.isFinite(value) && Number.isFinite(max)\n)) return null;\n\nconst now = Date.now();\nconst over = readings.some(([, value, max]) => value > max);\nconst limitSignature = readings.map(([, , max]) => max).join(\",\");\nconst alerts = flow.get(\"greenhouseAlertBySensor\") ?? {};\nconst previous = alerts[sensor];\n\n// Giữ đợt đã báo nếu flow còn lưu trạng thái true từ code cũ.\nconst episode = previous === true ? { lastSentAt: now } : previous;\n\nif (!over) {\n    if (!episode) return null;\n\n    // Tính lại 5 phút nếu ngưỡng đổi hoặc mất mẫu quá lâu.\n    const continuesRecovery =\n        episode.limitSignature === limitSignature &&\n        now - episode.lastNormalAt <= MAX_SAMPLE_GAP_MS;\n    const normalSince = continuesRecovery ? episode.normalSince : now;\n\n    if (now - normalSince >= RECOVERY_MS) {\n        delete alerts[sensor];\n    } else {\n        alerts[sensor] = {\n            lastSentAt: episode.lastSentAt,\n            normalSince,\n            lastNormalAt: now,\n            limitSignature\n        };\n    }\n\n    flow.set(\"greenhouseAlertBySensor\", alerts);\n    return null;\n}\n\nconst shouldSend = !episode || now - episode.lastSentAt >= REMINDER_MS;\nalerts[sensor] = {\n    lastSentAt: shouldSend ? now : episode.lastSentAt\n};\nflow.set(\"greenhouseAlertBySensor\", alerts);\n\nif (!shouldSend) return null;\n\nreturn {\n    topic: episode\n        ? \"Nhắc lại: Môi trường nhà kính vẫn vượt ngưỡng\"\n        : \"Cảnh báo môi trường nhà kính\",\n    payload: [\n        episode\n            ? \"Mẫu mới nhất vẫn vượt ngưỡng sau lần cảnh báo trước.\"\n            : \"Hệ thống phát hiện thông số môi trường vượt ngưỡng.\",\n        \"\",\n        ...readings.map(([label, value, max, unit]) =>\n            `${label}: ${value}${unit} (tối đa ${max}${unit})`\n        ),\n        \"\",\n        \"Vui lòng kiểm tra nhà kính.\"\n    ].join(\"\\n\")\n};",
+        "func": "const REMINDER_MS = 60 * 60 * 1000;\nconst RECOVERY_MS = 5 * 60 * 1000;\nconst MAX_SAMPLE_GAP_MS = 30 * 1000;\n\nconst limits = flow.get(\"greenhouseLimits\");\nif (!limits) return null;\n\nconst { air_temperature, air_humidity, soil_moisture } = msg.payload ?? {};\n\nconst groups = {\n    air: [\n        [\"Nhiệt độ không khí\", air_temperature, limits.tempMax, \" °C\"],\n        [\"Độ ẩm không khí\", air_humidity, limits.humidityMax, \"%\"]\n    ],\n    soil: [\n        [\"Độ ẩm đất\", soil_moisture, limits.soilMax, \"%\"]\n    ]\n};\n\nconst now = Date.now();\nconst alerts = flow.get(\"greenhouseAlertBySensor\") ?? {};\nconst messages = [];\n\n// Xử lý cả hai nhóm từ cùng một bản tin, với trạng thái riêng cho mỗi nhóm.\n// Object.entries(groups) lấy từng cặp key và value từ đó\nfor (const [sensor, readings] of Object.entries(groups)) {\n    // every() trả về true khi tất cả phần tử đều thỏa điều kiện\n    const hasValidReadings = readings.every(([, value, max]) =>\n        Number.isFinite(value) && Number.isFinite(max)\n    );\n    if (!hasValidReadings) continue;\n\n    // some() trả về true khi ít nhất một phần tử thỏa điều kiện.\n    const over = readings.some(([, value, max]) => value > max);\n    const previous = alerts[sensor];\n\n    // Giữ đợt đã báo nếu flow còn lưu trạng thái true từ code cũ.\n    const episode = previous === true ? { lastSentAt: now } : previous;\n\n    if (!over) {\n        if (!episode) continue;\n\n        // Tính lại 5 phút nếu ngưỡng đổi hoặc mất mẫu quá lâu.\n        /*\n        Mẫu vẫn bình thường, ngưỡng giữ nguyên và mẫu đến đúng nhịp → đếm tiếp từ mốc cũ.\n        Mẫu vẫn bình thường nhưng ngưỡng đổi hoặc cách mẫu trước hơn 30 giây → bắt đầu đếm lại từ mẫu hiện tại.\n        Mẫu lại vượt ngưỡng → dừng đếm 5 phút. Đợt cảnh báo vẫn còn, và lần nhắc tiếp theo tính từ email gần nhất. */\n        const limitSignature = readings.map(([, , max]) => max).join(\",\");\n        const continuesRecovery =\n            episode.limitSignature === limitSignature &&\n            now - episode.lastNormalAt <= MAX_SAMPLE_GAP_MS;\n        const normalSince = continuesRecovery ? episode.normalSince : now;\n\n        if (now - normalSince >= RECOVERY_MS) {\n            delete alerts[sensor];\n        } else {\n            alerts[sensor] = {\n                lastSentAt: episode.lastSentAt,\n                normalSince,\n                lastNormalAt: now,\n                limitSignature\n            };\n        }\n\n        continue;\n    }\n\n    const shouldSend = !episode || now - episode.lastSentAt >= REMINDER_MS;\n\n    // Mẫu vượt ngưỡng ngắt chuỗi mẫu bình thường của nhóm này.\n    alerts[sensor] = {\n        lastSentAt: shouldSend ? now : episode.lastSentAt\n    };\n\n    if (!shouldSend) continue;\n\n    messages.push({\n        topic: episode\n            ? \"Nhắc lại: Môi trường nhà kính vẫn vượt ngưỡng\"\n            : \"Cảnh báo môi trường nhà kính\",\n        payload: [\n            episode\n                ? \"Mẫu mới nhất vẫn vượt ngưỡng sau lần cảnh báo trước.\"\n                : \"Hệ thống phát hiện thông số môi trường vượt ngưỡng.\",\n            \"\",\n            ...readings.map(([label, value, max, unit]) =>\n                `${label}: ${value}${unit} (tối đa ${max}${unit})`\n            ),\n            \"\",\n            \"Vui lòng kiểm tra nhà kính.\"\n        ].join(\"\\n\")\n    });\n}\n\nflow.set(\"greenhouseAlertBySensor\", alerts);\n\n// Nếu cả hai nhóm cần cảnh báo, gửi hai bản tin qua cùng cổng ra.\nreturn messages.length > 0 ? [messages] : null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1037,7 +1037,7 @@
         "finalize": "",
         "libs": [],
         "x": 1190,
-        "y": 340,
+        "y": 240,
         "wires": [
             [
                 "cb01-debug",
@@ -1122,8 +1122,8 @@
         "tls": true,
         "name": "nguyenvanphu5221@gmail.com",
         "dname": "",
-        "x": 1570,
-        "y": 360,
+        "x": 1490,
+        "y": 260,
         "wires": []
     },
     {
@@ -1248,7 +1248,7 @@
         "type": "function",
         "z": "cb01-flow",
         "name": "Gom mẫu",
-        "func": "const {\n    air_temperature,\n    air_humidity,\n    soil_moisture\n} = msg.payload ?? {};\n// flow là bộ nhớ ngữ cảnh được chia sẻ giữa các node thuộc cùng một flow.\n/*\nflow.get() đọc các mẫu đã gom từ trước; nếu chưa\n có thì tạo mảng rỗng. flow.set() ở cuối hàm mới lưu lại.\n*/\nconst samples = flow.get(\"historySamplesDb\") ?? [];\n\nif (\n    Number.isFinite(air_temperature) &&\n    air_temperature >= -40 &&\n    air_temperature <= 80\n) {\n    samples.push({\n        field: \"air_temperature\",\n        value: air_temperature\n    });\n}\n\nif (\n    Number.isFinite(air_humidity) &&\n    air_humidity >= 0 &&\n    air_humidity <= 100\n) {\n    samples.push({\n        field: \"air_humidity\",\n        value: air_humidity\n    });\n}\n\nif (\n    Number.isFinite(soil_moisture) &&\n    soil_moisture >= 0 &&\n    soil_moisture <= 100\n) {\n    samples.push({\n        field: \"soil_moisture\",\n        value: soil_moisture\n    });\n}\n\nflow.set(\"historySamplesDb\", samples);\n\nreturn null;",
+        "func": "const { air_temperature, air_humidity, soil_moisture } = msg.payload;\n\n// Đọc các mẫu đã gom trước đó. Nếu chưa có, tạo mảng rỗng.\nconst samples = flow.get(\"historySamplesDb\") ?? [];\n\nsamples.push(\n    { field: \"air_temperature\", value: air_temperature },\n    { field: \"air_humidity\", value: air_humidity },\n    { field: \"soil_moisture\", value: soil_moisture }\n);\n\nflow.set(\"historySamplesDb\", samples);\n\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1256,7 +1256,7 @@
         "finalize": "",
         "libs": [],
         "x": 1160,
-        "y": 280,
+        "y": 200,
         "wires": [
             []
         ]
@@ -1295,7 +1295,7 @@
         "type": "function",
         "z": "cb01-flow",
         "name": "lưu dữ liệu lên superbase",
-        "func": "const samples = flow.get(\"historySamplesDb\") ?? [];\n\nif (samples.length === 0) {\n    node.status({\n        fill: \"yellow\",\n        shape: \"ring\",\n        text: \"Chưa nhận mẫu mới trong chu kỳ này\"\n    });\n\n    return null;\n}\n\nconst baseUrl = env.get(\"SUPABASE_URL\")?.replace(/\\/+$/, \"\");\nconst secretKey = env.get(\"SUPABASE_SECRET_KEY\");\n\nif (!baseUrl || !secretKey) {\n    node.error(\"Thiếu SUPABASE_URL hoặc SUPABASE_SECRET_KEY\");\n    return null;\n}\n\nconst row = {\n    measured_at: new Date().toISOString(),\n    air_temperature: null,\n    air_humidity: null,\n    soil_moisture: null\n};\n\nfor (const field of [\n    \"air_temperature\",\n    \"air_humidity\",\n    \"soil_moisture\"\n]) {\n    const values = samples.filter(sample => sample.field === field);\n\n    if (values.length > 0) {\n        const total = values.reduce(\n            (sum, sample) => sum + sample.value,\n            0\n        );\n\n        row[field] = Number(\n            (total / values.length).toFixed(2)\n        );\n    }\n}\n\ndelete msg.method;\nmsg.url = `${baseUrl}/rest/v1/sensor_history`;\n\nmsg.headers = {\n    apikey: secretKey,\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = row;\n\n// Xóa bộ đệm sau khi chuẩn bị yêu cầu gửi.\n// Giống cách cũ: bước này chưa đợi HTTP xác nhận ghi thành công.\nflow.set(\"historySamplesDb\", []);\n\nreturn msg;",
+        "func": "const samples = flow.get(\"historySamplesDb\") ?? [];\n\nif (samples.length === 0) {\n    node.status({\n        fill: \"yellow\",\n        shape: \"ring\",\n        text: \"Chưa nhận mẫu mới trong chu kỳ này\"\n    });\n\n    return null;\n}\n\nconst baseUrl = env.get(\"SUPABASE_URL\");\nconst secretKey = env.get(\"SUPABASE_SECRET_KEY\");\n\nif (!baseUrl || !secretKey) {\n    node.error(\"Thiếu SUPABASE_URL hoặc SUPABASE_SECRET_KEY\");\n    return null;\n}\n\nconst row = {\n    measured_at: new Date().toISOString(),\n    air_temperature: null,\n    air_humidity: null,\n    soil_moisture: null\n};\n\nfor (const field of [\n    \"air_temperature\",\n    \"air_humidity\",\n    \"soil_moisture\"\n]) {\n    // chỗ này đưa cả object vào values luôn nha: { field: \"air_temperature\", value: 28 }\n    const values = samples.filter(sample => sample.field === field);\n\n    if (values.length > 0) {\n        // reduce() bắt đầu với sum = 0\n        const total = values.reduce(\n            (sum, sample) => sum + sample.value,\n            0\n        );\n\n        row[field] = Number(\n            (total / values.length).toFixed(2)\n        );\n    }\n}\n\nmsg.url = `${baseUrl}/rest/v1/sensor_history`; // address api \n\nmsg.headers = {\n    apikey: secretKey,\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = row;\n\n// Xóa bộ đệm sau khi chuẩn bị yêu cầu gửi.\n// Giống cách cũ: bước này chưa đợi HTTP xác nhận ghi thành công.\nflow.set(\"historySamplesDb\", []);\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2503,8 +2503,8 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1160,
-        "y": 900,
+        "x": 1180,
+        "y": 920,
         "wires": [
             []
         ]
@@ -2565,7 +2565,7 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1150,
+        "x": 1210,
         "y": 960,
         "wires": [
             []
@@ -2576,15 +2576,15 @@
         "type": "function",
         "z": "cb01-flow",
         "name": "Chuẩn bị dữ liệu",
-        "func": "const success = msg.statusCode === 200 || msg.statusCode === 206\nif (!success || !Array.isArray(msg.payload)) {\n    node.status({ fill: \"red\", shape: \"ring\", text: `HTTP ${msg.statusCode}` })\n    node.warn(`Lỗi tải lịch sử, HTTP ${msg.statusCode}`)\n    return null\n}\n\nconst history = msg.history\nconst page = msg.payload\n/*\nSau đó đọc tổng số bản ghi từ header content-range\nvd: content-range: 0-499/1200\nCó nghĩa là:\n- Trang vừa nhận chứa các bản ghi thứ 0 đến 499.\n- Tổng cộng có 1.200 bản ghi khớp khoảng thời gian đã chọn.\n */\nconst contentRange = msg.headers?.[\"content-range\"]\nconst totalText = contentRange?.split(\"/\")[1]\nconst total = totalText && /^\\d+$/.test(totalText) ? Number(totalText) : NaN\nif (!history || !Array.isArray(history.rows) || !Number.isFinite(total)) {\n    node.warn(\"Phản hồi thiếu thông tin phân trang\")\n    return null\n}\n\nhistory.rows.push(...page)\nif (history.rows.length < total) {\n    if (page.length === 0) {\n        node.warn(\"Truy vấn bị dừng khi chưa lấy đủ dữ liệu\")\n        return null\n    }\n    msg.url = `${history.queryUrl}&offset=${history.rows.length}`\n    msg.headers = {\n        apikey: env.get(\"SUPABASE_SECRET_KEY\"),\n        Prefer: \"count=exact\"\n    }\n    delete msg.payload\n    return [null, msg]\n}\n\nnode.status({\n    fill: history.rows.length ? \"green\" : \"yellow\",\n    shape: \"dot\",\n    text: history.rows.length ? `${history.rows.length} bản ghi` : \"Không có dữ liệu trong khoảng đã chọn\"\n})\nreturn [{\n    _client: msg._client,\n    topic: \"Nhà kính\",\n    action: \"replace\",\n    /*Supabase trả chuỗi thời gian, ví dụ \"2026-11-17T23:11:00Z\".\nNode-RED chạy Date.parse() để đổi chuỗi đó thành số mili giây tính từ mốc Unix.\nTrình duyệt nhận số này, chart hiển thị thành ngày giờ theo múi giờ của trình duyệt. */\n    payload: history.rows.map(row => ({\n        measured_at: Date.parse(row.measured_at),\n        air_temperature: row.air_temperature,\n        air_humidity: row.air_humidity,\n        soil_moisture: row.soil_moisture\n    }))\n}, null]",
+        "func": "const success = msg.statusCode === 200 || msg.statusCode === 206\nif (!success) {\n    node.status({ fill: \"red\", shape: \"ring\", text: `HTTP ${msg.statusCode}` })\n    node.warn(`Lỗi tải lịch sử, HTTP ${msg.statusCode}`)\n    return null\n}\n\nconst history = msg.history // URL truy vấn và mảng các dòng đã gom\nconst page = msg.payload // Mảng các dòng của trang vừa nhận\n/*\nSau đó đọc tổng số bản ghi từ header content-range\nvd: content-range: 0-499/1200\nCó nghĩa là:\n- Trang vừa nhận chứa các bản ghi thứ 0 đến 499.\n- Tổng cộng có 1.200 bản ghi khớp khoảng thời gian đã chọn.\n */\nconst contentRange = msg.headers?.[\"content-range\"]\nconst totalText = contentRange?.split(\"/\")[1]\nconst total = totalText? Number(totalText) : NaN\nif (!history || !Array.isArray(history.rows) || !Number.isFinite(total)) {\n    node.warn(\"Phản hồi thiếu thông tin phân trang\")\n    return null\n}\n\nhistory.rows.push(...page)\nif (history.rows.length < total) {\n    if (page.length === 0) {\n        node.warn(\"Truy vấn bị dừng khi chưa lấy đủ dữ liệu\")\n        return null\n    }\n    // bắt đầu từ dòng history length sau\n    msg.url = `${history.queryUrl}&offset=${history.rows.length}`\n    msg.headers = {\n        apikey: env.get(\"SUPABASE_SECRET_KEY\"),\n        Prefer: \"count=exact\" // đếm chính xác tổng số dòng khớp bộ lọc.\n    }\n    delete msg.payload\n    return [null, msg]\n}\n// ${...} dùng để chèn giá trị vào chuỗi viết bằng dấu backtick `\nnode.status({\n    fill: history.rows.length ? \"green\" : \"yellow\",\n    shape: \"dot\",\n    text: history.rows.length ? `${history.rows.length} bản ghi` : \"Không có dữ liệu trong khoảng đã chọn\"\n})\nreturn [{\n    _client: msg._client,\n    topic: \"Nhà kính\",\n    action: \"replace\",\n    /*Supabase trả chuỗi thời gian, ví dụ \"2026-11-17T23:11:00Z\".\nNode-RED chạy Date.parse() để đổi chuỗi đó thành số mili giây tính từ mốc Unix.\nTrình duyệt nhận số này, chart hiển thị thành ngày giờ theo múi giờ của trình duyệt. */\n\n    // map() là bước định dạng dữ liệu trước khi gửi sang biểu đồ\n    payload: history.rows.map(row => ({\n        measured_at: Date.parse(row.measured_at),\n        air_temperature: row.air_temperature,\n        air_humidity: row.air_humidity,\n        soil_moisture: row.soil_moisture\n    }))\n}, null]\n",
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 730,
-        "y": 880,
+        "x": 770,
+        "y": 900,
         "wires": [
             [
                 "f063d36f150e871e",
@@ -2616,8 +2616,8 @@
         "resendOnRefresh": false,
         "templateScope": "page:style",
         "className": "",
-        "x": 130,
-        "y": 1060,
+        "x": 250,
+        "y": 1100,
         "wires": [
             []
         ]
@@ -2678,8 +2678,8 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1170,
-        "y": 840,
+        "x": 1190,
+        "y": 880,
         "wires": [
             []
         ]
@@ -2703,8 +2703,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 110,
-        "y": 960,
+        "x": 90,
+        "y": 1000,
         "wires": [
             [
                 "c16981bf8cb8b145"
@@ -2716,7 +2716,7 @@
         "type": "function",
         "z": "cb01-flow",
         "name": "Truy vấn lịch sử",
-        "func": "const all = msg.payload === \"all\"\nconst hours = Number(msg.payload)\nif (!all && ![12, 24, 168, 720].includes(hours)) return null\n\nconst baseUrl = env.get(\"SUPABASE_URL\")?.replace(/\\/+$/, \"\")\nconst secretKey = env.get(\"SUPABASE_SECRET_KEY\")\nif (!baseUrl || !secretKey) {\n    node.error(\"Thiếu cấu hình Supabase\")\n    return null\n}\n\nconst end = new Date()\nconst start = all ? null : new Date(end.getTime() - hours * 3600000)\n/*Function tạo điều kiện để Supabase lọc ngay trong database \ngte: lớn hơn hoặc bằng.\nlte: nhỏ hơn hoặc bằng.\ntoISOString(): biểu diễn thời gian ở UTC.\nencodeURIComponent(): mã hóa giá trị thời gian để đưa vào URL.\n\nmeasured_at >= 2026-11-21T00:30:00.000Z\nmeasured_at <= 2026-11-21T12:30:00.000Z\n\nSupabase chỉ trả những hàng nằm trong khoảng này.\nSupabase trả thời gian có múi giờ UTC\n→ Date.parse() chuyển thành timestamp dạng số\n→ Chart định dạng timestamp theo múi giờ của trình duyệt\n*/\n\nconst timeFilter = all ? \"\" :\n    `&measured_at=gte.${encodeURIComponent(start.toISOString())}` +\n    `&measured_at=lte.${encodeURIComponent(end.toISOString())}`\nconst queryUrl = `${baseUrl}/rest/v1/sensor_history` +\n    `?select=id,measured_at,air_temperature,air_humidity,soil_moisture` +\n    timeFilter + `&order=measured_at.asc,id.asc&limit=500`\n/* SELECT\n    id,\n    measured_at,\n    air_temperature,\n    air_humidity,\n    soil_moisture\nFROM sensor_history\nWHERE measured_at >= '2026-11-21T00:30:00.000Z'\n  AND measured_at <= '2026-11-21T12:30:00.000Z'\nORDER BY measured_at ASC, id ASC\nLIMIT 500 OFFSET 0; */\n\n/*queryUrl: địa chỉ truy vấn, gồm tên bảng, cột, bộ lọc và thứ tự.\nrows: mảng để gom kết quả các trang.\noffset=0: bắt đầu từ bản ghi đầu tiên trong kết quả.\ncount=exact: yêu cầu trả thêm tổng số bản ghi khớp bộ lọc.\n */\nmsg.history = { queryUrl, rows: [] }\nmsg.url = `${queryUrl}&offset=0`\nmsg.headers = { apikey: secretKey, Prefer: \"count=exact\" }\nnode.status({ fill: \"blue\", shape: \"dot\", text: \"Đang tải lịch sử\" })\ndelete msg.payload\nreturn msg",
+        "func": "const all = msg.payload === \"all\"\nconst hours = Number(msg.payload)\nif (!all && ![12, 24, 168, 720].includes(hours)) return null\n\nconst baseUrl = env.get(\"SUPABASE_URL\")\nconst secretKey = env.get(\"SUPABASE_SECRET_KEY\")\nif (!baseUrl || !secretKey) {\n    node.error(\"Thiếu cấu hình Supabase\")\n    return null\n}\n\nconst end = new Date()\nconst start = all ? null : new Date(end.getTime() - hours * 3600000)\n/*Function tạo điều kiện để Supabase lọc ngay trong database \ngte: lớn hơn hoặc bằng.\nlte: nhỏ hơn hoặc bằng.\ntoISOString(): biểu diễn thời gian ở UTC.\nencodeURIComponent(): mã hóa giá trị thời gian để đưa vào URL.\n\nmeasured_at >= 2026-11-21T00:30:00.000Z\nmeasured_at <= 2026-11-21T12:30:00.000Z\n\nSupabase chỉ trả những hàng nằm trong khoảng này.\nSupabase trả thời gian có múi giờ UTC\n→ Date.parse() chuyển thành timestamp dạng số\n→ Chart định dạng timestamp theo múi giờ của trình duyệt\n*/\n\nconst timeFilter = all ? \"\" :\n    `&measured_at=gte.${encodeURIComponent(start.toISOString())}` +\n    `&measured_at=lte.${encodeURIComponent(end.toISOString())}`\nconst queryUrl = `${baseUrl}/rest/v1/sensor_history` +\n    `?select=id,measured_at,air_temperature,air_humidity,soil_moisture` +\n    timeFilter + `&order=measured_at.asc,id.asc&limit=500`\n/* SELECT\n    id,\n    measured_at,\n    air_temperature,\n    air_humidity,\n    soil_moisture\nFROM sensor_history\nWHERE measured_at >= '2026-11-21T00:30:00.000Z'\n  AND measured_at <= '2026-11-21T12:30:00.000Z'\nORDER BY measured_at ASC, id ASC\nLIMIT 500 OFFSET 0; */\n\n/*queryUrl: địa chỉ truy vấn, gồm tên bảng, cột, bộ lọc và thứ tự.\nrows: mảng để gom kết quả các trang.\noffset=0: bắt đầu từ bản ghi đầu tiên trong kết quả.\ncount=exact: yêu cầu trả thêm tổng số bản ghi khớp bộ lọc.\n */\nmsg.history = { queryUrl, rows: [] }\nmsg.url = `${queryUrl}&offset=0` // bỏ qua 0 dòng, nên bắt đầu lấy từ dòng đầu tiên\nmsg.headers = { apikey: secretKey, Prefer: \"count=exact\" }\nnode.status({ fill: \"blue\", shape: \"dot\", text: \"Đang tải lịch sử\" })\n/*Ví dụ bạn bấm 24 giờ trên Dashboard:\n1. Dashboard gửi msg.payload = 24.\n2. Node Truy vấn lịch sử đọc số 24, tính thời điểm 24 giờ trước, rồi ghi điều kiện đó vào msg.url.\n3. Node HTTP Request gửi URL đó tới Supabase. Nó đang đặt Ignore payload, nên số 24 còn trong msg.payload cũng bị bỏ qua.\n4. Khi Supabase trả dữ liệu về, HTTP Request đặt mảng các dòng lịch sử vào msg.payload. */\ndelete msg.payload // xử dung rồi nên xoá thôi\nreturn msg",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2724,7 +2724,7 @@
         "finalize": "",
         "libs": [],
         "x": 300,
-        "y": 960,
+        "y": 1000,
         "wires": [
             [
                 "2a7761f172883994",
@@ -2748,8 +2748,8 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 550,
-        "y": 960,
+        "x": 530,
+        "y": 980,
         "wires": [
             [
                 "650d4ec62b787e79",
@@ -2770,7 +2770,7 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 500,
+        "x": 540,
         "y": 1060,
         "wires": []
     },
@@ -2787,8 +2787,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 800,
-        "y": 980,
+        "x": 820,
+        "y": 1060,
         "wires": []
     },
     {
@@ -2820,8 +2820,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 280,
-        "y": 400,
+        "x": 240,
+        "y": 260,
         "wires": [
             [
                 "9add57622470a909"
@@ -2841,8 +2841,8 @@
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 560,
-        "y": 300,
+        "x": 580,
+        "y": 240,
         "wires": [
             [
                 "dab154182813994e"
@@ -2861,12 +2861,10 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 860,
-        "y": 360,
+        "x": 800,
+        "y": 280,
         "wires": [
-            [
-                "0f45883d93f194d5"
-            ],
+            [],
             []
         ]
     },
@@ -2883,8 +2881,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 620,
-        "y": 420,
+        "x": 500,
+        "y": 300,
         "wires": []
     },
     {
