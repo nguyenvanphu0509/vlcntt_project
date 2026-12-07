@@ -14,14 +14,14 @@ const int LDR = 34;
 const int SOIL_PIN = 35;
 
 // Thay bang so do Soil ADC thuc te trong dat kho va dat uot.
-const int SOIL_DRY_RAW = 3629; // tương đương 0%
+const int SOIL_DRY_RAW = 5000; // tương đương 0%
 const int SOIL_WET_RAW = 1000; // tương đương 100%
 
 // #if __has_include("wifi_secrets.h")
 // #include "wifi_secrets.h"
 // #else
-const char* WIFI_SSID = "VIETTEL_x3ste2GF";
-const char* WIFI_PASSWORD = "tGY3RFsx";
+const char* WIFI_SSID = "HCMUS-STUDENT";
+const char* WIFI_PASSWORD = "ilovehcmus";
 // #endif
 
 const char* MQTT_HOST = "broker.hivemq.com";
