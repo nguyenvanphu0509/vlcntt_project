@@ -549,9 +549,6 @@
             ],
             [
                 "0a73735a2ea69a38"
-            ],
-            [
-                "235acd7b97796c93"
             ]
         ]
     },
@@ -1085,8 +1082,8 @@
         "className": "",
         "passthru": false,
         "dropdownOptions": [],
-        "x": 470,
-        "y": 420,
+        "x": 270,
+        "y": 440,
         "wires": [
             [
                 "823492ea07932b16"
@@ -3042,8 +3039,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 710,
-        "y": 380,
+        "x": 490,
+        "y": 440,
         "wires": [
             [
                 "34d1e59a53c28cc4"
@@ -3063,8 +3060,8 @@
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 910,
-        "y": 360,
+        "x": 670,
+        "y": 320,
         "wires": [
             [
                 "3b53075a986cffa2"
@@ -3083,8 +3080,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1090,
-        "y": 320,
+        "x": 970,
+        "y": 360,
         "wires": [
             [
                 "0f45883d93f194d5"
@@ -3119,26 +3116,6 @@
         ]
     },
     {
-        "id": "cc2f8b76f6a15136",
-        "type": "ui-chat",
-        "z": "cb01-flow",
-        "name": "",
-        "group": "1b979d9f2c5fdaf0",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "showAuthor": false,
-        "className": "",
-        "inputPlaceholder": "Type a message...",
-        "x": 190,
-        "y": 1580,
-        "wires": [
-            [
-                "70428c1d40a8b31f"
-            ]
-        ]
-    },
-    {
         "id": "e0825add87167d93",
         "type": "debug",
         "z": "cb01-flow",
@@ -3155,85 +3132,6 @@
         "wires": []
     },
     {
-        "id": "aef3e7ae222f297a",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "xác thực đăng nhập hoặc đăng kí ",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nconst sessionHash = flow.get(\"auth_\" + socketId);\nif (!sessionHash) {\n    return [null, { _client, payload: \"Vui lòng đăng nhập để hỏi chatbot.\" }];\n}\nconst question = msg.payload?.question;\nif (typeof question !== \"string\" || !question.trim() || question.length > 2000) {\n    return [null, { _client, payload: \"Hãy nhập câu hỏi dài từ 1 đến 2.000 ký tự.\" }];\n}\nreturn [{ _client, question: question.trim(), params: [sessionHash] }, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 280,
-        "y": 400,
-        "wires": [
-            [
-                "9add57622470a909"
-            ],
-            [
-                "fe4deda9357e9c14"
-            ]
-        ]
-    },
-    {
-        "id": "9add57622470a909",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "xác thực đăng nhập hoặc đăng kí ",
-        "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 560,
-        "y": 300,
-        "wires": [
-            [
-                "dab154182813994e"
-            ]
-        ]
-    },
-    {
-        "id": "dab154182813994e",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "xác thực đăng nhập hoặc đăng kí ",
-        "func": "if (!msg.payload?.[0]) {\n    return [null, { _client: msg._client, payload: \"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.\" }];\n}\nreturn [{ _client: msg._client, payload: { question: msg.question } }, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 860,
-        "y": 360,
-        "wires": [
-            [
-                "0f45883d93f194d5"
-            ],
-            []
-        ]
-    },
-    {
-        "id": "fe4deda9357e9c14",
-        "type": "debug",
-        "z": "cb01-flow",
-        "name": "debug 4",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 620,
-        "y": 420,
-        "wires": []
-    },
-    {
         "id": "234b82160fc12fa1",
         "type": "postgresql",
         "z": "cb01-flow",
@@ -3246,8 +3144,26 @@
         "x": 770,
         "y": 1280,
         "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cc2f8b76f6a15136",
+        "type": "ui-chat",
+        "z": "cb01-flow",
+        "name": "",
+        "group": "1b979d9f2c5fdaf0",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "showAuthor": false,
+        "className": "",
+        "inputPlaceholder": "Type a message...",
+        "x": 190,
+        "y": 1580,
+        "wires": [
             [
-                "5ccb46addbb66866"
+                "70428c1d40a8b31f"
             ]
         ]
     }
