@@ -465,7 +465,7 @@
         "env": [
             {
                 "name": "GEMINI_API_KEY",
-                "value": "AIzaSyD6pmuYCN4PERvdjVuEUlSHnXkR3svyX8o",
+                "value": "",
                 "type": "str"
             },
             {
@@ -476,6 +476,16 @@
             {
                 "name": "PASS_DB",
                 "value": "egresgrserdrgaer",
+                "type": "str"
+            },
+            {
+                "name": "SUPABASE_URL",
+                "value": "https://tnhkgthxbujrtsyqlinc.supabase.co",
+                "type": "str"
+            },
+            {
+                "name": "SUPABASE_SECRET_KEY",
+                "value": "",
                 "type": "str"
             }
         ],
@@ -524,7 +534,7 @@
         "type": "function",
         "z": "cb01-flow",
         "name": "Tach du lieu cam bien",
-        "func": "const { air_temperature, air_humidity, soil_moisture } = msg.payload;\n\nreturn [\n    { payload: air_temperature, topic: \"air_temperature\" },\n    { payload: air_humidity, topic: \"air_humidity\" },\n    { payload: \"Đã nhận mẫu DHT22 hợp lệ\" },\n    // Cổng 4 gửi một bản tin có đủ ba số đo.\n    { payload: { air_temperature, air_humidity, soil_moisture } },\n    { payload: soil_moisture, topic: \"soil_moisture\" }\n];",
+        "func": "const { air_temperature, air_humidity, soil_moisture } = msg.payload;\n\nreturn [\n    { payload: air_temperature, topic: \"air_temperature\" },\n    { payload: air_humidity, topic: \"air_humidity\" },\n    { payload: \"Đã nhận mẫu DHT11 hợp lệ\" },\n    // Cổng 4 gửi một bản tin có đủ ba số đo.\n    { payload: { air_temperature, air_humidity, soil_moisture } },\n    { payload: soil_moisture, topic: \"soil_moisture\" }\n];",
         "outputs": 5,
         "timeout": 0,
         "noerr": 0,
@@ -541,14 +551,14 @@
                 "cb01-humidity"
             ],
             [
-                "cb01-timeout",
-                "235acd7b97796c93"
+                "cb01-timeout"
             ],
             [
-                "d37b9b86e852103f"
-            ],
-            [
+                "d37b9b86e852103f",
                 "0a73735a2ea69a38"
+            ],
+            [
+                "235acd7b97796c93"
             ]
         ]
     },
@@ -1102,8 +1112,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1370,
-        "y": 440,
+        "x": 1230,
+        "y": 360,
         "wires": [
             []
         ]
@@ -1141,8 +1151,8 @@
         "secure": true,
         "tls": true,
         "name": "nguyenvanphu5221@gmail.com",
-        "dname": "",
-        "x": 1490,
+        "dname": "send email",
+        "x": 1430,
         "y": 260,
         "wires": []
     },
@@ -1327,7 +1337,7 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1840,
+        "x": 1820,
         "y": 920,
         "wires": [
             []
@@ -1389,8 +1399,8 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1870,
-        "y": 1000,
+        "x": 1850,
+        "y": 960,
         "wires": [
             []
         ]
@@ -1502,8 +1512,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 250,
-        "y": 1020,
+        "x": 110,
+        "y": 1040,
         "wires": [
             [
                 "f6233dec00dcb11d"
@@ -1671,7 +1681,7 @@
         "type": "function",
         "z": "cb01-flow",
         "name": "call gemini",
-        "func": "const records = msg.payload;\nconst question = msg.question;\n\nif (!Array.isArray(records) || records.length === 0) {\n    msg.payload = \"Chưa có dữ liệu cảm biến.\";\n    return [null, msg];\n}\n\nconst apiKey = env.get(\"GEMINI_API_KEY\");\n\nif (!apiKey) {\n    msg.payload = \"Chưa cấu hình Gemini API Key.\";\n    return [null, msg];\n}\n\n// Lấy 2 lượt hỏi đáp gần nhất\nconst history = (flow.get(\"chatHistory\") || []).slice(-4);\n\n// Lưu câu hỏi hiện tại\nmsg.currentQuestion = question;\n\nmsg.url =\n    \"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent\";\n\nmsg.method = \"POST\";\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"x-goog-api-key\": apiKey\n};\n\nconst prompt = `\nBạn là trợ lý AI chuyên về nông nghiệp, chăm sóc cây trồng\nvà giám sát nhà kính tự động.\n\nQUY TẮC:\n- Trả lời bằng tiếng Việt, ngắn gọn, dễ hiểu.\n- Phân tích nhiệt độ, độ ẩm không khí và độ ẩm đất.\n- Đánh giá môi trường có phù hợp với cây trồng hay không.\n- Sử dụng kiến thức nông nghiệp để tư vấn chăm sóc,\n  tưới nước, bón phân và phòng trừ sâu bệnh.\n- Ngưỡng tưới nước của hệ thống là 43% độ ẩm đất.\n- Dữ liệu sắp xếp từ mới nhất đến cũ nhất.\n- Ưu tiên dữ liệu mới nhất, phân tích xu hướng khi cần.\n- Không bịa số liệu cảm biến hoặc thông tin thiếu căn cứ.\n- Nếu chưa biết loại cây, hãy tư vấn tổng quát.\n- Chủ động đề xuất giải pháp cải thiện môi trường.\n- Hỗ trợ câu hỏi về cây trồng kể cả khi không liên quan\n  trực tiếp đến dữ liệu cảm biến.\n- Sử dụng lịch sử hội thoại để hiểu câu hỏi nối tiếp.\n- Ưu tiên số liệu hiện tại thay vì số liệu trong lịch sử.\n\nDỮ LIỆU 10 LẦN ĐO:\n${JSON.stringify(records)}\n\nCÂU HỎI NGƯỜI DÙNG:\n${question}\n`;\n\nmsg.payload = {\n    contents: [\n        ...history,\n        {\n            role: \"user\",\n            parts: [{ text: prompt }]\n        }\n    ]\n};\n\nreturn [msg, null];",
+        "func": "const records = msg.payload;\nconst question = msg.question;\n\nif (!Array.isArray(records) || records.length === 0) {\n    msg.payload = \"Chưa có dữ liệu cảm biến.\";\n    return [null, msg];\n}\n\nconst apiKey = env.get(\"GEMINI_API_KEY\");\n\nif (!apiKey) {\n    msg.payload = \"Chưa cấu hình Gemini API Key.\";\n    return [null, msg];\n}\n\n// Lấy 2 lượt hỏi đáp gần nhất\nconst history = (flow.get(\"chatHistory\") || []).slice(-4);\n\n// Lưu câu hỏi hiện tại\nmsg.currentQuestion = question;\n\nmsg.url =\n    \"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent\";\n\nmsg.method = \"POST\";\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"x-goog-api-key\": apiKey\n};\n\nconst prompt = `\nBạn là trợ lý AI chuyên về nông nghiệp, chăm sóc cây trồng\nvà giám sát nhà kính tự động.\n\nQUY TẮC:\n- Trả lời bằng tiếng Việt, ngắn gọn, dễ hiểu.\n- Phân tích nhiệt độ, độ ẩm không khí và độ ẩm đất.\n- Đánh giá môi trường có phù hợp với cây trồng hay không.\n- Sử dụng kiến thức nông nghiệp để tư vấn chăm sóc,\n  tưới nước, bón phân và phòng trừ sâu bệnh.\n- Ngưỡng tưới nước của hệ thống là 43% độ ẩm đất.\n- Dữ liệu sắp xếp từ mới nhất đến cũ nhất.\n- Ưu tiên dữ liệu mới nhất, phân tích xu hướng khi cần.\n- Không bịa số liệu cảm biến hoặc thông tin thiếu căn cứ.\n- Nếu chưa biết loại cây, hãy tư vấn tổng quát.\n- Chủ động đề xuất giải pháp cải thiện môi trường.\n- Hỗ trợ câu hỏi về cây trồng kể cả khi không liên quan\n  trực tiếp đến dữ liệu cảm biến.\n- Sử dụng lịch sử hội thoại để hiểu câu hỏi nối tiếp.\n- Ưu tiên số liệu hiện tại thay vì số liệu trong lịch sử.\n\nDỮ LIỆU 10 LẦN ĐO:\n${JSON.stringify(records)}\n\nCÂU HỎI NGƯỜI DÙNG:\n${question}\n`;\n\nmsg.payload = {\n    contents: [\n        ...history,\n        {\n            role: \"user\",\n            parts: [{ text: prompt }]\n        }\n    ]\n};\n\nreturn [msg, null];",
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
@@ -1907,7 +1917,7 @@
         "method": "POST",
         "ret": "obj",
         "paytoqs": "ignore",
-        "url": "http://127.0.0.1:8000/predict",
+        "url": "http://10.122.3.122:8000/predict",
         "tls": "",
         "persist": false,
         "proxy": "",
