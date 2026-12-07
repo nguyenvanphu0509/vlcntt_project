@@ -276,36 +276,6 @@
         "tab": ""
     },
     {
-        "id": "e4b59bfbd617a022",
-        "type": "ui-group",
-        "name": "Hỏi đáp về nhà kính",
-        "page": "cb01-page",
-        "width": 6,
-        "height": 1,
-        "order": 4,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "tab": ""
-    },
-    {
-        "id": "76a18d6a3a2777a7",
-        "type": "ui-group",
-        "name": "Dự báo nhiệt độ",
-        "page": "cb01-page",
-        "width": 6,
-        "height": 1,
-        "order": 5,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "tab": ""
-    },
-    {
         "id": "8abb8d68c207e2b6",
         "type": "ui-group",
         "name": "Tài khoản",
@@ -396,6 +366,120 @@
         "userEnv": "CB01_PG_USER",
         "passwordFieldType": "env",
         "passwordEnv": "CB01_PG_PASSWORD"
+    },
+    {
+        "id": "63c022d44a37c90e",
+        "type": "postgreSQLConfig",
+        "name": "",
+        "host": "aws-0-ap-southeast-1.pooler.supabase.com",
+        "hostFieldType": "str",
+        "port": 5432,
+        "portFieldType": "num",
+        "database": "postgres",
+        "databaseFieldType": "str",
+        "ssl": "false",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 10000,
+        "connectionTimeoutFieldType": "num",
+        "userFieldType": "cred",
+        "userEnv": "USER_DB",
+        "passwordFieldType": "cred",
+        "passwordEnv": "PASS_DB"
+    },
+    {
+        "id": "3e294b35116055da",
+        "type": "ui-page",
+        "name": "Dự đoán & Chat bot",
+        "ui": "cb01-base",
+        "path": "/page5",
+        "icon": "robot",
+        "layout": "grid",
+        "theme": "cb01-theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 5,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "9830c8f5a9298f24",
+        "type": "ui-group",
+        "name": "Dự đoán ",
+        "page": "3e294b35116055da",
+        "width": "6",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "1b979d9f2c5fdaf0",
+        "type": "ui-group",
+        "name": "Chat bot",
+        "page": "3e294b35116055da",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "bb450a060aeebcc5",
+        "type": "global-config",
+        "env": [
+            {
+                "name": "GEMINI_API_KEY",
+                "value": "AIzaSyD6pmuYCN4PERvdjVuEUlSHnXkR3svyX8o",
+                "type": "str"
+            },
+            {
+                "name": "USER_DB",
+                "value": "postgres.tnhkgthxbujrtsyqlinc",
+                "type": "str"
+            },
+            {
+                "name": "PASS_DB",
+                "value": "egresgrserdrgaer",
+                "type": "str"
+            }
+        ],
+        "modules": {}
     },
     {
         "id": "cb01-mqtt",
@@ -1002,7 +1086,7 @@
         "y": 420,
         "wires": [
             [
-                "0f45883d93f194d5"
+                "823492ea07932b16"
             ]
         ]
     },
@@ -1018,8 +1102,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 690,
-        "y": 420,
+        "x": 1370,
+        "y": 440,
         "wires": [
             []
         ]
@@ -1046,70 +1130,6 @@
         ]
     },
     {
-        "id": "78b4ba41cea46bf5",
-        "type": "ui-form",
-        "z": "cb01-flow",
-        "name": "Hỏi chatbot",
-        "group": "e4b59bfbd617a022",
-        "label": "",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "options": [
-            {
-                "label": "Câu hỏi",
-                "key": "question",
-                "type": "text",
-                "required": true,
-                "rows": null
-            }
-        ],
-        "formValue": {
-            "question": ""
-        },
-        "payload": "",
-        "submit": "Gửi",
-        "cancel": "Xóa",
-        "resetOnSubmit": true,
-        "topic": "topic",
-        "topicType": "msg",
-        "splitLayout": "",
-        "className": "",
-        "passthru": false,
-        "dropdownOptions": [],
-        "x": 270,
-        "y": 1160,
-        "wires": [
-            [
-                "ff518a856599cca2"
-            ]
-        ]
-    },
-    {
-        "id": "1393e2af3256af55",
-        "type": "ui-text",
-        "z": "cb01-flow",
-        "group": "e4b59bfbd617a022",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "name": "Câu trả lời",
-        "label": "Câu trả lời: ",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": true,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 2410,
-        "y": 1160,
-        "wires": []
-    },
-    {
         "id": "78b1b7d0cb4706c7",
         "type": "e-mail",
         "z": "cb01-flow",
@@ -1125,123 +1145,6 @@
         "x": 1490,
         "y": 260,
         "wires": []
-    },
-    {
-        "id": "6012da78cd06ac94",
-        "type": "ui-button",
-        "z": "cb01-flow",
-        "group": "76a18d6a3a2777a7",
-        "name": "Xem dự báo",
-        "label": "Xem dự báo",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "",
-        "payloadType": "str",
-        "topic": "topic",
-        "topicType": "msg",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 270,
-        "y": 1280,
-        "wires": [
-            [
-                "e2ddc9c9010f1ec1"
-            ]
-        ]
-    },
-    {
-        "id": "922cfcc06a5783f8",
-        "type": "ui-text",
-        "z": "cb01-flow",
-        "group": "76a18d6a3a2777a7",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "name": "Nhiệt độ dự báo",
-        "label": "Dự báo 3 giờ",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": true,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 2260,
-        "y": 1340,
-        "wires": []
-    },
-    {
-        "id": "1850a21d37c65258",
-        "type": "ui-template",
-        "z": "cb01-flow",
-        "group": "a771962daea637d5",
-        "page": "",
-        "ui": "",
-        "name": "login",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "head": "",
-        "format": "<template>\n  <v-card class=\"mx-auto pa-5\" max-width=\"420\">\n    <h2 class=\"mb-4\">Đăng nhập</h2>\n    <v-form @submit.prevent=\"submitForm\">\n      <v-text-field v-model=\"username\" label=\"Tên đăng nhập\" autocomplete=\"username\" variant=\"outlined\" required></v-text-field>\n      <v-text-field v-model=\"password\" label=\"Mật khẩu\" type=\"password\" autocomplete=\"current-password\" variant=\"outlined\" required></v-text-field>\n      <v-btn type=\"submit\" color=\"primary\" block>Đăng nhập</v-btn>\n    </v-form>\n    <p class=\"mt-4\">Chưa có tài khoản? <a href=\"./page4\">Đăng ký</a></p>\n  </v-card>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { username: \"\", password: \"\" };\n  },\n  methods: {\n    submitForm() {\n      this.send({ payload: { username: this.username, password: this.password } });\n      this.password = \"\";\n    }\n  }\n};\n</script>",
-        "noerr": 0,
-        "storeOutMessages": false,
-        "passthru": false,
-        "resendOnRefresh": false,
-        "templateScope": "local",
-        "className": "",
-        "x": 150,
-        "y": 1500,
-        "wires": [
-            [
-                "84e674d11bae4851"
-            ]
-        ]
-    },
-    {
-        "id": "42a063405228c3fd",
-        "type": "ui-template",
-        "z": "cb01-flow",
-        "group": "8abb8d68c207e2b6",
-        "page": "",
-        "ui": "",
-        "name": "register",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "head": "",
-        "format": "<template>\n  <v-card class=\"mx-auto pa-5\" max-width=\"420\">\n    <h2 class=\"mb-4\">Đăng ký</h2>\n    <v-form @submit.prevent=\"submitForm\">\n      <v-text-field v-model=\"username\" label=\"Tên đăng nhập\" autocomplete=\"username\" variant=\"outlined\" required></v-text-field>\n      <v-text-field v-model=\"password\" label=\"Mật khẩu\" type=\"password\" autocomplete=\"new-password\" variant=\"outlined\" required></v-text-field>\n    <v-text-field v-model=\"confirmPassword\" label=\"Nhập lại mật khẩu\" type=\"password\" autocomplete=\"new-password\" variant=\"outlined\" required></v-text-field>\n      <v-btn type=\"submit\" color=\"primary\" block>Đăng ký</v-btn>\n    </v-form>\n    <p class=\"mt-4\">Đã có tài khoản? <a href=\"./page3\">Đăng nhập</a></p>\n  </v-card>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { username: \"\", password: \"\", confirmPassword: \"\" };\n  },\n  methods: {\n    submitForm() {\n      this.send({ payload: { username: this.username, password: this.password, confirmPassword: this.confirmPassword } });\n      this.password = \"\";\n      this.confirmPassword = \"\";\n    }\n  }\n};\n</script>",
-        "noerr": 0,
-        "storeOutMessages": false,
-        "passthru": false,
-        "resendOnRefresh": false,
-        "templateScope": "local",
-        "className": "",
-        "x": 240,
-        "y": 1400,
-        "wires": [
-            [
-                "f262a03d123d10cf"
-            ]
-        ]
     },
     {
         "id": "d37b9b86e852103f",
@@ -1369,1085 +1272,6 @@
         "wires": []
     },
     {
-        "id": "f262a03d123d10cf",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Kiểm tra đăng ký",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst data = msg.payload ?? {};\nmsg = { _client: { socketId } };\n\nconst username = String(data.username || \"\")\n    .trim()\n    .toLowerCase();\n\nconst password = String(data.password || \"\");\nconst confirm = String(data.confirmPassword || \"\");\n\nfunction fail(message) {\n    msg.payload = message;\n    return [null, msg];\n}\n\n// Kiểm tra username\nif (!/^[a-z0-9_]{3,30}$/.test(username)) {\n    return fail(\"Tên đăng nhập không hợp lệ\");\n}\n\n// Kiểm tra mật khẩu\nif (password.length < 8) {\n    return fail(\"Mật khẩu phải có ít nhất 8 ký tự\");\n}\n\nif (Buffer.byteLength(password, \"utf8\") > 72) {\n    return fail(\"Mật khẩu quá dài\");\n}\n\nif (password !== confirm) {\n    return fail(\"Mật khẩu xác nhận không khớp\");\n}\n\n// Chuẩn bị SQL\nmsg.query = `\n    INSERT INTO public.users (\n        username,\n        password_hash,\n        role\n    )\n    VALUES (\n        $1,\n        extensions.crypt(\n            $2,\n            extensions.gen_salt('bf', 12)\n        ),\n        'user'\n    )\n    ON CONFLICT (username) DO NOTHING\n    RETURNING id, username;\n`;\n\nmsg.params = [username, password];\n\n// Xóa payload chứa mật khẩu\ndelete msg.payload;\n\nreturn [msg, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 490,
-        "y": 1400,
-        "wires": [
-            [
-                "d94b181fca8edeec"
-            ],
-            [
-                "f73e2f7005bb68ff"
-            ]
-        ]
-    },
-    {
-        "id": "84e674d11bae4851",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Kiểm tra đăng nhập",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst data = msg.payload ?? {};\nmsg = { _client: { socketId } };\n\nconst username = String(data.username || \"\")\n    .trim()\n    .toLowerCase();\n\nconst password = String(data.password || \"\");\n\n// Kiểm tra dữ liệu\nif (!username || !password) {\n    msg.payload = \"Vui lòng nhập đầy đủ thông tin\";\n    return [null, msg];\n}\n\nif (Buffer.byteLength(password, \"utf8\") > 72) {\n    msg.payload = \"Mật khẩu không hợp lệ\";\n    return [null, msg];\n}\n\nmsg.query = `\n    SELECT id, username, role\n    FROM public.users\n    WHERE username = $1\n    AND password_hash = extensions.crypt($2, password_hash)\n    AND is_active = true\n`;\n\nmsg.params = [username, password];\n\ndelete msg.payload;\n\nreturn [msg, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 420,
-        "y": 1500,
-        "wires": [
-            [
-                "551e70a1acf6b696"
-            ],
-            [
-                "f73e2f7005bb68ff"
-            ]
-        ]
-    },
-    {
-        "id": "d94b181fca8edeec",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "Tạo tài khoản",
-        "query": "",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 780,
-        "y": 1380,
-        "wires": [
-            [
-                "3147d351d7a5bf36"
-            ]
-        ]
-    },
-    {
-        "id": "551e70a1acf6b696",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "Tìm tài khoản",
-        "query": "",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 720,
-        "y": 1480,
-        "wires": [
-            [
-                "edc34647380384a2"
-            ]
-        ]
-    },
-    {
-        "id": "3147d351d7a5bf36",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Kết quả đăng ký",
-        "func": "const user = msg.payload?.[0];\n\n// Xóa dữ liệu SQL chứa mật khẩu\ndelete msg.params;\ndelete msg.query;\n\nif (!user) {\n    msg.payload = \"Tên đăng nhập đã tồn tại\";\n    return [null, msg, null];\n}\n\n// Thông báo thành công\nconst successMsg = {\n    _client: msg._client,\n    payload: \"Đăng ký thành công!\"\n};\n\n// Chuyển về trang Login\nconst redirectMsg = {\n    _client: msg._client,\n    payload: {\n        page: \"Đăng nhập\"\n    }\n};\n\nreturn [successMsg, null, redirectMsg];",
-        "outputs": 3,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1020,
-        "y": 1380,
-        "wires": [
-            [
-                "c888a3de67671638"
-            ],
-            [
-                "f73e2f7005bb68ff"
-            ],
-            [
-                "c0d0356983ebd6d2"
-            ]
-        ]
-    },
-    {
-        "id": "edc34647380384a2",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Tạo mã phiên",
-        "func": "const user = msg.payload?.[0];\n\n// Xóa params cũ chứa mật khẩu\ndelete msg.params;\n\nif (!user) {\n    msg.payload = \"Sai tài khoản hoặc mật khẩu\";\n    return [null, msg];\n}\n\nif (!msg._client?.socketId) {\n    msg.payload = \"Không tìm thấy kết nối\";\n    return [null, msg];\n}\n\n// Tạo session token ngẫu nhiên\nconst sessionToken = crypto\n    .randomBytes(32)\n    .toString(\"hex\");\n\n// Hash token bằng SHA256\nconst sessionHash = crypto\n    .createHash(\"sha256\")\n    .update(sessionToken)\n    .digest(\"hex\");\n\n// Lưu tạm thông tin\nmsg.sessionToken = sessionToken;\nmsg.sessionHash = sessionHash;\n\n// Chuẩn bị INSERT session\nmsg.query = `\n    INSERT INTO public.sessions (\n        token_hash,\n        user_id,\n        expires_at\n    )\n    VALUES ($1, $2, now() + interval '24 hours')\n    RETURNING user_id, expires_at\n`;\n\nmsg.params = [sessionHash, user.id];\n\nreturn [msg, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [
-            {
-                "var": "crypto",
-                "module": "crypto"
-            }
-        ],
-        "x": 980,
-        "y": 1500,
-        "wires": [
-            [
-                "6a25aed3ad4a981d"
-            ],
-            [
-                "f73e2f7005bb68ff"
-            ]
-        ]
-    },
-    {
-        "id": "6a25aed3ad4a981d",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "Lưu phiên đăng nhập",
-        "query": "",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 1280,
-        "y": 1480,
-        "wires": [
-            [
-                "007cdab4866f9fe1"
-            ]
-        ]
-    },
-    {
-        "id": "007cdab4866f9fe1",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Kết quả đăng nhập",
-        "func": "const session = msg.payload?.[0];\n\nif (!session) {\n    return [\n        null,\n        null,\n        {\n            _client: msg._client,\n            payload: \"Không thể tạo phiên đăng nhập\"\n        }\n    ];\n}\n\nconst socketId = msg._client.socketId;\n\n// Lưu liên kết session vào RAM\nflow.set(\n    \"auth_\" + socketId,\n    msg.sessionHash\n);\n\n// Gửi token về đúng client\nconst tokenMsg = {\n    _client: msg._client,\n    topic: \"save_session\",\n    payload: msg.sessionToken\n};\n\n// Thông báo đăng nhập thành công\nconst successMsg = {\n    _client: msg._client,\n    payload: \"Đăng nhập thành công!\"\n};\n\nreturn [tokenMsg, successMsg, null];",
-        "outputs": 3,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1550,
-        "y": 1500,
-        "wires": [
-            [
-                "5ab7954ae496f117"
-            ],
-            [
-                "c888a3de67671638",
-                "45c242059a7d85cf"
-            ],
-            [
-                "f73e2f7005bb68ff"
-            ]
-        ]
-    },
-    {
-        "id": "5ab7954ae496f117",
-        "type": "ui-template",
-        "z": "cb01-flow",
-        "group": "",
-        "page": "",
-        "ui": "cb01-base",
-        "name": "Quản lý phiên trên trình duyệt",
-        "order": 0,
-        "width": 0,
-        "height": 0,
-        "head": "",
-        "format": "<script>\nexport default {\n    methods: {\n        restoreSession() {\n            const token = localStorage.getItem(\"cb01-greenhouse-session\");\n\n            this.send({\n                topic: \"restore_session\",\n                payload: token\n            });\n        },\n\n        handleMessage(msg) {\n            // Đăng nhập thành công\n            if (msg.topic === \"save_session\") {\n                localStorage.setItem(\n                    \"cb01-greenhouse-session\",\n                    msg.payload\n                );\n\n                this.send({\n                    topic: \"session_saved\",\n                    payload: true\n                });\n            }\n\n            // Session không hợp lệ hoặc logout\n            if (msg.topic === \"clear_session\") {\n                localStorage.removeItem(\"cb01-greenhouse-session\");\n            }\n        }\n    },\n\n    mounted() {\n        this.$socket.on(\n            \"msg-input:\" + this.id,\n            this.handleMessage\n        );\n\n        // Chạy khi WebSocket reconnect\n        this.$socket.on(\n            \"connect\",\n            this.restoreSession\n        );\n\n        // Chạy khi F5\n        if (this.$socket.connected) {\n            this.restoreSession();\n        }\n    },\n\n    unmounted() {\n        this.$socket.off(\n            \"connect\",\n            this.restoreSession\n        );\n\n        this.$socket.off(\n            \"msg-input:\" + this.id,\n            this.handleMessage\n        );\n    }\n}\n</script>",
-        "noerr": 0,
-        "storeOutMessages": false,
-        "passthru": false,
-        "resendOnRefresh": false,
-        "templateScope": "widget:ui",
-        "className": "",
-        "x": 1170,
-        "y": 1640,
-        "wires": [
-            [
-                "588fbe82ac14cc99"
-            ]
-        ]
-    },
-    {
-        "id": "588fbe82ac14cc99",
-        "type": "switch",
-        "z": "cb01-flow",
-        "name": "Sự kiện phiên",
-        "property": "topic",
-        "propertyType": "msg",
-        "rules": [
-            {
-                "t": "eq",
-                "v": "session_saved",
-                "vt": "str"
-            },
-            {
-                "t": "eq",
-                "v": "restore_session",
-                "vt": "str"
-            }
-        ],
-        "checkall": "true",
-        "repair": false,
-        "outputs": 2,
-        "x": 1400,
-        "y": 1760,
-        "wires": [
-            [
-                "e8788c98b681e047"
-            ],
-            [
-                "ef1660ea950401d2"
-            ]
-        ]
-    },
-    {
-        "id": "e8788c98b681e047",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Về trang Nhà kính mini",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId || !flow.get(\"auth_\" + socketId)) return null;\nreturn { _client: { socketId }, payload: { page: \"Nhà kính mini\" } };",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1780,
-        "y": 1600,
-        "wires": [
-            [
-                "c0d0356983ebd6d2"
-            ]
-        ]
-    },
-    {
-        "id": "ef1660ea950401d2",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Kiểm tra mã phiên",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst token = msg.payload;\nif (typeof token !== \"string\" || !/^[a-f0-9]{64}$/.test(token)) {\n    flow.set(\"auth_\" + socketId, undefined);\n    return [null, { _client: { socketId } }];\n}\nconst sessionHash = crypto.createHash(\"sha256\").update(token).digest(\"hex\");\nreturn [{\n    _client: { socketId },\n    sessionHash,\n    params: [sessionHash]\n}, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [
-            {
-                "var": "crypto",
-                "module": "crypto"
-            }
-        ],
-        "x": 1780,
-        "y": 1680,
-        "wires": [
-            [
-                "35c118ac84cf8295"
-            ],
-            [
-                "97cfd52c85b175ad"
-            ]
-        ]
-    },
-    {
-        "id": "35c118ac84cf8295",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "Đọc phiên đã lưu",
-        "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 2000,
-        "y": 1680,
-        "wires": [
-            [
-                "74affe10b3b3b8e3"
-            ]
-        ]
-    },
-    {
-        "id": "74affe10b3b3b8e3",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Khôi phục phiên đăng nhập",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\n\nif (!msg.payload?.[0]) {\n    flow.set(\"auth_\" + socketId, undefined);\n    return [null, { _client: { socketId }, topic: \"clear_session\", payload: true }];\n}\n\nflow.set(\"auth_\" + socketId, msg.sessionHash);\nreturn [{ _client: { socketId } }, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 2270,
-        "y": 1680,
-        "wires": [
-            [
-                "45c242059a7d85cf"
-            ],
-            [
-                "5ab7954ae496f117",
-                "97cfd52c85b175ad"
-            ]
-        ]
-    },
-    {
-        "id": "45c242059a7d85cf",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Đã đăng nhập",
-        "func": "msg.payload = \"🟢 Đã đăng nhập\";\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 2610,
-        "y": 1540,
-        "wires": [
-            [
-                "c213ab0167786628"
-            ]
-        ]
-    },
-    {
-        "id": "97cfd52c85b175ad",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Chưa đăng nhập",
-        "func": "msg.payload = \"🔴 Chưa đăng nhập\";\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 2530,
-        "y": 1700,
-        "wires": [
-            [
-                "c213ab0167786628"
-            ]
-        ]
-    },
-    {
-        "id": "c213ab0167786628",
-        "type": "ui-text",
-        "z": "cb01-flow",
-        "group": "a771962daea637d5",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "name": "Trạng thái đăng nhập",
-        "label": "Tài khoản",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 2800,
-        "y": 1600,
-        "wires": []
-    },
-    {
-        "id": "ebc808c9992207cd",
-        "type": "ui-button",
-        "z": "cb01-flow",
-        "group": "a771962daea637d5",
-        "name": "Đăng xuất",
-        "label": "Đăng xuất",
-        "order": 3,
-        "width": 0,
-        "height": 0,
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "logout",
-        "iconPosition": "left",
-        "payload": "logout",
-        "payloadType": "str",
-        "topic": "topic",
-        "topicType": "msg",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 170,
-        "y": 1700,
-        "wires": [
-            [
-                "d2fb77f01b4fb280"
-            ]
-        ]
-    },
-    {
-        "id": "d2fb77f01b4fb280",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Chuẩn bị đăng xuất",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst sessionHash = flow.get(\"auth_\" + socketId);\nif (!sessionHash) return [null, { _client: { socketId } }];\nreturn [{ _client: { socketId }, sessionHash, params: [sessionHash] }, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 410,
-        "y": 1700,
-        "wires": [
-            [
-                "57b18276273b4409"
-            ],
-            [
-                "3cb3151cdb70ce6f"
-            ]
-        ]
-    },
-    {
-        "id": "57b18276273b4409",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "Thu hồi phiên",
-        "query": "DELETE FROM public.sessions WHERE token_hash = $1;",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 640,
-        "y": 1640,
-        "wires": [
-            [
-                "3cb3151cdb70ce6f"
-            ]
-        ]
-    },
-    {
-        "id": "3cb3151cdb70ce6f",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Hoàn tất đăng xuất",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nif (flow.get(\"auth_\" + socketId) !== msg.sessionHash) return null;\nflow.set(\"auth_\" + socketId, undefined);\nreturn [\n    { _client, topic: \"clear_session\", payload: true },\n    { _client, payload: \"Đăng xuất thành công\" },\n    { _client, payload: { page: \"Đăng nhập\" } }\n];",
-        "outputs": 3,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 850,
-        "y": 1740,
-        "wires": [
-            [
-                "5ab7954ae496f117"
-            ],
-            [
-                "97cfd52c85b175ad",
-                "c888a3de67671638"
-            ],
-            [
-                "c0d0356983ebd6d2"
-            ]
-        ]
-    },
-    {
-        "id": "c0d0356983ebd6d2",
-        "type": "ui-control",
-        "z": "cb01-flow",
-        "name": "Chuyển trang tài khoản",
-        "ui": "cb01-base",
-        "events": "none",
-        "x": 2800,
-        "y": 1460,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "cb01-session-connections",
-        "type": "ui-control",
-        "z": "cb01-flow",
-        "name": "Kết nối Dashboard",
-        "ui": "cb01-base",
-        "events": "connect",
-        "x": 190,
-        "y": 1600,
-        "wires": [
-            [
-                "cb01-discard-socket"
-            ]
-        ]
-    },
-    {
-        "id": "cb01-discard-socket",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Dọn phiên WebSocket",
-        "func": "const socketId = msg._client?.socketId;\nif (msg.payload === \"lost\" && socketId) flow.set(\"auth_\" + socketId, undefined);\nreturn null;",
-        "outputs": 1,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 440,
-        "y": 1600,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "c888a3de67671638",
-        "type": "ui-notification",
-        "z": "cb01-flow",
-        "ui": "cb01-base",
-        "position": "top right",
-        "colorDefault": false,
-        "color": "#49d246",
-        "displayTime": "3",
-        "showCountdown": true,
-        "outputs": 1,
-        "allowDismiss": true,
-        "dismissText": "Đóng",
-        "allowConfirm": false,
-        "confirmText": "Confirm",
-        "raw": false,
-        "className": "",
-        "name": "Thông báo thành công",
-        "x": 2540,
-        "y": 1460,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "f73e2f7005bb68ff",
-        "type": "ui-notification",
-        "z": "cb01-flow",
-        "ui": "cb01-base",
-        "position": "top right",
-        "colorDefault": false,
-        "color": "#b64343",
-        "displayTime": "3",
-        "showCountdown": true,
-        "outputs": 1,
-        "allowDismiss": true,
-        "dismissText": "Đóng",
-        "allowConfirm": false,
-        "confirmText": "Confirm",
-        "raw": false,
-        "className": "",
-        "name": "Thông báo lỗi",
-        "x": 2790,
-        "y": 1755,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "cb01-catch-accounts",
-        "type": "catch",
-        "z": "cb01-flow",
-        "name": "Lỗi xử lý tài khoản",
-        "scope": [
-            "d94b181fca8edeec",
-            "551e70a1acf6b696",
-            "6a25aed3ad4a981d",
-            "35c118ac84cf8295",
-            "57b18276273b4409"
-        ],
-        "uncaught": false,
-        "x": 1630,
-        "y": 1960,
-        "wires": [
-            [
-                "cb01-account-error"
-            ]
-        ]
-    },
-    {
-        "id": "cb01-account-error",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Báo lỗi tài khoản",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nreturn { _client: { socketId }, payload: \"Không thể truy cập dữ liệu tài khoản. Vui lòng thử lại.\" };",
-        "outputs": 1,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1930,
-        "y": 1920,
-        "wires": [
-            [
-                "f73e2f7005bb68ff"
-            ]
-        ]
-    },
-    {
-        "id": "ff518a856599cca2",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Xác thực yêu cầu chatbot",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nconst sessionHash = flow.get(\"auth_\" + socketId);\nif (!sessionHash) {\n    return [null, { _client, payload: \"Vui lòng đăng nhập để hỏi chatbot.\" }];\n}\nconst question = msg.payload?.question;\nif (typeof question !== \"string\" || !question.trim() || question.length > 2000) {\n    return [null, { _client, payload: \"Hãy nhập câu hỏi dài từ 1 đến 2.000 ký tự.\" }];\n}\nreturn [{ _client, question: question.trim(), params: [sessionHash] }, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 530,
-        "y": 1160,
-        "wires": [
-            [
-                "1029d54a9d94c0e5"
-            ],
-            [
-                "1393e2af3256af55"
-            ]
-        ]
-    },
-    {
-        "id": "1029d54a9d94c0e5",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "Kiểm tra phiên chatbot",
-        "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 760,
-        "y": 1160,
-        "wires": [
-            [
-                "383879280c164566"
-            ]
-        ]
-    },
-    {
-        "id": "383879280c164566",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Cho phép hỏi chatbot",
-        "func": "if (!msg.payload?.[0]) {\n    return [null, { _client: msg._client, payload: \"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.\" }];\n}\nreturn [{ _client: msg._client, payload: { question: msg.question } }, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 980,
-        "y": 1160,
-        "wires": [
-            [
-                "66ba2b300d4721a9"
-            ],
-            [
-                "1393e2af3256af55"
-            ]
-        ]
-    },
-    {
-        "id": "66ba2b300d4721a9",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Lấy 10 số đo gần nhất",
-        "func": "//\n\n// Lấy câu hỏi người dùng\nconst question = typeof msg.payload === \"string\"\n    ? msg.payload\n    : msg.payload?.question;\n\nif (!question || !question.trim()) {\n    return null;\n}\n\nmsg.question = question.trim();\n\n// Lấy 10 bản ghi mới nhất từ Supabase\nmsg.query = `\n    SELECT\n        measured_at,\n        air_temperature,\n        air_humidity,\n        soil_moisture\n    FROM public.sensor_history\n    ORDER BY measured_at DESC, id DESC\n    LIMIT 10;\n`;\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1200,
-        "y": 1160,
-        "wires": [
-            [
-                "275f9d8de26d0df4"
-            ]
-        ]
-    },
-    {
-        "id": "275f9d8de26d0df4",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "Đọc lịch sử cho chatbot",
-        "query": "",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 1440,
-        "y": 1160,
-        "wires": [
-            [
-                "d71c055bca7d3b0e"
-            ]
-        ]
-    },
-    {
-        "id": "d71c055bca7d3b0e",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Chuẩn bị yêu cầu Gemini",
-        "func": "const records = msg.payload;\nconst question = msg.question;\nconst _client = msg._client;\nmsg = { _client };\n\nif (!Array.isArray(records) || records.length === 0) {\n    msg.payload = \"Chưa có dữ liệu cảm biến.\";\n    return [null, msg];\n}\n\nconst apiKey = env.get(\"GEMINI_API_KEY\");\n\nif (!apiKey) {\n    msg.payload = \"Chưa cấu hình Gemini API Key.\";\n    return [null, msg];\n}\n\nconst model = env.get(\"GEMINI_MODEL\") || \"gemini-3.5-flash-lite\";\nmsg.url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;\n\nmsg.method = \"POST\";\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"x-goog-api-key\": apiKey\n};\n\nconst waterSetting = env.get(\"CB01_SOIL_WATER_MIN\");\nconst waterMin = Number(waterSetting);\nconst waterRule = typeof waterSetting === \"string\" && waterSetting.trim() &&\n    Number.isFinite(waterMin) && waterMin >= 0 && waterMin <= 100\n    ? `Ngưỡng độ ẩm tối thiểu để cân nhắc tưới: ${waterMin}%.`\n    : \"Chưa cấu hình ngưỡng tưới.\";\nmsg.requestTimeout = 20000;\n\nconst prompt = `\nBạn là trợ lý AI cho hệ thống trồng cây tự động.\n\nQUY TẮC:\n- Trả lời bằng tiếng Việt.\n- Chỉ sử dụng dữ liệu được cung cấp.\n- Giá trị null là số đo chưa có. Nếu dữ liệu thiếu, nói rõ.\n- Chỉ tư vấn tưới theo ngưỡng đã được cung cấp.\n- Không tự bịa số liệu.\n- Dữ liệu sắp xếp từ mới nhất đến cũ nhất.\n- Trả lời ngắn gọn, dễ hiểu.\n\n${waterRule}\n\nDỮ LIỆU TỐI ĐA 10 LẦN ĐO:\n${JSON.stringify(records)}\n\nCÂU HỎI NGƯỜI DÙNG:\n${question}\n`;\n\nmsg.payload = {\n    contents: [\n        {\n            role: \"user\",\n            parts: [{ text: prompt }]\n        }\n    ]\n};\n\nreturn [msg, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1700,
-        "y": 1100,
-        "wires": [
-            [
-                "43ee6067c9af2638"
-            ],
-            [
-                "1393e2af3256af55"
-            ]
-        ]
-    },
-    {
-        "id": "43ee6067c9af2638",
-        "type": "http request",
-        "z": "cb01-flow",
-        "name": "Gọi Gemini",
-        "method": "use",
-        "ret": "obj",
-        "paytoqs": "ignore",
-        "url": "",
-        "tls": "",
-        "persist": false,
-        "proxy": "",
-        "insecureHTTPParser": false,
-        "authType": "",
-        "senderr": true,
-        "headers": [],
-        "x": 1950,
-        "y": 1100,
-        "wires": [
-            [
-                "82851c733272e619"
-            ]
-        ]
-    },
-    {
-        "id": "82851c733272e619",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Đọc câu trả lời Gemini",
-        "func": "const candidates = msg.payload?.candidates;\nconst reply = Number(msg.statusCode) >= 200 && Number(msg.statusCode) < 300 && Array.isArray(candidates)\n    ? candidates.flatMap(candidate => Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [])\n        .map(part => typeof part?.text === \"string\" && part.thought !== true ? part.text : \"\").join(\"\\n\").trim()\n    : \"\";\nreturn { _client: msg._client, payload: reply ||\n    (Number(msg.statusCode) === 200 ? \"Gemini chưa có câu trả lời.\" : \"Không gọi được Gemini. Vui lòng thử lại.\") };",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 2190,
-        "y": 1100,
-        "wires": [
-            [
-                "1393e2af3256af55"
-            ]
-        ]
-    },
-    {
-        "id": "cb01-catch-chat",
-        "type": "catch",
-        "z": "cb01-flow",
-        "name": "Lỗi truy vấn chatbot",
-        "scope": [
-            "1029d54a9d94c0e5",
-            "275f9d8de26d0df4",
-            "43ee6067c9af2638"
-        ],
-        "uncaught": false,
-        "x": 1620,
-        "y": 1210,
-        "wires": [
-            [
-                "cb01-chat-error"
-            ]
-        ]
-    },
-    {
-        "id": "cb01-chat-error",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Báo lỗi chatbot",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nreturn { _client: { socketId }, payload: \"Không lấy được dữ liệu cho chatbot. Vui lòng thử lại.\" };",
-        "outputs": 1,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1810,
-        "y": 1210,
-        "wires": [
-            [
-                "1393e2af3256af55"
-            ]
-        ]
-    },
-    {
-        "id": "e2ddc9c9010f1ec1",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Xác thực yêu cầu dự báo",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nconst sessionHash = flow.get(\"auth_\" + socketId);\nif (!sessionHash) {\n    return [null, { _client, payload: \"Vui lòng đăng nhập để xem dự báo.\" }];\n}\nreturn [{\n    _client,\n    _forecastRequestedAt: new Date().toISOString(),\n    params: [sessionHash]\n}, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 520,
-        "y": 1280,
-        "wires": [
-            [
-                "234b82160fc12fa1"
-            ],
-            [
-                "922cfcc06a5783f8"
-            ]
-        ]
-    },
-    {
-        "id": "5ccb46addbb66866",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Cho phép xem dự báo",
-        "func": "if (!msg.payload?.[0]) {\n    return [null, { _client: msg._client, payload: \"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.\" }];\n}\nmsg.params = [msg._forecastRequestedAt];\nreturn [msg, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1000,
-        "y": 1280,
-        "wires": [
-            [
-                "93712bd11f901414"
-            ],
-            [
-                "922cfcc06a5783f8"
-            ]
-        ]
-    },
-    {
-        "id": "93712bd11f901414",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "Cảm biến không khí 12 giờ",
-        "query": "SELECT measured_at, air_temperature, air_humidity\nFROM public.sensor_history\nWHERE measured_at >= date_trunc('hour', $1::timestamptz) - interval '11 hours 5 minutes'\n  AND measured_at <= LEAST(date_trunc('hour', $1::timestamptz) + interval '5 minutes', $1::timestamptz)\n  AND air_temperature IS NOT NULL\n  AND air_humidity IS NOT NULL\nORDER BY measured_at ASC, id ASC;",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 1240,
-        "y": 1280,
-        "wires": [
-            [
-                "5cc245a837c4234a"
-            ]
-        ]
-    },
-    {
-        "id": "5cc245a837c4234a",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Gửi số đo tới API V2",
-        "func": "const _client = msg._client;\nif (!Array.isArray(msg.payload) || msg.payload.length === 0) {\n    return [null, { _client, payload: \"Chưa có số đo DHT22 để dự báo.\" }];\n}\nreturn [{\n    _client,\n    url: env.get(\"CB01_FORECAST_V2_URL\") || \"http://127.0.0.1:8002/v2/predict\",\n    requestTimeout: 20000,\n    headers: { \"Content-Type\": \"application/json\" },\n    payload: { data: msg.payload, requested_at: msg._forecastRequestedAt }\n}, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1500,
-        "y": 1280,
-        "wires": [
-            [
-                "43c8d3e30ce5915a"
-            ],
-            [
-                "922cfcc06a5783f8"
-            ]
-        ]
-    },
-    {
-        "id": "43c8d3e30ce5915a",
-        "type": "http request",
-        "z": "cb01-flow",
-        "name": "API dự báo V2",
-        "method": "POST",
-        "ret": "obj",
-        "paytoqs": "ignore",
-        "url": "",
-        "tls": "",
-        "persist": false,
-        "proxy": "",
-        "insecureHTTPParser": false,
-        "authType": "",
-        "senderr": true,
-        "headers": [],
-        "x": 1740,
-        "y": 1280,
-        "wires": [
-            [
-                "27c6b1d55a109595"
-            ]
-        ]
-    },
-    {
-        "id": "27c6b1d55a109595",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Hiển thị kết quả V2",
-        "func": "const _client = msg._client;\nconst result = msg.payload;\nconst toPoint = (row, series) => {\n    const time = Date.parse(row?.measured_at);\n    const value = row?.air_temperature;\n    if (!Number.isFinite(time) || !Number.isFinite(value)) return null;\n    return { series, x: time, y: value };\n};\n\nconst input = Array.isArray(result?.input)\n    ? result.input.map(row => toPoint(row, \"Thực tế\")).filter(Boolean)\n    : [];\nconst predictions = Array.isArray(result?.predictions)\n    ? result.predictions.map(row => toPoint(row, \"Dự báo\")).filter(Boolean)\n    : [];\nif (Number(msg.statusCode) !== 200 || !input.length || !predictions.length) {\n    return [\n        { _client, action: \"replace\", payload: [] },\n        { _client, payload: \"Chưa lấy được dự báo V2. Hãy kiểm tra dữ liệu DHT22 và dịch vụ dự báo.\" }\n    ];\n}\n\nconst last = input[input.length - 1];\nconst clock = new Intl.DateTimeFormat(\"vi-VN\", {\n    timeZone: \"Asia/Ho_Chi_Minh\", hour: \"2-digit\", minute: \"2-digit\", hourCycle: \"h23\"\n});\nconst text = predictions.map(point => `${clock.format(point.x)}: ${point.y.toFixed(2)} °C`).join(\"  |  \");\nreturn [\n    { _client, action: \"replace\", payload: [...input, { ...last, series: \"Dự báo\" }, ...predictions] },\n    { _client, payload: text }\n];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1990,
-        "y": 1280,
-        "wires": [
-            [
-                "c67838044eac2096"
-            ],
-            [
-                "922cfcc06a5783f8"
-            ]
-        ]
-    },
-    {
-        "id": "c67838044eac2096",
-        "type": "ui-chart",
-        "z": "cb01-flow",
-        "group": "76a18d6a3a2777a7",
-        "name": "Biểu đồ dự báo V2",
-        "label": "Số đo thực tế và dự báo 3 giờ",
-        "order": 3,
-        "chartType": "line",
-        "category": "series",
-        "categoryType": "property",
-        "xAxisLabel": "Giờ Việt Nam",
-        "xAxisProperty": "x",
-        "xAxisPropertyType": "property",
-        "xAxisType": "time",
-        "xAxisFormat": "{HH}:{mm}",
-        "xAxisFormatType": "custom",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "Nhiệt độ (°C)",
-        "yAxisProperty": "y",
-        "yAxisPropertyType": "property",
-        "ymin": "",
-        "ymax": "",
-        "bins": 10,
-        "action": "replace",
-        "stackSeries": false,
-        "pointShape": "circle",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": "0",
-        "removeOlderUnit": "3600",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": 6,
-        "height": 5,
-        "className": "",
-        "interpolation": "linear",
-        "x": 2270,
-        "y": 1280,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "cb01-catch-forecast",
-        "type": "catch",
-        "z": "cb01-flow",
-        "name": "Lỗi truy vấn dự báo",
-        "scope": [
-            "234b82160fc12fa1",
-            "93712bd11f901414",
-            "43c8d3e30ce5915a"
-        ],
-        "uncaught": false,
-        "x": 1600,
-        "y": 1380,
-        "wires": [
-            [
-                "cb01-forecast-error"
-            ]
-        ]
-    },
-    {
-        "id": "cb01-forecast-error",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "Báo lỗi dự báo",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nreturn [\n    { _client, action: \"replace\", payload: [] },\n    { _client, payload: \"Chưa lấy được dự báo V2. Hãy kiểm tra dữ liệu DHT22 và dịch vụ dự báo.\" }\n];",
-        "outputs": 2,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 1860,
-        "y": 1380,
-        "wires": [
-            [
-                "c67838044eac2096"
-            ],
-            [
-                "922cfcc06a5783f8"
-            ]
-        ]
-    },
-    {
         "id": "f2f977ec0bb606b0",
         "type": "ui-chart",
         "z": "cb01-flow",
@@ -2503,7 +1327,7 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1180,
+        "x": 1840,
         "y": 920,
         "wires": [
             []
@@ -2565,8 +1389,8 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1210,
-        "y": 960,
+        "x": 1870,
+        "y": 1000,
         "wires": [
             []
         ]
@@ -2583,8 +1407,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 770,
-        "y": 900,
+        "x": 1520,
+        "y": 940,
         "wires": [
             [
                 "f063d36f150e871e",
@@ -2595,31 +1419,6 @@
             [
                 "2a7761f172883994"
             ]
-        ]
-    },
-    {
-        "id": "c1272c21e906f436",
-        "type": "ui-template",
-        "z": "cb01-flow",
-        "group": "",
-        "page": "cb01-page",
-        "ui": "",
-        "name": "Giao diện Nhà kính mini",
-        "order": 9,
-        "width": 1,
-        "height": 1,
-        "head": "",
-        "format": "\n/*\nTrong CSS, grid-template-columns chia cột.\n grid-area đặt từng widget vào một ô. \n Ví dụ, grid-area: 1 / 2 đặt Mở van vào \n hàng 1, cột 2.\n\n Bố cục cả trang. Giám sát trực tiếp chiếm \n trọn hàng đầu. Bên dưới là Điều khiển và Cảnh báo ở một hàng, Hỏi đáp và Dự báo ở hàng tiếp theo.\nCác ô số đo. Xếp ba chỉ số cạnh nhau,\n ẩn hình đồng hồ và làm nổi số đo cùng đơn vị. Dòng trạng thái cảm biến nằm bên dưới.\nMàu sắc và khoảng cách. Đặt nền xanh nhạt,\n viền, bo góc và khoảng cách giữa các nhóm. Bốn nút có nền trắng, chữ xanh đậm và đổi màu khi rê chuột.\nBiểu mẫu và dự báo. Xếp hai ô nhập ngưỡng \ncạnh nhau, đặt ô câu hỏi cạnh nút Gửi, và làm số dự báo lớn hơn.\nMàn hình hẹp. Các nhóm chuyển từ hai cột \nxuống một cột. Khi màn hình hẹp hơn nữa, ba ô số đo và hai ô nhập ngưỡng cũng xếp dọc.\n*/\n\n#nrdb-page-cb01-page {\n  --green: #184b3a;\n  --ink: #17362e;\n  --muted: #4a655c;\n  --line: #c5d6cd;\n  --panel: #f1f6f3;\n  max-width: 1160px;\n  margin: 16px auto 24px;\n  padding: 12px;\n  background: #fff;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  color: var(--ink);\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 12px;\n}\n#nrdb-page-cb01-page > .nrdb-ui-group { grid-column: auto !important; min-width: 0; }\n#nrdb-page-cb01-page > #nrdb-ui-group-cb01-group { grid-column: 1 / -1 !important; }\n#nrdb-page-cb01-page .nrdb-ui-group > .v-card {\n  height: 100%;\n  background: var(--panel) !important;\n  border: 1px solid var(--line);\n  border-radius: 9px;\n  color: var(--ink);\n}\n#nrdb-page-cb01-page .v-card-item { padding: 10px 12px 4px; }\n#nrdb-page-cb01-page .v-card-title { font: 700 16px/1.3 system-ui, sans-serif; }\n#nrdb-page-cb01-page .v-card-text { padding: 5px 12px 12px; }\n#nrdb-page-cb01-page .nrdb-layout-group--grid { gap: 8px; grid-auto-rows: auto; }\n#nrdb-page-cb01-page .nrdb-layout-group--grid > .nrdb-ui-widget {\n  grid-row-end: auto !important;\n  grid-template-rows: auto !important;\n  min-width: 0;\n}\n#nrdb-page-cb01-page .nrdb-ui-spacer { display: none !important; }\n#nrdb-page-cb01-page #nrdb-ui-group-cb01-group .nrdb-layout-group--grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }\n#nrdb-page-cb01-page .nrdb-ui-gauge {\n  grid-column: auto !important;\n  background: #fff;\n  padding: 10px 12px;\n  border: 1px solid var(--line);\n  border-radius: 7px;\n}\n#nrdb-page-cb01-page .nrdb-ui-gauge svg { display: none; }\n#nrdb-page-cb01-page .nrdb-ui-gauge-dial { gap: 3px; grid-row-end: auto !important; min-height: 0; }\n#nrdb-page-cb01-page .nrdb-ui-gauge-title { position: static; text-align: left; font-weight: 650; color: var(--ink); }\n#nrdb-page-cb01-page .nrdb-ui-gauge-value {\n  position: static !important;\n  display: flex;\n  flex-direction: row;\n  justify-content: flex-start;\n  align-items: baseline;\n  gap: .3em;\n  transform: none !important;\n  width: auto !important;\n  height: auto !important;\n  color: var(--green);\n  font: 750 24px/1.15 system-ui, sans-serif;\n}\n#nrdb-page-cb01-page .nrdb-ui-gauge-value span { font: inherit; }\n#nrdb-page-cb01-page .nrdb-ui-gauge-value label { font: inherit; font-size: .7em; }\n#nrdb-page-cb01-page #nrdb-ui-widget-cb01-status { grid-area: 2 / 1 / 3 / -1 !important; }\n#nrdb-page-cb01-page .nrdb-ui-text { min-height: 0; color: var(--muted); }\n#nrdb-page-cb01-page #nrdb-ui-group-f007e2d456ef429a .nrdb-layout-group--grid {\n  grid-template-columns: minmax(0, 1fr) minmax(82px, .54fr) minmax(82px, .54fr) !important;\n  align-items: center;\n}\n#nrdb-page-cb01-page .cb01-device-label { font-weight: 660; font-size: 13px; line-height: 1.25; padding: 7px 0; }\n#nrdb-page-cb01-page .cb01-device-label small { display: block; font-size: 11px; color: var(--muted); font-weight: 550; }\n#nrdb-page-cb01-page #nrdb-ui-widget-cb01-valve-heading { grid-area: 1 / 1 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-1deafea22aba8893 { grid-area: 1 / 2 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-5d0c1a75d1aa05e4 { grid-area: 1 / 3 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-cb01-light-heading { grid-area: 2 / 1 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-24480fd4920803eb { grid-area: 2 / 2 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-0f47009f2737bf8d { grid-area: 2 / 3 !important; }\n#nrdb-page-cb01-page .v-btn {\n  min-height: 34px;\n  height: 34px;\n  padding: 0 10px;\n  border: 1px solid #aec6b8;\n  border-radius: 6px;\n  background: #fff;\n  color: var(--green);\n  text-transform: none;\n  letter-spacing: normal;\n  font-weight: 700;\n}\n#nrdb-page-cb01-page .v-btn:not(:disabled):hover { background: #deece3; }\n#nrdb-page-cb01-page .v-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }\n#nrdb-page-cb01-page #nrdb-ui-group-76a18d6a3a2777a7 .nrdb-ui-text { align-items: flex-start; flex-direction: column; gap: 4px; }\n#nrdb-page-cb01-page #nrdb-ui-group-76a18d6a3a2777a7 .nrdb-ui-text-value { font-size: 24px; font-weight: 750; color: var(--green); }\n#nrdb-page-cb01-page :is(.nrdb-ui-form, #nrdb-ui-widget-1393e2af3256af55, #nrdb-ui-widget-922cfcc06a5783f8, #nrdb-ui-widget-6012da78cd06ac94) { grid-column: 1 / -1 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-6012da78cd06ac94 { justify-self: stretch; justify-items: start; }\n#nrdb-page-cb01-page .nrdb-ui-form form { margin: 0 !important; }\n#nrdb-page-cb01-page .nrdb-ui-form .v-field { background: #fff; border-radius: 6px; }\n#nrdb-page-cb01-page .nrdb-ui-form .v-field__input { min-height: 40px; }\n#nrdb-page-cb01-page .nrdb-ui-form-rows { gap: 8px; }\n#nrdb-page-cb01-page #nrdb-ui-group-ddd61179e40591fd .nrdb-ui-form-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }\n#nrdb-page-cb01-page .nrdb-ui-form-row { min-width: 0; }\n#nrdb-page-cb01-page .nrdb-ui-form-actions { justify-content: flex-start; gap: 8px; }\n@media (max-width: 1190px) { #nrdb-page-cb01-page { margin-inline: 12px; } }\n@media (max-width: 680px) { #nrdb-page-cb01-page { grid-template-columns: minmax(0, 1fr); } }\n@media (max-width: 520px) {\n  #nrdb-page-cb01-page #nrdb-ui-group-cb01-group .nrdb-layout-group--grid,\n  #nrdb-page-cb01-page #nrdb-ui-group-ddd61179e40591fd .nrdb-ui-form-rows { grid-template-columns: minmax(0, 1fr) !important; }\n  #nrdb-page-cb01-page #nrdb-ui-widget-cb01-status { grid-area: 4 / 1 / 5 / -1 !important; }\n}\n\n#nrdb-page-cb01-page .nrdb-ui-gauge-value { min-height: 1.25em; }\n#nrdb-page-cb01-page .nrdb-ui-gauge-title { font-size: 14px; line-height: 1.3; }\n#nrdb-page-cb01-page .nrdb-ui-gauge-dial { justify-content: flex-start; }\n#nrdb-page-cb01-page #nrdb-ui-group-f007e2d456ef429a .v-btn { background: #fff !important; border-color: #a8c2b3; }\n#nrdb-page-cb01-page #nrdb-ui-group-f007e2d456ef429a .v-btn:not(:disabled):hover { background: #deece3 !important; }\n#nrdb-page-cb01-page .v-btn[data-action=form-submit]:disabled { background: #e5eee8 !important; border-color: #c9d9cf; color: #506a60; }\n#nrdb-page-cb01-page #nrdb-ui-widget-6012da78cd06ac94 .v-btn { width: auto; background: #fff !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-6012da78cd06ac94 .v-btn:not(:disabled):hover { background: #deece3 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-78b4ba41cea46bf5 form { display: flex; align-items: start; gap: 8px; }\n#nrdb-page-cb01-page #nrdb-ui-widget-78b4ba41cea46bf5 .nrdb-ui-form-rows { flex: 1; min-width: 0; }\n#nrdb-page-cb01-page #nrdb-ui-widget-78b4ba41cea46bf5 .nrdb-ui-form-actions { margin: 2px 0 0; }\n@media (max-width: 520px) {\n  #nrdb-page-cb01-page #nrdb-ui-widget-78b4ba41cea46bf5 form { flex-wrap: wrap; }\n  #nrdb-page-cb01-page #nrdb-ui-widget-78b4ba41cea46bf5 .nrdb-ui-form-rows { flex-basis: 100%; }\n}\n\n#nrdb-page-cb01-page #nrdb-ui-group-f007e2d456ef429a .v-btn { padding-inline: 4px; white-space: nowrap; font-size: 12px; }\n#nrdb-page-cb01-page #nrdb-ui-widget-6012da78cd06ac94 .v-btn { min-width: 0; }\n#nrdb-page-cb01-page .nrdb-ui-form .v-label { font-size: 12px; }\n",
-        "noerr": 0,
-        "storeOutMessages": false,
-        "passthru": false,
-        "resendOnRefresh": false,
-        "templateScope": "page:style",
-        "className": "",
-        "x": 250,
-        "y": 1100,
-        "wires": [
-            []
         ]
     },
     {
@@ -2678,7 +1477,7 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1190,
+        "x": 1820,
         "y": 880,
         "wires": [
             []
@@ -2703,11 +1502,11 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 90,
-        "y": 1000,
+        "x": 250,
+        "y": 1020,
         "wires": [
             [
-                "c16981bf8cb8b145"
+                "f6233dec00dcb11d"
             ]
         ]
     },
@@ -2723,8 +1522,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 300,
-        "y": 1000,
+        "x": 980,
+        "y": 1080,
         "wires": [
             [
                 "2a7761f172883994",
@@ -2748,8 +1547,8 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 530,
-        "y": 980,
+        "x": 1210,
+        "y": 1000,
         "wires": [
             [
                 "650d4ec62b787e79",
@@ -2770,8 +1569,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 540,
-        "y": 1060,
+        "x": 1160,
+        "y": 1080,
         "wires": []
     },
     {
@@ -2787,8 +1586,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 820,
-        "y": 1060,
+        "x": 1460,
+        "y": 1100,
         "wires": []
     },
     {
@@ -2804,104 +1603,9 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1080,
-        "y": 1020,
+        "x": 1740,
+        "y": 1060,
         "wires": []
-    },
-    {
-        "id": "aef3e7ae222f297a",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "xác thực đăng nhập hoặc đăng kí ",
-        "func": "const socketId = msg._client?.socketId;\nif (!socketId) return null;\nconst _client = { socketId };\nconst sessionHash = flow.get(\"auth_\" + socketId);\nif (!sessionHash) {\n    return [null, { _client, payload: \"Vui lòng đăng nhập để hỏi chatbot.\" }];\n}\nconst question = msg.payload?.question;\nif (typeof question !== \"string\" || !question.trim() || question.length > 2000) {\n    return [null, { _client, payload: \"Hãy nhập câu hỏi dài từ 1 đến 2.000 ký tự.\" }];\n}\nreturn [{ _client, question: question.trim(), params: [sessionHash] }, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 240,
-        "y": 260,
-        "wires": [
-            [
-                "9add57622470a909"
-            ],
-            [
-                "fe4deda9357e9c14"
-            ]
-        ]
-    },
-    {
-        "id": "9add57622470a909",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "xác thực đăng nhập hoặc đăng kí ",
-        "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 580,
-        "y": 240,
-        "wires": [
-            [
-                "dab154182813994e"
-            ]
-        ]
-    },
-    {
-        "id": "dab154182813994e",
-        "type": "function",
-        "z": "cb01-flow",
-        "name": "xác thực đăng nhập hoặc đăng kí ",
-        "func": "if (!msg.payload?.[0]) {\n    return [null, { _client: msg._client, payload: \"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.\" }];\n}\nreturn [{ _client: msg._client, payload: { question: msg.question } }, null];",
-        "outputs": 2,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 800,
-        "y": 280,
-        "wires": [
-            [],
-            []
-        ]
-    },
-    {
-        "id": "fe4deda9357e9c14",
-        "type": "debug",
-        "z": "cb01-flow",
-        "name": "debug 4",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 500,
-        "y": 300,
-        "wires": []
-    },
-    {
-        "id": "234b82160fc12fa1",
-        "type": "postgresql",
-        "z": "cb01-flow",
-        "name": "Kiểm tra phiên dự báo",
-        "query": "SELECT s.user_id, s.expires_at\nFROM public.sessions s\nJOIN public.users u ON u.id = s.user_id\nWHERE s.token_hash = $1\n  AND s.expires_at > now()\n  AND u.is_active = true;",
-        "postgreSQLConfig": "3a3aa4415fe8da13",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 770,
-        "y": 1280,
-        "wires": [
-            [
-                "5ccb46addbb66866"
-            ]
-        ]
     },
     {
         "id": "c2275169f79823e3",
@@ -2922,5 +1626,1529 @@
                 "375719293580de8d"
             ]
         ]
+    },
+    {
+        "id": "bddb3028853e1b2e",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "get data",
+        "func": "//\n\n// Lấy câu hỏi người dùng\nconst question = typeof msg.payload === \"string\"\n    ? msg.payload\n    : msg.payload?.question;\n\nif (!question || !question.trim()) {\n    return null;\n}\n\nmsg.question = question.trim();\n\n// Lấy 10 bản ghi mới nhất từ Supabase\nmsg.query = `\n    SELECT\n        measured_at,\n        air_temperature,\n        air_humidity,\n        soil_moisture\n    FROM public.sensor_history\n    ORDER BY measured_at DESC, id DESC\n    LIMIT 10;\n`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 1400,
+        "wires": [
+            [
+                "c09f14b1270cd897",
+                "e0825add87167d93"
+            ]
+        ]
+    },
+    {
+        "id": "c09f14b1270cd897",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1010,
+        "y": 1500,
+        "wires": [
+            [
+                "1b5a83952c0ab728"
+            ]
+        ]
+    },
+    {
+        "id": "1b5a83952c0ab728",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "call gemini",
+        "func": "const records = msg.payload;\nconst question = msg.question;\n\nif (!Array.isArray(records) || records.length === 0) {\n    msg.payload = \"Chưa có dữ liệu cảm biến.\";\n    return [null, msg];\n}\n\nconst apiKey = env.get(\"GEMINI_API_KEY\");\n\nif (!apiKey) {\n    msg.payload = \"Chưa cấu hình Gemini API Key.\";\n    return [null, msg];\n}\n\n// Lấy 2 lượt hỏi đáp gần nhất\nconst history = (flow.get(\"chatHistory\") || []).slice(-4);\n\n// Lưu câu hỏi hiện tại\nmsg.currentQuestion = question;\n\nmsg.url =\n    \"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent\";\n\nmsg.method = \"POST\";\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"x-goog-api-key\": apiKey\n};\n\nconst prompt = `\nBạn là trợ lý AI chuyên về nông nghiệp, chăm sóc cây trồng\nvà giám sát nhà kính tự động.\n\nQUY TẮC:\n- Trả lời bằng tiếng Việt, ngắn gọn, dễ hiểu.\n- Phân tích nhiệt độ, độ ẩm không khí và độ ẩm đất.\n- Đánh giá môi trường có phù hợp với cây trồng hay không.\n- Sử dụng kiến thức nông nghiệp để tư vấn chăm sóc,\n  tưới nước, bón phân và phòng trừ sâu bệnh.\n- Ngưỡng tưới nước của hệ thống là 43% độ ẩm đất.\n- Dữ liệu sắp xếp từ mới nhất đến cũ nhất.\n- Ưu tiên dữ liệu mới nhất, phân tích xu hướng khi cần.\n- Không bịa số liệu cảm biến hoặc thông tin thiếu căn cứ.\n- Nếu chưa biết loại cây, hãy tư vấn tổng quát.\n- Chủ động đề xuất giải pháp cải thiện môi trường.\n- Hỗ trợ câu hỏi về cây trồng kể cả khi không liên quan\n  trực tiếp đến dữ liệu cảm biến.\n- Sử dụng lịch sử hội thoại để hiểu câu hỏi nối tiếp.\n- Ưu tiên số liệu hiện tại thay vì số liệu trong lịch sử.\n\nDỮ LIỆU 10 LẦN ĐO:\n${JSON.stringify(records)}\n\nCÂU HỎI NGƯỜI DÙNG:\n${question}\n`;\n\nmsg.payload = {\n    contents: [\n        ...history,\n        {\n            role: \"user\",\n            parts: [{ text: prompt }]\n        }\n    ]\n};\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 1680,
+        "wires": [
+            [
+                "531e226d59b44735"
+            ],
+            [
+                "cc2f8b76f6a15136"
+            ]
+        ]
+    },
+    {
+        "id": "531e226d59b44735",
+        "type": "http request",
+        "z": "cb01-flow",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 810,
+        "y": 1780,
+        "wires": [
+            [
+                "9fca21247bb9da63"
+            ]
+        ]
+    },
+    {
+        "id": "9fca21247bb9da63",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "respone from gemini",
+        "func": "if (msg.statusCode < 200 || msg.statusCode >= 300) {\n    node.warn(msg.payload);\n\n    msg.payload = \"Gemini API đang gặp lỗi.\";\n    return msg;\n}\n\nconst candidates = msg.payload?.candidates || [];\n\nconst answer = candidates\n    .flatMap(item => item.content?.parts || [])\n    .filter(part => !part.thought)\n    .map(part => part.text || \"\")\n    .join(\"\\n\")\n    .trim();\n\nif (!answer) {\n    msg.payload = \"Gemini chưa có câu trả lời.\";\n    return msg;\n}\n\n// Lấy lịch sử hội thoại\nlet history = flow.get(\"chatHistory\") || [];\n\n// Lưu câu hỏi của người dùng\nhistory.push({\n    role: \"user\",\n    parts: [{ text: msg.currentQuestion }]\n});\n\n// Lưu câu trả lời của AI\nhistory.push({\n    role: \"model\",\n    parts: [{ text: answer }]\n});\n\n// Chỉ lưu 2 lượt hỏi đáp gần nhất\nflow.set(\"chatHistory\", history.slice(-4));\n\n// Trả câu trả lời về Dashboard\nmsg.payload = answer;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1780,
+        "wires": [
+            [
+                "cc2f8b76f6a15136"
+            ]
+        ]
+    },
+    {
+        "id": "70428c1d40a8b31f",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "get session",
+        "func": "const socketId = msg._client?.socketId;\n\n// Lấy sessionHash từ RAM\nconst sessionHash = socketId\n    ? global.get(\"auth_\" + socketId)\n    : null;\n\n// Chưa đăng nhập\nif (!sessionHash) {\n    msg.payload = \"Vui lòng đăng nhập!\";\n    return [null, msg];\n}\n\n// Backup toàn bộ msg của Chat\nmsg._authBackup = RED.util.cloneMessage(msg);\n\n// Chuẩn bị kiểm tra session\nmsg.query = `\n    SELECT\n        u.id AS user_id,\n        u.username,\n        u.role,\n        s.expires_at\n    FROM public.sessions s\n    JOIN public.users u ON u.id = s.user_id\n    WHERE s.token_hash = $1\n    AND s.expires_at > now()\n    AND u.is_active = true\n`;\n\nmsg.params = [sessionHash];\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 1520,
+        "wires": [
+            [
+                "67c0e9946b948799"
+            ],
+            [
+                "7e4830c6848dea9c"
+            ]
+        ]
+    },
+    {
+        "id": "67c0e9946b948799",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 560,
+        "y": 1300,
+        "wires": [
+            [
+                "3f99fa5694750a8a"
+            ]
+        ]
+    },
+    {
+        "id": "3f99fa5694750a8a",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "validate user",
+        "func": "const user = msg.payload?.[0];\n\nif (!user) {\n\n    // Xóa liên kết session không hợp lệ\n    const socketId = msg._client?.socketId;\n\n    if (socketId) {\n        global.set(\"auth_\" + socketId, undefined);\n    }\n\n    return [null, {\n        _client: msg._client,\n        payload: \"Phiên đăng nhập không hợp lệ!\"\n    }];\n}\n\n// Khôi phục toàn bộ msg ban đầu\nconst original = msg._authBackup;\n\nif (!original) {\n    node.error(\"Không tìm thấy msg backup\");\n    return null;\n}\n\n// Bổ sung thông tin người đăng nhập\noriginal.auth = {\n    userId: user.user_id,\n    username: user.username,\n    role: user.role,\n    expiresAt: user.expires_at\n};\n\nreturn [original, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 750,
+        "y": 1320,
+        "wires": [
+            [
+                "bddb3028853e1b2e"
+            ],
+            [
+                "7e4830c6848dea9c"
+            ]
+        ]
+    },
+    {
+        "id": "7e4830c6848dea9c",
+        "type": "ui-notification",
+        "z": "cb01-flow",
+        "ui": "cb01-base",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 730,
+        "y": 1480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5554801207c2f31a",
+        "type": "ui-button",
+        "z": "cb01-flow",
+        "group": "9830c8f5a9298f24",
+        "name": "Xem dự báo",
+        "label": "Xem dự báo",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 170,
+        "y": 2080,
+        "wires": [
+            [
+                "9b77f029f23fbacf"
+            ]
+        ]
+    },
+    {
+        "id": "8496f787f9188fde",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "Lấy dữ liệu lịch sử",
+        "query": "WITH hours AS (\n    SELECT generate_series(\n        DATE_TRUNC('hour', NOW() AT TIME ZONE 'Asia/Ho_Chi_Minh')\n            - INTERVAL '11 hours',\n        DATE_TRUNC('hour', NOW() AT TIME ZONE 'Asia/Ho_Chi_Minh'),\n        INTERVAL '1 hour'\n    ) AS hour\n)\nSELECT\n    TO_CHAR(h.hour, 'YYYY-MM-DD\"T\"HH24:MI:SS') \n        || '+07:00' AS measured_at,\n\n    ROUND(AVG(s.air_temperature)::numeric, 2) \n        AS air_temperature,\n\n    ROUND(AVG(s.air_humidity)::numeric, 2)\n        AS air_humidity\n\nFROM hours h\nLEFT JOIN public.sensor_history s\n    ON s.measured_at >= \n        (h.hour AT TIME ZONE 'Asia/Ho_Chi_Minh')\n    AND s.measured_at < \n        ((h.hour + INTERVAL '1 hour') AT TIME ZONE 'Asia/Ho_Chi_Minh')\n    AND s.measured_at <= NOW()\n\nGROUP BY h.hour\nORDER BY h.hour ASC;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 930,
+        "y": 2100,
+        "wires": [
+            [
+                "37eeadcbe3dbba4c",
+                "9ff631ff260e747a"
+            ]
+        ]
+    },
+    {
+        "id": "37eeadcbe3dbba4c",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "chuẩn bị dữ liệu để gọi dự đoán",
+        "func": "const rows = msg.payload;\n\nmsg.payload = {\n    success: true,\n    timezone: \"Asia/Ho_Chi_Minh\",\n    total: rows.length,\n    data: rows.map(row => ({\n        measured_at: row.measured_at,\n\n        air_temperature: row.air_temperature != null\n            ? Number(row.air_temperature)\n            : null,\n\n        air_humidity: row.air_humidity != null\n            ? Number(row.air_humidity)\n            : null\n    }))\n};\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 2100,
+        "wires": [
+            [
+                "1c21a6a4f8de94b4"
+            ]
+        ]
+    },
+    {
+        "id": "1c21a6a4f8de94b4",
+        "type": "http request",
+        "z": "cb01-flow",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8000/predict",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1430,
+        "y": 2080,
+        "wires": [
+            [
+                "131f0f33b2c727ca"
+            ]
+        ]
+    },
+    {
+        "id": "131f0f33b2c727ca",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "chuẩn bị dữ liệu để hiện sơ đồ ",
+        "func": "\nconst response = msg.payload;\n\nif (\n    !response ||\n    !Array.isArray(response.history) ||\n    !Array.isArray(response.forecast) ||\n    response.history.length !== 12 ||\n    response.forecast.length !== 3\n) {\n    node.error(\"Response không hợp lệ\", msg);\n    return null;\n}\n\nconst temperature = [];\n\n// Hàm thêm dữ liệu\nfunction addData(row, series) {\n    temperature.push({\n        x: Date.parse(row.measured_at),\n        y: Number(row.air_temperature),\n        series: series\n    });\n}\n\n// 12 giờ lịch sử\nresponse.history.forEach(row => {\n    addData(row, \"Lịch sử\");\n});\n\n// Nối điểm cuối lịch sử với đường dự đoán\nconst last = response.history[response.history.length - 1];\n\naddData(last, \"Dự đoán\");\n\n// 3 giờ dự đoán\nresponse.forecast.forEach(row => {\n    addData(row, \"Dự đoán\");\n});\n\n// Kiểm tra timestamp và nhiệt độ\nif (temperature.some(row =>\n    !Number.isFinite(row.x) ||\n    !Number.isFinite(row.y)\n)) {\n    node.error(\"Dữ liệu biểu đồ không hợp lệ\", msg);\n    return null;\n}\n\nmsg.payload = temperature;\nmsg.action = \"replace\";\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1670,
+        "y": 2100,
+        "wires": [
+            [
+                "7b0d2a3a33c98893"
+            ]
+        ]
+    },
+    {
+        "id": "7b0d2a3a33c98893",
+        "type": "ui-chart",
+        "z": "cb01-flow",
+        "group": "9830c8f5a9298f24",
+        "name": "Temperature Prediction",
+        "label": " ",
+        "order": 2,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "Thời gian ",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Nhiệt đọ C",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "24",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 2010,
+        "y": 2080,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d051a8b9b7bd29bb",
+        "type": "ui-form",
+        "z": "cb01-flow",
+        "name": "register",
+        "group": "8abb8d68c207e2b6",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Username",
+                "key": "username",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Password",
+                "key": "password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Confirm Password",
+                "key": "confirmPassword",
+                "type": "password",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "username": "",
+            "password": "",
+            "confirmPassword": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "clear",
+        "resetOnSubmit": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 220,
+        "y": 2320,
+        "wires": [
+            [
+                "1afa679c80c333f3"
+            ]
+        ]
+    },
+    {
+        "id": "1afa679c80c333f3",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Validate Register",
+        "func": "const data = msg.payload || {};\n\nconst username = String(data.username || \"\")\n    .trim()\n    .toLowerCase();\n\nconst password = String(data.password || \"\");\nconst confirm = String(data.confirmPassword || \"\");\n\nfunction fail(message) {\n    msg.payload = message;\n    return [null, msg];\n}\n\n// Kiểm tra username\nif (!/^[a-z0-9_]{3,30}$/.test(username)) {\n    return fail(\"Tên đăng nhập không hợp lệ\");\n}\n\n// Kiểm tra mật khẩu\nif (password.length < 8) {\n    return fail(\"Mật khẩu phải có ít nhất 8 ký tự\" + password.length);\n}\n\nif (Buffer.byteLength(password, \"utf8\") > 72) {\n    return fail(\"Mật khẩu quá dài\");\n}\n\nif (password !== confirm) {\n    return fail(\"Mật khẩu xác nhận không khớp\");\n}\n\n// Chuẩn bị SQL\nmsg.query = `\n    INSERT INTO public.users (\n        username,\n        password_hash,\n        role\n    )\n    VALUES (\n        $1,\n        extensions.crypt(\n            $2,\n            extensions.gen_salt('bf', 12)\n        ),\n        'user'\n    )\n    ON CONFLICT (username) DO NOTHING\n    RETURNING id, username;\n`;\n\nmsg.params = [username, password];\n\n// Xóa payload chứa mật khẩu\ndelete msg.payload;\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 2340,
+        "wires": [
+            [
+                "e453204c3664e16c"
+            ],
+            [
+                "d188ccc749dd825b"
+            ]
+        ]
+    },
+    {
+        "id": "e453204c3664e16c",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 810,
+        "y": 2280,
+        "wires": [
+            [
+                "306148fef2379b3e"
+            ]
+        ]
+    },
+    {
+        "id": "306148fef2379b3e",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Register Result",
+        "func": "const user = msg.payload?.[0];\n\n// Xóa dữ liệu SQL chứa mật khẩu\ndelete msg.params;\ndelete msg.query;\n\nif (!user) {\n    msg.payload = \"Tên đăng nhập đã tồn tại\";\n    return [null, msg, null];\n}\n\n// Thông báo thành công\nconst successMsg = {\n    _client: msg._client,\n    payload: \"Đăng ký thành công!\"\n};\n\n// Chuyển về trang Login\nconst redirectMsg = {\n    _client: msg._client,\n    payload: {\n        page: \"Đăng nhập\"\n    }\n};\n\nreturn [successMsg, null, redirectMsg];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1060,
+        "y": 2300,
+        "wires": [
+            [
+                "11e80be11051056f"
+            ],
+            [
+                "d188ccc749dd825b"
+            ],
+            [
+                "301f1808ce191eac"
+            ]
+        ]
+    },
+    {
+        "id": "11e80be11051056f",
+        "type": "ui-notification",
+        "z": "cb01-flow",
+        "ui": "cb01-base",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#49d246",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 1360,
+        "y": 2240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d188ccc749dd825b",
+        "type": "ui-notification",
+        "z": "cb01-flow",
+        "ui": "cb01-base",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#b64343",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 1120,
+        "y": 2420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a0304570d15f3fe8",
+        "type": "ui-form",
+        "z": "cb01-flow",
+        "name": "login",
+        "group": "a771962daea637d5",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Username",
+                "key": "username",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Password",
+                "key": "password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "username": "",
+            "password": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "clear",
+        "resetOnSubmit": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 190,
+        "y": 2560,
+        "wires": [
+            [
+                "bd53f66a8516cd87"
+            ]
+        ]
+    },
+    {
+        "id": "bd53f66a8516cd87",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Validate Login",
+        "func": "const data = msg.payload || {};\n\nconst username = String(data.username || \"\")\n    .trim()\n    .toLowerCase();\n\nconst password = String(data.password || \"\");\n\n// Kiểm tra dữ liệu\nif (!username || !password) {\n    msg.payload = \"Vui lòng nhập đầy đủ thông tin\";\n    return [null, msg];\n}\n\nif (Buffer.byteLength(password, \"utf8\") > 72) {\n    msg.payload = \"Mật khẩu không hợp lệ\";\n    return [null, msg];\n}\n\nmsg.query = `\n    SELECT id, username, role\n    FROM public.users\n    WHERE username = $1\n    AND password_hash = extensions.crypt($2, password_hash)\n    AND is_active = true\n`;\n\nmsg.params = [username, password];\n\ndelete msg.payload;\n\nreturn [msg, null];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 2560,
+        "wires": [
+            [
+                "87fcfe551dbab333"
+            ],
+            [
+                "b59709e0900acef6"
+            ]
+        ]
+    },
+    {
+        "id": "87fcfe551dbab333",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "Check User",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 610,
+        "y": 2480,
+        "wires": [
+            [
+                "277225c0cd3aed9d"
+            ]
+        ]
+    },
+    {
+        "id": "277225c0cd3aed9d",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Create Session",
+        "func": "const user = msg.payload?.[0];\n\n// Xóa params cũ chứa mật khẩu\ndelete msg.params;\n\nif (!user) {\n    msg.payload = \"Sai tài khoản hoặc mật khẩu\";\n    return [null, msg];\n}\n\nif (!msg._client?.socketId) {\n    msg.payload = \"Không tìm thấy kết nối\";\n    return [null, msg];\n}\n\n// Tạo session token ngẫu nhiên\nconst sessionToken = crypto\n    .randomBytes(32)\n    .toString(\"hex\");\n\n// Hash token bằng SHA256\nconst sessionHash = crypto\n    .createHash(\"sha256\")\n    .update(sessionToken)\n    .digest(\"hex\");\n\n// Lưu tạm thông tin\nmsg.sessionToken = sessionToken;\nmsg.sessionHash = sessionHash;\n\n// Chuẩn bị INSERT session\nmsg.query = `\n    INSERT INTO public.sessions (\n        token_hash,\n        user_id\n    )\n    VALUES ($1, $2)\n    RETURNING user_id, expires_at\n`;\n\nmsg.params = [sessionHash, user.id];\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 720,
+        "y": 2580,
+        "wires": [
+            [
+                "a8cda3ee79ba7215"
+            ],
+            [
+                "b59709e0900acef6"
+            ]
+        ]
+    },
+    {
+        "id": "a8cda3ee79ba7215",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "Insert Session",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 940,
+        "y": 2520,
+        "wires": [
+            [
+                "19b4c83dc6ca11b9"
+            ]
+        ]
+    },
+    {
+        "id": "19b4c83dc6ca11b9",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Login Success",
+        "func": "const session = msg.payload?.[0];\n\nif (!session) {\n    return [\n        null,\n        null,\n        {\n            _client: msg._client,\n            payload: \"Không thể tạo phiên đăng nhập\"\n        }\n    ];\n}\n\nconst socketId = msg._client.socketId;\n\n// Lưu liên kết session vào RAM\nglobal.set(\n    \"auth_\" + socketId,\n    msg.sessionHash\n);\n\n// Gửi token về đúng client\nconst tokenMsg = {\n    _client: msg._client,\n    topic: \"save_session\",\n    payload: msg.sessionToken\n};\n\n// Thông báo đăng nhập thành công\nconst successMsg = {\n    _client: msg._client,\n    payload: \"Đăng nhập thành công!\"\n};\n\nreturn [tokenMsg, successMsg, null];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 2700,
+        "wires": [
+            [
+                "4da296bb6b8d7e72"
+            ],
+            [
+                "dfdf7235ff03c586",
+                "f40f57919cfc2791"
+            ],
+            [
+                "38872e5ae2baefb5"
+            ]
+        ]
+    },
+    {
+        "id": "b59709e0900acef6",
+        "type": "ui-notification",
+        "z": "cb01-flow",
+        "ui": "cb01-base",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 680,
+        "y": 2720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4da296bb6b8d7e72",
+        "type": "ui-template",
+        "z": "cb01-flow",
+        "group": "",
+        "page": "",
+        "ui": "cb01-base",
+        "name": "ui-template Session Manager",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<script>\nexport default {\n    methods: {\n        restoreSession() {\n            const token = localStorage.getItem(\"sessionToken\");\n\n            this.send({\n                topic: \"restore_session\",\n                payload: token\n            });\n        },\n\n        handleMessage(msg) {\n            // Đăng nhập thành công\n            if (msg.topic === \"save_session\") {\n                localStorage.setItem(\n                    \"sessionToken\",\n                    msg.payload\n                );\n\n                this.send({\n                    topic: \"session_saved\",\n                    payload: true\n                });\n            }\n\n            // Session không hợp lệ hoặc logout\n            if (msg.topic === \"clear_session\") {\n                localStorage.removeItem(\"sessionToken\");\n            }\n        }\n    },\n\n    mounted() {\n        this.$socket.on(\n            \"msg-input:\" + this.id,\n            this.handleMessage\n        );\n\n        // Chạy khi WebSocket reconnect\n        this.$socket.on(\n            \"connect\",\n            this.restoreSession\n        );\n\n        // Chạy khi F5\n        if (this.$socket.connected) {\n            this.restoreSession();\n        }\n    },\n\n    unmounted() {\n        this.$socket.off(\n            \"connect\",\n            this.restoreSession\n        );\n\n        this.$socket.off(\n            \"msg-input:\" + this.id,\n            this.handleMessage\n        );\n    }\n}\n</script>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "widget:ui",
+        "className": "",
+        "x": 1200,
+        "y": 2560,
+        "wires": [
+            [
+                "a1c7eeeca10574bc"
+            ]
+        ]
+    },
+    {
+        "id": "38872e5ae2baefb5",
+        "type": "ui-notification",
+        "z": "cb01-flow",
+        "ui": "cb01-base",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#3aac11",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 1200,
+        "y": 2860,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dfdf7235ff03c586",
+        "type": "ui-notification",
+        "z": "cb01-flow",
+        "ui": "cb01-base",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 1280,
+        "y": 2760,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a1c7eeeca10574bc",
+        "type": "switch",
+        "z": "cb01-flow",
+        "name": "",
+        "property": "topic",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "session_saved",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "restore_session",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 1470,
+        "y": 2560,
+        "wires": [
+            [
+                "9c945e6fc28c4d10"
+            ],
+            [
+                "27a9a250be596105"
+            ]
+        ]
+    },
+    {
+        "id": "27a9a250be596105",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Hash Token",
+        "func": "const socketId = msg._client?.socketId;\n\nif (!socketId) {\n    return null;\n}\n\nconst token = msg.payload;\n\n// Không có token hoặc token sai định dạng\nif (\n    typeof token !== \"string\" ||\n    !/^[a-f0-9]{64}$/.test(token)\n) {\n    global.set(\"auth_\" + socketId, undefined);\n\n    return [null, {\n        _client: msg._client,\n        payload: \"Vui lòng đăng nhập\"\n    }];\n}\n\n// Hash token lấy từ localStorage\nconst sessionHash = crypto\n    .createHash(\"sha256\")\n    .update(token)\n    .digest(\"hex\");\n\nmsg.sessionHash = sessionHash;\n\nmsg.query = `\n    SELECT\n        u.id AS user_id,\n        u.username,\n        u.role,\n        s.expires_at\n    FROM public.sessions s\n    JOIN public.users u ON u.id = s.user_id\n    WHERE s.token_hash = $1\n    AND s.expires_at > now()\n    AND u.is_active = true\n`;\n\nmsg.params = [sessionHash];\n\ndelete msg.payload;\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 1530,
+        "y": 2720,
+        "wires": [
+            [
+                "9131f63dcae195f7"
+            ],
+            [
+                "344abb64b9e8dccc"
+            ]
+        ]
+    },
+    {
+        "id": "9131f63dcae195f7",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1690,
+        "y": 2800,
+        "wires": [
+            [
+                "f33a5a297c2a0e6a"
+            ]
+        ]
+    },
+    {
+        "id": "f33a5a297c2a0e6a",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Restore Session",
+        "func": "const user = msg.payload?.[0];\nconst socketId = msg._client?.socketId;\n\nif (!socketId) return null;\n\n// Session không hợp lệ\nif (!user) {\n    global.set(\"auth_\" + socketId, undefined);\n\n    return [null, {\n        _client: msg._client,\n        payload: \"Phiên đăng nhập đã hết hạn\"\n    }];\n}\n\n// Khôi phục liên kết session vào RAM\nglobal.set(\n    \"auth_\" + socketId,\n    msg.sessionHash\n);\n\n// Khôi phục thành công\n// return [{\n//     _client: msg._client,\n//     payload: \"Khôi phục session thành công\"\n// }, null];\n\nreturn [{\n    _client: msg._client,\n    payload: \"Khôi phục session thành công\"\n}, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1900,
+        "y": 2760,
+        "wires": [
+            [
+                "f40f57919cfc2791"
+            ],
+            [
+                "630246397baab652"
+            ]
+        ]
+    },
+    {
+        "id": "344abb64b9e8dccc",
+        "type": "ui-notification",
+        "z": "cb01-flow",
+        "ui": "cb01-base",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 1800,
+        "y": 2680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "630246397baab652",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Clear Session",
+        "func": "if (!msg._client?.socketId) {\n    return null;\n}\n\nconst clearMsg = {\n    _client: msg._client,\n    topic: \"clear_session\",\n    payload: true\n};\n\nconst redirectMsg = {\n    _client: msg._client,\n    payload: {\n        page: \"Nông nghiệp thông minh trong nhà\"\n    }\n};\n\nreturn [clearMsg, redirectMsg];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1860,
+        "y": 3000,
+        "wires": [
+            [
+                "4da296bb6b8d7e72"
+            ],
+            [
+                "52dada3b090837f8"
+            ]
+        ]
+    },
+    {
+        "id": "301f1808ce191eac",
+        "type": "ui-control",
+        "z": "cb01-flow",
+        "name": "",
+        "ui": "cb01-base",
+        "events": "none",
+        "x": 1440,
+        "y": 2320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9c945e6fc28c4d10",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "go home",
+        "func": "if (msg.topic !== \"session_saved\") {\n    return null;\n}\n\nmsg.payload = {\n    page: \"Nông nghiệp thông minh trong nhà\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1640,
+        "y": 2540,
+        "wires": [
+            [
+                "d96542ca777643b7"
+            ]
+        ]
+    },
+    {
+        "id": "d96542ca777643b7",
+        "type": "ui-control",
+        "z": "cb01-flow",
+        "name": "",
+        "ui": "cb01-base",
+        "events": "none",
+        "x": 1660,
+        "y": 2440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "52dada3b090837f8",
+        "type": "ui-control",
+        "z": "cb01-flow",
+        "name": "",
+        "ui": "cb01-base",
+        "events": "none",
+        "x": 2120,
+        "y": 3100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "148797911076320b",
+        "type": "ui-button",
+        "z": "cb01-flow",
+        "group": "a771962daea637d5",
+        "name": "Logout",
+        "label": "Đăng xuất",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "logout",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "logout",
+        "iconColor": "logout",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 150,
+        "y": 2940,
+        "wires": [
+            [
+                "a21e87b1abab9ae4"
+            ]
+        ]
+    },
+    {
+        "id": "a21e87b1abab9ae4",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Prepare Logout",
+        "func": "const socketId = msg._client?.socketId;\n\nif (!socketId) {\n    return null;\n}\n\n// Lấy session từ RAM\nconst sessionHash = global.get(\n    \"auth_\" + socketId\n);\n\n// Nếu không có session trong RAM\nif (!sessionHash) {\n    return [null, msg];\n}\n\n// Lưu tạm sessionHash\nmsg.sessionHash = sessionHash;\n\n// Chuẩn bị xóa session trong database\nmsg.query = `\n    DELETE FROM public.sessions\n    WHERE token_hash = $1\n`;\n\nmsg.params = [sessionHash];\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 2940,
+        "wires": [
+            [
+                "c32a66b580b24d2e"
+            ],
+            [
+                "630246397baab652"
+            ]
+        ]
+    },
+    {
+        "id": "c32a66b580b24d2e",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 770,
+        "y": 2880,
+        "wires": [
+            [
+                "df574c1ff34c60b1"
+            ]
+        ]
+    },
+    {
+        "id": "df574c1ff34c60b1",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Logout Success",
+        "func": "const socketId = msg._client?.socketId;\n\nif (!socketId) {\n    return null;\n}\n\n// Xóa liên kết session trong RAM\nif (\n    global.get(\"auth_\" + socketId)\n    === msg.sessionHash\n) {\n    global.set(\"auth_\" + socketId, undefined);\n}\n\n// Chỉ giữ thông tin client cần thiết\nreturn {\n    _client: msg._client,\n    payload: \"Đăng xuất thành công\"\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1260,
+        "y": 2920,
+        "wires": [
+            [
+                "630246397baab652",
+                "9446d19ed83094aa"
+            ]
+        ]
+    },
+    {
+        "id": "f40f57919cfc2791",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Logged In",
+        "func": "msg.payload = \"🟢 Đã đăng nhập\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2160,
+        "y": 2620,
+        "wires": [
+            [
+                "e48eae91b0522922"
+            ]
+        ]
+    },
+    {
+        "id": "9446d19ed83094aa",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "Logged Out",
+        "func": "msg.payload = \"🔴 Chưa đăng nhập\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2170,
+        "y": 2800,
+        "wires": [
+            [
+                "e48eae91b0522922"
+            ]
+        ]
+    },
+    {
+        "id": "e48eae91b0522922",
+        "type": "ui-text",
+        "z": "cb01-flow",
+        "group": "a771962daea637d5",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Trạng thái đăng nhập",
+        "label": " ",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 2440,
+        "y": 2580,
+        "wires": []
+    },
+    {
+        "id": "9b77f029f23fbacf",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "get session",
+        "func": "const socketId = msg._client?.socketId;\n\n// Lấy sessionHash từ RAM\nconst sessionHash = socketId\n    ? global.get(\"auth_\" + socketId)\n    : null;\n\n// Chưa đăng nhập\nif (!sessionHash) {\n    msg.payload = \"Vui lòng đăng nhập!\";\n    return [null, msg];\n}\n\n// Backup toàn bộ msg của Chat\nmsg._authBackup = RED.util.cloneMessage(msg);\n\n// Chuẩn bị kiểm tra session\nmsg.query = `\n    SELECT\n        u.id AS user_id,\n        u.username,\n        u.role,\n        s.expires_at\n    FROM public.sessions s\n    JOIN public.users u ON u.id = s.user_id\n    WHERE s.token_hash = $1\n    AND s.expires_at > now()\n    AND u.is_active = true\n`;\n\nmsg.params = [sessionHash];\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 2020,
+        "wires": [
+            [
+                "c973d7f774b553c6"
+            ],
+            [
+                "49a8c83d66a44d14"
+            ]
+        ]
+    },
+    {
+        "id": "c973d7f774b553c6",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 590,
+        "y": 2000,
+        "wires": [
+            [
+                "21fbfe2c81d397dc"
+            ]
+        ]
+    },
+    {
+        "id": "21fbfe2c81d397dc",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "validate user",
+        "func": "const user = msg.payload?.[0];\n\nif (!user) {\n\n    // Xóa liên kết session không hợp lệ\n    const socketId = msg._client?.socketId;\n\n    if (socketId) {\n        global.set(\"auth_\" + socketId, undefined);\n    }\n\n    return [null, {\n        _client: msg._client,\n        payload: \"Phiên đăng nhập không hợp lệ!\"\n    }];\n}\n\n// Khôi phục toàn bộ msg ban đầu\nconst original = msg._authBackup;\n\nif (!original) {\n    node.error(\"Không tìm thấy msg backup\");\n    return null;\n}\n\n// Bổ sung thông tin người đăng nhập\noriginal.auth = {\n    userId: user.user_id,\n    username: user.username,\n    role: user.role,\n    expiresAt: user.expires_at\n};\n\nreturn [original, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 1960,
+        "wires": [
+            [
+                "8496f787f9188fde"
+            ],
+            [
+                "49a8c83d66a44d14"
+            ]
+        ]
+    },
+    {
+        "id": "49a8c83d66a44d14",
+        "type": "ui-notification",
+        "z": "cb01-flow",
+        "ui": "cb01-base",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 550,
+        "y": 2180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9ff631ff260e747a",
+        "type": "debug",
+        "z": "cb01-flow",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1120,
+        "y": 1940,
+        "wires": []
+    },
+    {
+        "id": "c1272c21e906f436",
+        "type": "ui-template",
+        "z": "cb01-flow",
+        "group": "",
+        "page": "cb01-page",
+        "ui": "",
+        "name": "Giao diện Nhà kính mini",
+        "order": 9,
+        "width": 1,
+        "height": 1,
+        "head": "",
+        "format": "\n/*\nTrong CSS, grid-template-columns chia cột.\n grid-area đặt từng widget vào một ô. \n Ví dụ, grid-area: 1 / 2 đặt Mở van vào \n hàng 1, cột 2.\n\n Bố cục cả trang. Giám sát trực tiếp chiếm \n trọn hàng đầu. Bên dưới là Điều khiển và Cảnh báo ở một hàng, Hỏi đáp và Dự báo ở hàng tiếp theo.\nCác ô số đo. Xếp ba chỉ số cạnh nhau,\n ẩn hình đồng hồ và làm nổi số đo cùng đơn vị. Dòng trạng thái cảm biến nằm bên dưới.\nMàu sắc và khoảng cách. Đặt nền xanh nhạt,\n viền, bo góc và khoảng cách giữa các nhóm. Bốn nút có nền trắng, chữ xanh đậm và đổi màu khi rê chuột.\nBiểu mẫu và dự báo. Xếp hai ô nhập ngưỡng \ncạnh nhau, đặt ô câu hỏi cạnh nút Gửi, và làm số dự báo lớn hơn.\nMàn hình hẹp. Các nhóm chuyển từ hai cột \nxuống một cột. Khi màn hình hẹp hơn nữa, ba ô số đo và hai ô nhập ngưỡng cũng xếp dọc.\n*/\n\n#nrdb-page-cb01-page {\n  --green: #184b3a;\n  --ink: #17362e;\n  --muted: #4a655c;\n  --line: #c5d6cd;\n  --panel: #f1f6f3;\n  max-width: 1160px;\n  margin: 16px auto 24px;\n  padding: 12px;\n  background: #fff;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  color: var(--ink);\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 12px;\n}\n#nrdb-page-cb01-page > .nrdb-ui-group { grid-column: auto !important; min-width: 0; }\n#nrdb-page-cb01-page > #nrdb-ui-group-cb01-group { grid-column: 1 / -1 !important; }\n#nrdb-page-cb01-page .nrdb-ui-group > .v-card {\n  height: 100%;\n  background: var(--panel) !important;\n  border: 1px solid var(--line);\n  border-radius: 9px;\n  color: var(--ink);\n}\n#nrdb-page-cb01-page .v-card-item { padding: 10px 12px 4px; }\n#nrdb-page-cb01-page .v-card-title { font: 700 16px/1.3 system-ui, sans-serif; }\n#nrdb-page-cb01-page .v-card-text { padding: 5px 12px 12px; }\n#nrdb-page-cb01-page .nrdb-layout-group--grid { gap: 8px; grid-auto-rows: auto; }\n#nrdb-page-cb01-page .nrdb-layout-group--grid > .nrdb-ui-widget {\n  grid-row-end: auto !important;\n  grid-template-rows: auto !important;\n  min-width: 0;\n}\n#nrdb-page-cb01-page .nrdb-ui-spacer { display: none !important; }\n#nrdb-page-cb01-page #nrdb-ui-group-cb01-group .nrdb-layout-group--grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }\n#nrdb-page-cb01-page .nrdb-ui-gauge {\n  grid-column: auto !important;\n  background: #fff;\n  padding: 10px 12px;\n  border: 1px solid var(--line);\n  border-radius: 7px;\n}\n#nrdb-page-cb01-page .nrdb-ui-gauge svg { display: none; }\n#nrdb-page-cb01-page .nrdb-ui-gauge-dial { gap: 3px; grid-row-end: auto !important; min-height: 0; }\n#nrdb-page-cb01-page .nrdb-ui-gauge-title { position: static; text-align: left; font-weight: 650; color: var(--ink); }\n#nrdb-page-cb01-page .nrdb-ui-gauge-value {\n  position: static !important;\n  display: flex;\n  flex-direction: row;\n  justify-content: flex-start;\n  align-items: baseline;\n  gap: .3em;\n  transform: none !important;\n  width: auto !important;\n  height: auto !important;\n  color: var(--green);\n  font: 750 24px/1.15 system-ui, sans-serif;\n}\n#nrdb-page-cb01-page .nrdb-ui-gauge-value span { font: inherit; }\n#nrdb-page-cb01-page .nrdb-ui-gauge-value label { font: inherit; font-size: .7em; }\n#nrdb-page-cb01-page #nrdb-ui-widget-cb01-status { grid-area: 2 / 1 / 3 / -1 !important; }\n#nrdb-page-cb01-page .nrdb-ui-text { min-height: 0; color: var(--muted); }\n#nrdb-page-cb01-page #nrdb-ui-group-f007e2d456ef429a .nrdb-layout-group--grid {\n  grid-template-columns: minmax(0, 1fr) minmax(82px, .54fr) minmax(82px, .54fr) !important;\n  align-items: center;\n}\n#nrdb-page-cb01-page .cb01-device-label { font-weight: 660; font-size: 13px; line-height: 1.25; padding: 7px 0; }\n#nrdb-page-cb01-page .cb01-device-label small { display: block; font-size: 11px; color: var(--muted); font-weight: 550; }\n#nrdb-page-cb01-page #nrdb-ui-widget-cb01-valve-heading { grid-area: 1 / 1 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-1deafea22aba8893 { grid-area: 1 / 2 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-5d0c1a75d1aa05e4 { grid-area: 1 / 3 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-cb01-light-heading { grid-area: 2 / 1 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-24480fd4920803eb { grid-area: 2 / 2 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-0f47009f2737bf8d { grid-area: 2 / 3 !important; }\n#nrdb-page-cb01-page .v-btn {\n  min-height: 34px;\n  height: 34px;\n  padding: 0 10px;\n  border: 1px solid #aec6b8;\n  border-radius: 6px;\n  background: #fff;\n  color: var(--green);\n  text-transform: none;\n  letter-spacing: normal;\n  font-weight: 700;\n}\n#nrdb-page-cb01-page .v-btn:not(:disabled):hover { background: #deece3; }\n#nrdb-page-cb01-page .v-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }\n#nrdb-page-cb01-page #nrdb-ui-group-76a18d6a3a2777a7 .nrdb-ui-text { align-items: flex-start; flex-direction: column; gap: 4px; }\n#nrdb-page-cb01-page #nrdb-ui-group-76a18d6a3a2777a7 .nrdb-ui-text-value { font-size: 24px; font-weight: 750; color: var(--green); }\n#nrdb-page-cb01-page :is(.nrdb-ui-form, #nrdb-ui-widget-1393e2af3256af55, #nrdb-ui-widget-922cfcc06a5783f8, #nrdb-ui-widget-6012da78cd06ac94) { grid-column: 1 / -1 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-6012da78cd06ac94 { justify-self: stretch; justify-items: start; }\n#nrdb-page-cb01-page .nrdb-ui-form form { margin: 0 !important; }\n#nrdb-page-cb01-page .nrdb-ui-form .v-field { background: #fff; border-radius: 6px; }\n#nrdb-page-cb01-page .nrdb-ui-form .v-field__input { min-height: 40px; }\n#nrdb-page-cb01-page .nrdb-ui-form-rows { gap: 8px; }\n#nrdb-page-cb01-page #nrdb-ui-group-ddd61179e40591fd .nrdb-ui-form-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }\n#nrdb-page-cb01-page .nrdb-ui-form-row { min-width: 0; }\n#nrdb-page-cb01-page .nrdb-ui-form-actions { justify-content: flex-start; gap: 8px; }\n@media (max-width: 1190px) { #nrdb-page-cb01-page { margin-inline: 12px; } }\n@media (max-width: 680px) { #nrdb-page-cb01-page { grid-template-columns: minmax(0, 1fr); } }\n@media (max-width: 520px) {\n  #nrdb-page-cb01-page #nrdb-ui-group-cb01-group .nrdb-layout-group--grid,\n  #nrdb-page-cb01-page #nrdb-ui-group-ddd61179e40591fd .nrdb-ui-form-rows { grid-template-columns: minmax(0, 1fr) !important; }\n  #nrdb-page-cb01-page #nrdb-ui-widget-cb01-status { grid-area: 4 / 1 / 5 / -1 !important; }\n}\n\n#nrdb-page-cb01-page .nrdb-ui-gauge-value { min-height: 1.25em; }\n#nrdb-page-cb01-page .nrdb-ui-gauge-title { font-size: 14px; line-height: 1.3; }\n#nrdb-page-cb01-page .nrdb-ui-gauge-dial { justify-content: flex-start; }\n#nrdb-page-cb01-page #nrdb-ui-group-f007e2d456ef429a .v-btn { background: #fff !important; border-color: #a8c2b3; }\n#nrdb-page-cb01-page #nrdb-ui-group-f007e2d456ef429a .v-btn:not(:disabled):hover { background: #deece3 !important; }\n#nrdb-page-cb01-page .v-btn[data-action=form-submit]:disabled { background: #e5eee8 !important; border-color: #c9d9cf; color: #506a60; }\n#nrdb-page-cb01-page #nrdb-ui-widget-6012da78cd06ac94 .v-btn { width: auto; background: #fff !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-6012da78cd06ac94 .v-btn:not(:disabled):hover { background: #deece3 !important; }\n#nrdb-page-cb01-page #nrdb-ui-widget-78b4ba41cea46bf5 form { display: flex; align-items: start; gap: 8px; }\n#nrdb-page-cb01-page #nrdb-ui-widget-78b4ba41cea46bf5 .nrdb-ui-form-rows { flex: 1; min-width: 0; }\n#nrdb-page-cb01-page #nrdb-ui-widget-78b4ba41cea46bf5 .nrdb-ui-form-actions { margin: 2px 0 0; }\n@media (max-width: 520px) {\n  #nrdb-page-cb01-page #nrdb-ui-widget-78b4ba41cea46bf5 form { flex-wrap: wrap; }\n  #nrdb-page-cb01-page #nrdb-ui-widget-78b4ba41cea46bf5 .nrdb-ui-form-rows { flex-basis: 100%; }\n}\n\n#nrdb-page-cb01-page #nrdb-ui-group-f007e2d456ef429a .v-btn { padding-inline: 4px; white-space: nowrap; font-size: 12px; }\n#nrdb-page-cb01-page #nrdb-ui-widget-6012da78cd06ac94 .v-btn { min-width: 0; }\n#nrdb-page-cb01-page .nrdb-ui-form .v-label { font-size: 12px; }\n",
+        "noerr": 0,
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": false,
+        "templateScope": "page:style",
+        "className": "",
+        "x": 130,
+        "y": 1200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f6233dec00dcb11d",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "get session",
+        "func": "const socketId = msg._client?.socketId;\n\n// Lấy sessionHash từ RAM\nconst sessionHash = socketId\n    ? global.get(\"auth_\" + socketId)\n    : null;\n\n// Chưa đăng nhập\nif (!sessionHash) {\n    msg.payload = \"Vui lòng đăng nhập!\";\n    return [null, msg];\n}\n\n// Backup toàn bộ msg của Chat\nmsg._authBackup = RED.util.cloneMessage(msg);\n\n// Chuẩn bị kiểm tra session\nmsg.query = `\n    SELECT\n        u.id AS user_id,\n        u.username,\n        u.role,\n        s.expires_at\n    FROM public.sessions s\n    JOIN public.users u ON u.id = s.user_id\n    WHERE s.token_hash = $1\n    AND s.expires_at > now()\n    AND u.is_active = true\n`;\n\nmsg.params = [sessionHash];\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 1040,
+        "wires": [
+            [
+                "ea8e80a74854a62f"
+            ],
+            [
+                "4948b2da73e16111"
+            ]
+        ]
+    },
+    {
+        "id": "ea8e80a74854a62f",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 610,
+        "y": 1020,
+        "wires": [
+            [
+                "dd1b1933f387276b"
+            ]
+        ]
+    },
+    {
+        "id": "dd1b1933f387276b",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "validate user",
+        "func": "const user = msg.payload?.[0];\n\nif (!user) {\n\n    // Xóa liên kết session không hợp lệ\n    const socketId = msg._client?.socketId;\n\n    if (socketId) {\n        global.set(\"auth_\" + socketId, undefined);\n    }\n\n    return [null, {\n        _client: msg._client,\n        payload: \"Phiên đăng nhập không hợp lệ!\"\n    }];\n}\n\n// Khôi phục toàn bộ msg ban đầu\nconst original = msg._authBackup;\n\nif (!original) {\n    node.error(\"Không tìm thấy msg backup\");\n    return null;\n}\n\n// Bổ sung thông tin người đăng nhập\noriginal.auth = {\n    userId: user.user_id,\n    username: user.username,\n    role: user.role,\n    expiresAt: user.expires_at\n};\n\nreturn [original, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 980,
+        "wires": [
+            [
+                "c16981bf8cb8b145"
+            ],
+            [
+                "4948b2da73e16111"
+            ]
+        ]
+    },
+    {
+        "id": "4948b2da73e16111",
+        "type": "ui-notification",
+        "z": "cb01-flow",
+        "ui": "cb01-base",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 570,
+        "y": 1200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "823492ea07932b16",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "get session",
+        "func": "const socketId = msg._client?.socketId;\n\n// Lấy sessionHash từ RAM\nconst sessionHash = socketId\n    ? global.get(\"auth_\" + socketId)\n    : null;\n\n// Chưa đăng nhập\nif (!sessionHash) {\n    msg.payload = \"Vui lòng đăng nhập!\";\n    return [null, msg];\n}\n\n// Backup toàn bộ msg của Chat\nmsg._authBackup = RED.util.cloneMessage(msg);\n\n// Chuẩn bị kiểm tra session\nmsg.query = `\n    SELECT\n        u.id AS user_id,\n        u.username,\n        u.role,\n        s.expires_at\n    FROM public.sessions s\n    JOIN public.users u ON u.id = s.user_id\n    WHERE s.token_hash = $1\n    AND s.expires_at > now()\n    AND u.is_active = true\n`;\n\nmsg.params = [sessionHash];\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 710,
+        "y": 380,
+        "wires": [
+            [
+                "34d1e59a53c28cc4"
+            ],
+            [
+                "750a7892784c5a4a"
+            ]
+        ]
+    },
+    {
+        "id": "34d1e59a53c28cc4",
+        "type": "postgresql",
+        "z": "cb01-flow",
+        "name": "",
+        "query": "SELECT * FROM ;",
+        "postgreSQLConfig": "63c022d44a37c90e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 910,
+        "y": 360,
+        "wires": [
+            [
+                "3b53075a986cffa2"
+            ]
+        ]
+    },
+    {
+        "id": "3b53075a986cffa2",
+        "type": "function",
+        "z": "cb01-flow",
+        "name": "validate user",
+        "func": "const user = msg.payload?.[0];\n\nif (!user) {\n\n    // Xóa liên kết session không hợp lệ\n    const socketId = msg._client?.socketId;\n\n    if (socketId) {\n        global.set(\"auth_\" + socketId, undefined);\n    }\n\n    return [null, {\n        _client: msg._client,\n        payload: \"Phiên đăng nhập không hợp lệ!\"\n    }];\n}\n\n// Khôi phục toàn bộ msg ban đầu\nconst original = msg._authBackup;\n\nif (!original) {\n    node.error(\"Không tìm thấy msg backup\");\n    return null;\n}\n\n// Bổ sung thông tin người đăng nhập\noriginal.auth = {\n    userId: user.user_id,\n    username: user.username,\n    role: user.role,\n    expiresAt: user.expires_at\n};\n\nreturn [original, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1090,
+        "y": 320,
+        "wires": [
+            [
+                "0f45883d93f194d5"
+            ],
+            [
+                "750a7892784c5a4a"
+            ]
+        ]
+    },
+    {
+        "id": "750a7892784c5a4a",
+        "type": "ui-notification",
+        "z": "cb01-flow",
+        "ui": "cb01-base",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 990,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cc2f8b76f6a15136",
+        "type": "ui-chat",
+        "z": "cb01-flow",
+        "name": "",
+        "group": "1b979d9f2c5fdaf0",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "showAuthor": false,
+        "className": "",
+        "inputPlaceholder": "Type a message...",
+        "x": 190,
+        "y": 1580,
+        "wires": [
+            [
+                "70428c1d40a8b31f"
+            ]
+        ]
+    },
+    {
+        "id": "e0825add87167d93",
+        "type": "debug",
+        "z": "cb01-flow",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1120,
+        "y": 1300,
+        "wires": []
     }
 ]
